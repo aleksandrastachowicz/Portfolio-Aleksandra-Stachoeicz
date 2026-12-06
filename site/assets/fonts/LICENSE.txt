@@ -1,0 +1,3 @@
+Inter (Inter, Inter Display) by Rasmus Andersson — https://rsms.me/inter/
+Licensed under the SIL Open Font License, Version 1.1 — https://openfontlicense.org
+Files in this folder are subsets (Latin + Latin Extended-A) converted to WOFF.

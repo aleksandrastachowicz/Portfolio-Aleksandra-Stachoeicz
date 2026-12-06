@@ -1,0 +1,53 @@
+import { t, esc } from '../i18n.mjs';
+
+// Sets the theme before first paint: saved choice, else dark (site default).
+const themeInit = `(function(){var t='dark';try{var s=localStorage.getItem('as-theme');if(s==='light'||s==='dark')t=s;}catch(e){}document.documentElement.dataset.theme=t;})();`;
+
+export function layout({ lang, dict, title, description, path, altPath, body, contact }) {
+  const otherLang = lang === 'pl' ? 'en' : 'pl';
+  const hrefPl = lang === 'pl' ? path : altPath;
+  const hrefEn = lang === 'en' ? path : altPath;
+  const T = (k) => esc(t(dict, k, lang));
+  return `<!doctype html>
+<html lang="${lang}" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="alternate" hreflang="pl" href="${hrefPl}">
+<link rel="alternate" hreflang="en" href="${hrefEn}">
+<meta name="color-scheme" content="dark light">
+<script>${themeInit}</script>
+<link rel="preload" href="/assets/fonts/InterDisplay-Black.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+</head>
+<body>
+<a class="skip" href="#main">${T('nav.skip')}</a>
+<header class="site-header">
+  <a class="brand" href="${lang === 'pl' ? '/' : '/en/'}" aria-label="Aleksandra Stachowicz">AS</a>
+  <nav class="site-nav" aria-label="${lang === 'pl' ? 'Główna' : 'Main'}">
+    <a href="#projects">${T('nav.projects')}</a>
+    <a href="#graphics">${T('nav.graphics')}</a>
+    <a href="#about">${T('nav.about')}</a>
+    <a class="pill" href="#contact">${T('nav.contact')}</a>
+    <a class="lang" href="${altPath}" hreflang="${otherLang}" lang="${otherLang}" aria-label="${T('nav.lang_label')}">${T('nav.lang_short')}</a>
+    <button class="theme-toggle" type="button" data-label-light="${T('nav.theme_to_light')}" data-label-dark="${T('nav.theme_to_dark')}" aria-label="${T('nav.theme_to_light')}">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+${body}
+</main>
+<footer class="site-footer" id="contact">
+  <p class="footer-cta">${T('footer.cta')}</p>
+  <a class="pill pill--big" href="mailto:${esc(contact.email)}">${T('footer.email_label')}</a>
+  <p class="footer-meta">© ${new Date().getFullYear()} Aleksandra Stachowicz. ${T('footer.rights')}</p>
+</footer>
+<script src="/assets/js/theme.js" defer></script>
+</body>
+</html>
+`;
+}

@@ -1,0 +1,8 @@
+{
+  "pl": {
+    "hero": { "first": "Aleksandra", "last": "Stachowicz", "role": "UX & Visual Designer", "lead": "Projektuję produkty, którym ludzie ufają — od researchu i złożonych procesów po interfejsy i identyfikację wizualną.", "cta_work": "Zobacz projekty", "cta_contact": "Napisz do mnie" }
+  },
+  "en": {
+    "hero": { "first": "Aleksandra", "last": "Stachowicz", "role": "UX & Visual Designer", "lead": "I design products people trust — from research and complex processes to interfaces and visual identity.", "cta_work": "See the work", "cta_contact": "Email me" }
+  }
+}
