@@ -32,6 +32,8 @@ export function brand({ lang, dict }) {
     </div>
     <div class="brand-side">
       <p class="brand-lead">${T('home.brand.lead')}</p>
+      <dl class="pillars">${['strategy', 'identity', 'applications'].map((k) => `<div><dt>${T(`home.brand.pillars.${k}.title`)}</dt><dd>${T(`home.brand.pillars.${k}.body`)}</dd></div>`).join('')}</dl>
+      <a class="pill pill--accent" href="${lang === 'pl' ? '/projekty/marka-as/' : '/en/projects/marka-as/'}">${T('home.brand.cta')} →</a>
       <h3 class="label">${T('home.brand.variants')}</h3>
       <div class="variants">
         <span class="variant v-night"></span><span class="variant v-white"></span><span class="variant v-rose"></span>

@@ -12,12 +12,27 @@
       "num": "(01)",
       "title": "Marka AS",
       "kicker": "Identyfikacja wizualna · 2024",
-      "lead": "Moja własna marka: logo, kolory, typografia i materiały. Zaczynam od niej, bo pokazuje, jak myślę o spójności — tej samej, którą wnoszę do produktów.",
+      "lead": "Zaprojektowałam całą markę od strategii po zastosowania: wizję, misję i wartości, logo, system kolorów, typografię oraz materiały, w których to wszystko żyje.",
       "variants": "Wersje logo",
       "palette": "Kolory główne",
       "scale": "Skala",
       "drag": "Porusz kursorem, żeby obrócić logo",
-      "logo_alt": "Logo AS"
+      "logo_alt": "Logo AS",
+      "pillars": {
+        "strategy": {
+          "title": "Strategia",
+          "body": "Wizja, misja i pięć wartości: empatia, przejrzystość, współpraca, innowacja i satysfakcja klienta."
+        },
+        "identity": {
+          "title": "Identyfikacja",
+          "body": "Logo AS z połączonym znakiem, 6 kolorów głównych i 6 pastelowych, typografia oparta na Inter."
+        },
+        "applications": {
+          "title": "Zastosowania",
+          "body": "Wizytówki, plakaty, merch i ilustracje — świrki, które nadają marce charakter."
+        }
+      },
+      "cta": "Zobacz cały projekt marki"
     }
   },
   "en": {
@@ -33,12 +48,27 @@
       "num": "(01)",
       "title": "AS Brand",
       "kicker": "Visual identity · 2024",
-      "lead": "My own brand: logo, colour, type and collateral. It comes first because it shows how I think about consistency — the same consistency I bring to products.",
+      "lead": "I designed the whole brand, from strategy to applications: vision, mission and values, the logo, the colour system, typography and the materials it all lives in.",
       "variants": "Logo versions",
       "palette": "Primary colours",
       "scale": "Scale",
       "drag": "Move your cursor to turn the logo",
-      "logo_alt": "AS logo"
+      "logo_alt": "AS logo",
+      "pillars": {
+        "strategy": {
+          "title": "Strategy",
+          "body": "Vision, mission and five values: empathy, transparency, collaboration, innovation and customer satisfaction."
+        },
+        "identity": {
+          "title": "Identity",
+          "body": "The AS logo with its joined mark, 6 primary and 6 pastel colours, and type built on Inter."
+        },
+        "applications": {
+          "title": "Applications",
+          "body": "Business cards, posters, merch and illustrations — the quirky characters that give the brand its personality."
+        }
+      },
+      "cta": "See the full brand project"
     }
   }
 }
