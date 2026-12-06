@@ -12,11 +12,12 @@
 <link rel="preload" href="/assets/fonts/InterDisplay-Black.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/assets/css/tokens.css">
 <link rel="stylesheet" href="/assets/css/base.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Przejdź do treści</a>
 <header class="site-header">
-  <a class="brand" href="/" aria-label="Aleksandra Stachowicz">AS</a>
+  <a class="site-brand" href="/" aria-label="Aleksandra Stachowicz — start"></a>
   <nav class="site-nav" aria-label="Główna">
     <a href="#projects">Projekty</a>
     <a href="#graphics">Grafika</a>
@@ -39,6 +40,29 @@
       <a class="pill" href="#contact">Napisz do mnie</a>
     </div>
   </div>
+</section><section class="brand" id="brand" aria-labelledby="brand-title">
+  <div class="section-head">
+    <span class="num">(01)</span>
+    <h2 id="brand-title">Marka AS</h2>
+    <p class="kicker">Identyfikacja wizualna · 2024</p>
+  </div>
+  <div class="brand-grid">
+    <div class="logo-stage" data-logo3d>
+      <span class="logo-fallback" role="img" aria-label="Logo AS"></span>
+      <p class="stage-hint">Porusz kursorem, żeby obrócić logo</p>
+    </div>
+    <div class="brand-side">
+      <p class="brand-lead">Moja własna marka: logo, kolory, typografia i materiały. Zaczynam od niej, bo pokazuje, jak myślę o spójności — tej samej, którą wnoszę do produktów.</p>
+      <h3 class="label">Wersje logo</h3>
+      <div class="variants">
+        <span class="variant v-night"></span><span class="variant v-white"></span><span class="variant v-rose"></span>
+      </div>
+      <h3 class="label">Kolory główne</h3>
+      <ul class="swatches"><li><span class="sw" style="--c:#CA005C"></span><span class="sw-name">Rose Red</span><span class="sw-hex">#CA005C</span></li><li><span class="sw" style="--c:#F60D78"></span><span class="sw-name">Rose</span><span class="sw-hex">#F60D78</span></li><li><span class="sw" style="--c:#FFCADE"></span><span class="sw-name">Fairy Tale</span><span class="sw-hex">#FFCADE</span></li><li><span class="sw" style="--c:#FBFBFB"></span><span class="sw-name">White</span><span class="sw-hex">#FBFBFB</span></li><li><span class="sw" style="--c:#B8B8B8"></span><span class="sw-name">Silver</span><span class="sw-hex">#B8B8B8</span></li><li><span class="sw" style="--c:#0F0F0F"></span><span class="sw-name">Night</span><span class="sw-hex">#0F0F0F</span></li></ul>
+      <h3 class="label">Skala</h3>
+      <div class="scale"><span class="scale-item"><span class="logo-mask" style="--s:16px"></span><small>16px</small></span><span class="scale-item"><span class="logo-mask" style="--s:32px"></span><small>32px</small></span><span class="scale-item"><span class="logo-mask" style="--s:64px"></span><small>64px</small></span><span class="scale-item"><span class="logo-mask" style="--s:128px"></span><small>128px</small></span></div>
+    </div>
+  </div>
 </section>
 </main>
 <footer class="site-footer" id="contact">
@@ -47,5 +71,6 @@
   <p class="footer-meta">© 2026 Aleksandra Stachowicz. Wszystkie prawa zastrzeżone.</p>
 </footer>
 <script src="/assets/js/theme.js" defer></script>
+<script type="module" src="/assets/js/logo3d.js"></script>
 </body>
 </html>

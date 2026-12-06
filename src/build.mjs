@@ -4,7 +4,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assertSameKeys } from './i18n.mjs';
 import { layout } from './templates/layout.mjs';
-import { home } from './templates/home.mjs';
+import { home, brand } from './templates/home.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const contentDir = process.env.CONTENT_DIR ? resolve(process.env.CONTENT_DIR) : join(root, 'content');
@@ -32,7 +32,7 @@ try {
     const html = layout({
       lang, dict, path, altPath, contact: site.contact,
       title: site[lang].meta.title, description: site[lang].meta.description,
-      body: home({ lang, dict }),
+      body: home({ lang, dict }) + brand({ lang, dict }),
     });
     write(lang === 'pl' ? 'index.html' : 'en/index.html', html);
   }

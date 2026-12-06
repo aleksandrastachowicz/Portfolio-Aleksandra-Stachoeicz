@@ -22,11 +22,12 @@ export function layout({ lang, dict, title, description, path, altPath, body, co
 <link rel="preload" href="/assets/fonts/InterDisplay-Black.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/assets/css/tokens.css">
 <link rel="stylesheet" href="/assets/css/base.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">${T('nav.skip')}</a>
 <header class="site-header">
-  <a class="brand" href="${lang === 'pl' ? '/' : '/en/'}" aria-label="Aleksandra Stachowicz">AS</a>
+  <a class="site-brand" href="${lang === 'pl' ? '/' : '/en/'}" aria-label="Aleksandra Stachowicz — start"></a>
   <nav class="site-nav" aria-label="${lang === 'pl' ? 'Główna' : 'Main'}">
     <a href="#projects">${T('nav.projects')}</a>
     <a href="#graphics">${T('nav.graphics')}</a>
@@ -47,6 +48,7 @@ ${body}
   <p class="footer-meta">© ${new Date().getFullYear()} Aleksandra Stachowicz. ${T('footer.rights')}</p>
 </footer>
 <script src="/assets/js/theme.js" defer></script>
+<script type="module" src="/assets/js/logo3d.js"></script>
 </body>
 </html>
 `;

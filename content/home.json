@@ -1,8 +1,44 @@
 {
   "pl": {
-    "hero": { "first": "Aleksandra", "last": "Stachowicz", "role": "UX & Visual Designer", "lead": "Projektuję produkty, którym ludzie ufają — od researchu i złożonych procesów po interfejsy i identyfikację wizualną.", "cta_work": "Zobacz projekty", "cta_contact": "Napisz do mnie" }
+    "hero": {
+      "first": "Aleksandra",
+      "last": "Stachowicz",
+      "role": "UX & Visual Designer",
+      "lead": "Projektuję produkty, którym ludzie ufają — od researchu i złożonych procesów po interfejsy i identyfikację wizualną.",
+      "cta_work": "Zobacz projekty",
+      "cta_contact": "Napisz do mnie"
+    },
+    "brand": {
+      "num": "(01)",
+      "title": "Marka AS",
+      "kicker": "Identyfikacja wizualna · 2024",
+      "lead": "Moja własna marka: logo, kolory, typografia i materiały. Zaczynam od niej, bo pokazuje, jak myślę o spójności — tej samej, którą wnoszę do produktów.",
+      "variants": "Wersje logo",
+      "palette": "Kolory główne",
+      "scale": "Skala",
+      "drag": "Porusz kursorem, żeby obrócić logo",
+      "logo_alt": "Logo AS"
+    }
   },
   "en": {
-    "hero": { "first": "Aleksandra", "last": "Stachowicz", "role": "UX & Visual Designer", "lead": "I design products people trust — from research and complex processes to interfaces and visual identity.", "cta_work": "See the work", "cta_contact": "Email me" }
+    "hero": {
+      "first": "Aleksandra",
+      "last": "Stachowicz",
+      "role": "UX & Visual Designer",
+      "lead": "I design products people trust — from research and complex processes to interfaces and visual identity.",
+      "cta_work": "See the work",
+      "cta_contact": "Email me"
+    },
+    "brand": {
+      "num": "(01)",
+      "title": "AS Brand",
+      "kicker": "Visual identity · 2024",
+      "lead": "My own brand: logo, colour, type and collateral. It comes first because it shows how I think about consistency — the same consistency I bring to products.",
+      "variants": "Logo versions",
+      "palette": "Primary colours",
+      "scale": "Scale",
+      "drag": "Move your cursor to turn the logo",
+      "logo_alt": "AS logo"
+    }
   }
 }
