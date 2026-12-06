@@ -100,3 +100,13 @@ Kontekst → Problem → Moja rola i zespół → Kluczowe decyzje (2–4, z ekr
 
 - Opis projektów Siepomaga (z laptopa służbowego): patrz lista w rozmowie.
 - E-mail kontaktowy, LinkedIn, plik CV (PL i EN), zdjęcie.
+
+## 11. Decyzje wizualne (6.12.2026, po inspiracjach)
+
+- **Tryb:** domyślnie ciemny (Night #0F0F0F), z przełącznikiem na jasny (White #FBFBFB). Wybór zapamiętywany w przeglądarce.
+- **Hero:** „ALEKSANDRA / STACHOWICZ” w dwóch liniach na całą szerokość (Inter Black, ciasny tracking). Krótkie intro (do 1,5 s, z możliwością pominięcia): w miejscu liter pojawiają się obiekty 3D w kolorach marki, potem układa się napis. Kursor nad napisem zostawia obiekty 3D (inspiracja: noth.in). Bez miasta i zegara.
+- **Obiekty 3D:** generowane w Higgsfield (6–8 sztuk, przezroczyste tło), po akceptacji kosztu kredytów.
+- **Kafle projektów (wariant A+B):** ciemny kafel, nazwa projektu wielkimi literami wypełnionymi pastelowym kolorem projektu, na niej pływające ekrany i obiekt 3D; numer i rok/zakres na kaflu; podpis klient · projekt + tagi pod kaflem. Hover: ekrany się rozsuwają, napis przesuwa się w drugą stronę, kursor zmienia się w różową pigułkę „Zobacz →”. W trybie jasnym ten sam układ na jasnym tle.
+- **Case studies z Figmy:** przerysowane do stylu portfolio (wykresy i diagramy od nowa, np. Zachmurzenie), zdjęcia bez zmian.
+- **Bez:** długich ekranów ładowania, wyboru dźwięku na wejściu.
+- **Do dosłania:** inspiracja podstrony case study, kolaże i grafiki w pełnej rozdzielczości, materiały Siepomaga, prawdziwe lata projektów SAIP i ilmi.
