@@ -110,3 +110,13 @@ Kontekst → Problem → Moja rola i zespół → Kluczowe decyzje (2–4, z ekr
 - **Case studies z Figmy:** przerysowane do stylu portfolio (wykresy i diagramy od nowa, np. Zachmurzenie), zdjęcia bez zmian.
 - **Bez:** długich ekranów ładowania, wyboru dźwięku na wejściu.
 - **Do dosłania:** inspiracja podstrony case study, kolaże i grafiki w pełnej rozdzielczości, materiały Siepomaga, prawdziwe lata projektów SAIP i ilmi.
+
+## 12. Materiały Siepomaga i zmiany (6.12.2026, popołudnie)
+
+- Źródło treści: „Portfolio – projekty Moje Siepomaga 2026” (PDF, 17 s.) + paczka screenów z aplikacji (konta testowe, master z kodem produkcyjnym), folder `screeny-master-ccr` jest pełniejszy.
+- **Zmiana vs §3:** Siepomaga pokazujemy na prawdziwych screenach z aplikacji (nie przerysowanych), zgodnie z dokumentem. Przed publikacją rozmyć: zdjęcie subkonta (twarze) i numer konta na `weryfikacje-03`.
+- **Słownictwo:** zawsze „Odbiorca środków”, nigdy „beneficjent” (ustalenie z działem prawnym).
+- Fragmenty oznaczone „[do potwierdzenia]” w PDF nie trafiają na stronę jako fakt, dopóki Aleksandra ich nie potwierdzi (podział pracy, liczba osób w zespole, flaga proxy_funds_recipient).
+- Liczby PCW (np. 4277 wniosków do 23.11.2026, 16 018 dokumentów w tygodniu, 92% zgód na AI, 120 ze 133 sesji „Udostępnij do”) przed publikacją odświeżyć.
+- **Kolejność:** Siepomaga nie na samym początku. Na start marka AS (z efektami: logo 3D, animowane grafiki).
+- **SAIP i ilmi:** wolno podrasować projekty (także w Figmie); pokazujemy showcase, nie wszystko, z animacjami i 3D.
