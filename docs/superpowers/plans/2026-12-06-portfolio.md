@@ -138,3 +138,12 @@
 - [ ] **Step 1:** Aleksandra łączy repo w Cloudflare: Workers & Pages → Create → Pages → Connect to Git → `portfolio-aleksandra-stachoeicz`; Build command: pusty; Output directory: `site`.
 - [ ] **Step 2:** Sprawdzenie adresu `*.pages.dev`: strona główna PL i EN, jedno case study, przełącznik języka, telefon.
 - [ ] **Step 3:** Po zakupie domeny: Custom domains → dodanie domeny (krok Aleksandry, konfiguracja wg instrukcji ode mnie).
+
+## Skille do użycia przy budowie (prośba Aleksandry, 6.12.2026)
+
+- Zawsze: cost-optimizer.
+- Task 1–2 (layout, hero, kafle): frontend-design, ui-ux-pro-max, ui-typography, unslop.
+- Hero 3D i ruch (Task 2, 6): threejs, apple-design; obiekty 3D w Higgsfield: image.
+- Teksty PL/EN: brand-voice-enforcement.
+- Odniesienia wizualne: brand-search.
+- Przed publikacją (Task 7): accessibility-audit, design-critique.
