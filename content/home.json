@@ -33,6 +33,14 @@
         }
       },
       "cta": "Zobacz cały projekt marki"
+    },
+    "work": {
+      "title": "Projekty",
+      "kicker": "Wybrane realizacje 2020–2026",
+      "cta": "Zobacz"
+    },
+    "clients": {
+      "title": "Współpracowałam z"
     }
   },
   "en": {
@@ -69,6 +77,14 @@
         }
       },
       "cta": "See the full brand project"
+    },
+    "work": {
+      "title": "Work",
+      "kicker": "Selected projects 2020–2026",
+      "cta": "View"
+    },
+    "clients": {
+      "title": "I’ve worked with"
     }
   }
 }

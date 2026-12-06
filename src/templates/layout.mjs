@@ -22,6 +22,7 @@ export function layout({ lang, dict, title, description, path, altPath, body, co
 <link rel="preload" href="/assets/fonts/InterDisplay-Black.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/assets/css/tokens.css">
 <link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/work.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
@@ -54,6 +55,7 @@ ${body}
 <script src="/assets/js/theme.js" defer></script>
 <script type="module" src="/assets/js/logo3d.js"></script>
 <script type="module" src="/assets/js/hero3d.js"></script>
+<script src="/assets/js/tiles.js" defer></script>
 </body>
 </html>
 `;

@@ -1,0 +1,267 @@
+[
+  {
+    "slug": "zachmurzenie",
+    "num": "02",
+    "word": {
+      "pl": "Chmury",
+      "en": "Clouds"
+    },
+    "color": "#A0CCFF",
+    "orb": "jordy",
+    "year": "2020/21",
+    "client": {
+      "pl": "Projekt Zachmurzenie",
+      "en": "Projekt Zachmurzenie"
+    },
+    "title": {
+      "pl": "Service design o zaburzeniach afektywnych",
+      "en": "Service design on affective disorders"
+    },
+    "tags": {
+      "pl": [
+        "Service design",
+        "Research",
+        "Identyfikacja"
+      ],
+      "en": [
+        "Service design",
+        "Research",
+        "Identity"
+      ]
+    },
+    "media": {
+      "kind": "photos",
+      "items": [
+        "zach-posters",
+        "zach-print"
+      ]
+    }
+  },
+  {
+    "slug": "saip",
+    "num": "03",
+    "word": {
+      "pl": "SAIP",
+      "en": "SAIP"
+    },
+    "color": "#C5ED5E",
+    "orb": "mindaro",
+    "year": "2024",
+    "client": {
+      "pl": "SAIP · Crafton",
+      "en": "SAIP · Crafton"
+    },
+    "title": {
+      "pl": "Rejestracja znaków towarowych w systemie rządowym",
+      "en": "Trademark registration in a government system"
+    },
+    "tags": {
+      "pl": [
+        "UX",
+        "Procesy",
+        "Web"
+      ],
+      "en": [
+        "UX",
+        "Processes",
+        "Web"
+      ]
+    },
+    "media": {
+      "kind": "desktop",
+      "items": [
+        "saip-mark-info",
+        "saip-confirmation"
+      ]
+    }
+  },
+  {
+    "slug": "pcw",
+    "num": "04",
+    "word": {
+      "pl": "PCW",
+      "en": "PCW"
+    },
+    "color": "#FFCADE",
+    "orb": "rose",
+    "year": "2026",
+    "client": {
+      "pl": "Siepomaga",
+      "en": "Siepomaga"
+    },
+    "title": {
+      "pl": "Program Codzienne Wydatki",
+      "en": "Everyday Expenses Programme"
+    },
+    "tags": {
+      "pl": [
+        "UX",
+        "Research",
+        "AI"
+      ],
+      "en": [
+        "UX",
+        "Research",
+        "AI"
+      ]
+    },
+    "media": {
+      "kind": "phones",
+      "items": [
+        "pcw-limit",
+        "pcw-sent"
+      ]
+    }
+  },
+  {
+    "slug": "weryfikacje",
+    "num": "05",
+    "word": {
+      "pl": "ID",
+      "en": "ID"
+    },
+    "color": "#D6E9FF",
+    "orb": "jordy",
+    "year": "2026",
+    "client": {
+      "pl": "Siepomaga",
+      "en": "Siepomaga"
+    },
+    "title": {
+      "pl": "Weryfikacje: magic link, tożsamość, numer konta",
+      "en": "Verification: magic link, identity, bank account"
+    },
+    "tags": {
+      "pl": [
+        "UX",
+        "Bezpieczeństwo",
+        "Mobile"
+      ],
+      "en": [
+        "UX",
+        "Security",
+        "Mobile"
+      ]
+    },
+    "media": {
+      "kind": "phones",
+      "items": [
+        "wer-method",
+        "wer-done"
+      ]
+    }
+  },
+  {
+    "slug": "pelnomocnictwa",
+    "num": "06",
+    "word": {
+      "pl": "Podpis",
+      "en": "Sign"
+    },
+    "color": "#E8D4FE",
+    "orb": "mauve",
+    "year": "2026",
+    "client": {
+      "pl": "Siepomaga",
+      "en": "Siepomaga"
+    },
+    "title": {
+      "pl": "Pełnomocnictwa online i Odbiorca środków",
+      "en": "Online power of attorney and fund recipient"
+    },
+    "tags": {
+      "pl": [
+        "UX",
+        "Prawo",
+        "Mobile"
+      ],
+      "en": [
+        "UX",
+        "Legal",
+        "Mobile"
+      ]
+    },
+    "media": {
+      "kind": "phones",
+      "items": [
+        "pel-statement",
+        "pel-recipient"
+      ]
+    }
+  },
+  {
+    "slug": "ilmi",
+    "num": "07",
+    "word": {
+      "pl": "ilmi",
+      "en": "ilmi"
+    },
+    "color": "#BFA9FB",
+    "orb": "mauve",
+    "year": "2024",
+    "client": {
+      "pl": "ilmi · Crafton",
+      "en": "ilmi · Crafton"
+    },
+    "title": {
+      "pl": "Wejście do aplikacji i onboarding",
+      "en": "App sign-in and onboarding"
+    },
+    "tags": {
+      "pl": [
+        "UX/UI",
+        "Onboarding",
+        "Mobile"
+      ],
+      "en": [
+        "UX/UI",
+        "Onboarding",
+        "Mobile"
+      ]
+    },
+    "media": {
+      "kind": "phones",
+      "items": [
+        "ilmi-onboarding",
+        "ilmi-quick-login"
+      ]
+    }
+  },
+  {
+    "slug": "get-it-done",
+    "num": "08",
+    "word": {
+      "pl": "Done",
+      "en": "Done"
+    },
+    "color": "#E8FFAA",
+    "orb": "mindaro",
+    "year": "2021",
+    "client": {
+      "pl": "Get **IT Done",
+      "en": "Get **IT Done"
+    },
+    "title": {
+      "pl": "Aplikacja, która rozbija zadania na kroki",
+      "en": "An app that breaks tasks into steps"
+    },
+    "tags": {
+      "pl": [
+        "UX/UI",
+        "Research",
+        "Grywalizacja"
+      ],
+      "en": [
+        "UX/UI",
+        "Research",
+        "Gamification"
+      ]
+    },
+    "media": {
+      "kind": "single",
+      "items": [
+        "gid-finish-task"
+      ]
+    }
+  }
+]
