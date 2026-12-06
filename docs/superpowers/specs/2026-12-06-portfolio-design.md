@@ -120,3 +120,12 @@ Kontekst → Problem → Moja rola i zespół → Kluczowe decyzje (2–4, z ekr
 - Liczby PCW (np. 4277 wniosków do 23.11.2026, 16 018 dokumentów w tygodniu, 92% zgód na AI, 120 ze 133 sesji „Udostępnij do”) przed publikacją odświeżyć.
 - **Kolejność:** Siepomaga nie na samym początku. Na start marka AS (z efektami: logo 3D, animowane grafiki).
 - **SAIP i ilmi:** wolno podrasować projekty (także w Figmie); pokazujemy showcase, nie wszystko, z animacjami i 3D.
+
+## 13. Odpowiedzi Aleksandry (6.12.2026, 14:30)
+
+- Teksty marki (wizja, misja, wartości): przepisać na „ja”, krócej, z zachowaniem sensu.
+- Logotypy SAIP i Siepomaga: pobieram sama i ujednolicam do białych/monochromatycznych jak reszta paska.
+- Kontakt: aleksandra.stachowicz.ux@gmail.com, LinkedIn: https://www.linkedin.com/in/aleksandra-stachowicz/. **Brak CV** — link „Pobierz CV” nie pojawia się, dopóki nie będzie pliku.
+- Lata: SAIP 2024, ilmi 2024, Zachmurzenie 2020/21, Get **IT Done 2021. Marka AS bez roku.
+- Fragmenty „[do potwierdzenia]” z dokumentu Siepomaga pomijamy (bez liczby osób w zespołach, bez flagi proxy_funds_recipient).
+- Domena: później. Na razie adres https://portfolio-aleksandra-stachoeicz.alesta0303.workers.dev (Cloudflare Workers, static assets, `wrangler.jsonc`).

@@ -44,11 +44,16 @@ ${body}
 </main>
 <footer class="site-footer" id="contact">
   <p class="footer-cta">${T('footer.cta')}</p>
-  <a class="pill pill--big" href="mailto:${esc(contact.email)}">${T('footer.email_label')}</a>
+  <div class="footer-links">
+    <a class="pill pill--big pill--accent" href="mailto:${esc(contact.email)}">${T('footer.email_label')}</a>
+    <a class="pill pill--big" href="${esc(contact.linkedin)}" rel="me noopener" target="_blank">${T('footer.linkedin')} ↗</a>
+  </div>
+  <p class="footer-email">${esc(contact.email)}</p>
   <p class="footer-meta">© ${new Date().getFullYear()} Aleksandra Stachowicz. ${T('footer.rights')}</p>
 </footer>
 <script src="/assets/js/theme.js" defer></script>
 <script type="module" src="/assets/js/logo3d.js"></script>
+<script type="module" src="/assets/js/hero3d.js"></script>
 </body>
 </html>
 `;

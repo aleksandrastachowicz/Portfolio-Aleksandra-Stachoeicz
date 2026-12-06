@@ -66,3 +66,13 @@ a{color:inherit}
 .pillars dt{font-weight:700}
 .pillars dd{margin:0;color:var(--muted)}
 @media (max-width:480px){.pillars div{grid-template-columns:1fr;gap:4px}}
+.footer-links{display:flex;gap:12px;flex-wrap:wrap}
+.footer-email{margin:0;color:var(--muted);font-size:1rem}
+.hero-stage{position:relative}
+.hero-3d{position:absolute;inset:-6% -2% -10%;z-index:1;pointer-events:none}
+.hero-3d canvas{width:100%;height:100%;display:block;opacity:0;transition:opacity .6s var(--ease-out)}
+.hero-3d.is-3d canvas{opacity:1}
+.hero-name{position:relative;z-index:0}
+.hero-line{animation:rise .9s var(--ease-out) both}
+.hero-line+.hero-line{animation-delay:.08s}
+@keyframes rise{from{transform:translateY(40%);opacity:0}to{transform:none;opacity:1}}

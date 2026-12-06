@@ -1,13 +1,52 @@
 {
   "pl": {
-    "meta": { "title": "Aleksandra Stachowicz — UX & Visual Designer", "description": "Projektuję produkty, którym ludzie ufają: od researchu i procesów po interfejsy i identyfikację wizualną." },
-    "nav": { "projects": "Projekty", "graphics": "Grafika", "about": "O mnie", "contact": "Kontakt", "skip": "Przejdź do treści", "theme_to_light": "Włącz tryb jasny", "theme_to_dark": "Włącz tryb ciemny", "lang_label": "English version", "lang_short": "EN" },
-    "footer": { "cta": "Masz projekt? Porozmawiajmy.", "email_label": "Napisz do mnie", "rights": "Wszystkie prawa zastrzeżone." }
+    "meta": {
+      "title": "Aleksandra Stachowicz — UX & Visual Designer",
+      "description": "Projektuję produkty, którym ludzie ufają: od researchu i procesów po interfejsy i identyfikację wizualną."
+    },
+    "nav": {
+      "projects": "Projekty",
+      "graphics": "Grafika",
+      "about": "O mnie",
+      "contact": "Kontakt",
+      "skip": "Przejdź do treści",
+      "theme_to_light": "Włącz tryb jasny",
+      "theme_to_dark": "Włącz tryb ciemny",
+      "lang_label": "English version",
+      "lang_short": "EN"
+    },
+    "footer": {
+      "cta": "Masz projekt? Porozmawiajmy.",
+      "email_label": "Napisz do mnie",
+      "rights": "Wszystkie prawa zastrzeżone.",
+      "linkedin": "LinkedIn"
+    }
   },
   "en": {
-    "meta": { "title": "Aleksandra Stachowicz — UX & Visual Designer", "description": "I design products people trust: from research and processes to interfaces and visual identity." },
-    "nav": { "projects": "Work", "graphics": "Graphics", "about": "About", "contact": "Contact", "skip": "Skip to content", "theme_to_light": "Switch to light mode", "theme_to_dark": "Switch to dark mode", "lang_label": "Wersja polska", "lang_short": "PL" },
-    "footer": { "cta": "Have a project? Let’s talk.", "email_label": "Email me", "rights": "All rights reserved." }
+    "meta": {
+      "title": "Aleksandra Stachowicz — UX & Visual Designer",
+      "description": "I design products people trust: from research and processes to interfaces and visual identity."
+    },
+    "nav": {
+      "projects": "Work",
+      "graphics": "Graphics",
+      "about": "About",
+      "contact": "Contact",
+      "skip": "Skip to content",
+      "theme_to_light": "Switch to light mode",
+      "theme_to_dark": "Switch to dark mode",
+      "lang_label": "Wersja polska",
+      "lang_short": "PL"
+    },
+    "footer": {
+      "cta": "Have a project? Let’s talk.",
+      "email_label": "Email me",
+      "rights": "All rights reserved.",
+      "linkedin": "LinkedIn"
+    }
   },
-  "contact": { "email": "TODO-email@example.com", "linkedin": "TODO-linkedin" }
+  "contact": {
+    "email": "aleksandra.stachowicz.ux@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/aleksandra-stachowicz/"
+  }
 }
