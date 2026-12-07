@@ -267,3 +267,18 @@
   go.addEventListener('click', build);
   el.querySelector('.gd-again').addEventListener('click', function () { steps.innerHTML = ''; badge.hidden = true; go.hidden = false; pts = 0; update(); });
 })();
+
+// Collage strip: vertical scroll moves the prints sideways
+(function () {
+  var tr = document.querySelector('[data-track]');
+  if (!tr || matchMedia('(prefers-reduced-motion: reduce), (max-width: 820px)').matches) return;
+  var row = tr.querySelector('.gx-collages');
+  var size = function () { tr.style.setProperty('--th', (row.scrollWidth - innerWidth + innerHeight) + 'px'); };
+  var move = function () {
+    var r = tr.getBoundingClientRect(), max = row.scrollWidth - innerWidth;
+    var p = Math.max(0, Math.min(1, -r.top / (r.height - innerHeight)));
+    row.style.setProperty('--tx', (-p * max).toFixed(0) + 'px');
+  };
+  addEventListener('load', function () { size(); move(); }); addEventListener('resize', size);
+  addEventListener('scroll', function () { requestAnimationFrame(move); }, { passive: true }); size();
+})();

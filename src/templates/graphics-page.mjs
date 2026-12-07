@@ -5,8 +5,8 @@ const DRAW = ['d89', 'd98', 'o24c1', 'd104', 'o41c2', 'd108', 'd116', 'o51k4', '
 const PAIRS = [['pn106', 'na2'], ['pn107a', 'na1'], ['pd137', 'na5'], ['pn48c', 'na6'], ['pd120', 'na4'], ['pn75c', 'na7'], ['pn38c1', 'na8'], ['pn41c3', 'pa3'], ['pn80cc', 'pa10'], [null, 'na3']];
 const COLL = [52, 53, 55, 57, 58, 62, 63, 65, 67, 69, 73, 74, 75, 78, 79, 83, 85, 86];
 const T = {
-  pl: { title: 'Kolaże, grafiki AI i świrki', lead: 'Rysuję świrki, przerabiam je przez AI i wycinam kolaże. Tu nie ma briefu, jest kolor i zabawa.', ch: ['Rysunek', 'Rysunek → AI', 'Kolaże'], c1: 'Świrki to postaci, które rysuję od lat. Złap którąś i rzuć.', c2: 'Te same postaci przepuszczone przez AI. Najedź na rysunek, a rozpuści się w swoją wersję AI. Na telefonie stuknij.', c3: 'Wycinki ze starych rycin, zdjęć i atlasów, sklejone na nowo.', slider: 'Rysunek albo wersja AI', next: 'Następny projekt' },
-  en: { title: 'Collages, AI art and the quirks', lead: 'I draw quirky characters, run them through AI and cut collages. No brief here, just colour and play.', ch: ['Drawing', 'Drawing → AI', 'Collages'], c1: 'The quirks are characters I have been drawing for years. Grab one and throw it.', c2: 'The same characters run through AI. Hover a drawing and it melts into its AI version. On a phone, tap it.', c3: 'Cut-outs from old engravings, photos and atlases, glued back together.', slider: 'Drawing or AI version', next: 'Next project' },
+  pl: { title: 'Kolaże, grafiki AI i świrki', lead: 'Rysuję świrki, przerabiam je przez AI i wycinam kolaże. Tu nie ma briefu, jest kolor i zabawa.', ch: ['Rysunek', 'Kolaże', 'Rysunek → AI'], c1: 'Świrki to postaci, które rysuję od lat. Złap którąś i rzuć.', c2: 'Te same postaci przepuszczone przez AI. Najedź na rysunek, a rozpuści się w swoją wersję AI. Na telefonie stuknij.', c3: 'Wycinki ze starych rycin, zdjęć i atlasów, sklejone na nowo.', slider: 'Rysunek albo wersja AI', next: 'Następny projekt' },
+  en: { title: 'Collages, AI art and the quirks', lead: 'I draw quirky characters, run them through AI and cut collages. No brief here, just colour and play.', ch: ['Drawing', 'Collages', 'Drawing → AI'], c1: 'The quirks are characters I have been drawing for years. Grab one and throw it.', c2: 'The same characters run through AI. Hover a drawing and it melts into its AI version. On a phone, tap it.', c3: 'Cut-outs from old engravings, photos and atlases, glued back together.', slider: 'Drawing or AI version', next: 'Next project' },
 };
 
 export function graphicsPage({ lang, project, next, nextHref }) {
@@ -20,7 +20,7 @@ export function graphicsPage({ lang, project, next, nextHref }) {
     <p class="cs-kicker">${esc(project.client[lang])} · ${esc(project.year)}</p>
     <h1 class="cs-title">${esc(t.title)}</h1>
     <p class="gx-lead">${esc(t.lead)}</p>
-    <nav class="gx-chapters" aria-label="${esc(project.client[lang])}">${t.ch.map((c, i) => `<a href="#ch${i + 1}">${esc(c)}</a>`).join('')}</nav>
+    <nav class="gx-chapters" aria-label="${esc(project.client[lang])}">${t.ch.map((c, i) => `<a href="#ch${[1, 3, 2][i]}">${esc(c)}</a>`).join('')}</nav>
     <span class="cs-word" aria-hidden="true">${esc(project.word[lang])}</span>
   </header>
 
@@ -32,28 +32,28 @@ export function graphicsPage({ lang, project, next, nextHref }) {
     </div>
   </section>
 
+  <section class="gx-zone" data-zone="pink" aria-labelledby="ch3">
+    ${head(1, 'ch3')}
+    <p class="gx-intro">${esc(t.c3)}</p>
+    <div class="gx-track" data-track><div class="gx-collages">
+      ${COLL.map((n, i) => `<figure class="gx-cut" data-cut style="--r:${(i % 5) - 2}deg"><img src="${g('c' + n + '.webp')}" alt="" loading="lazy"></figure>`).join('')}
+    </div></div>
+  </section>
+
   <section class="gx-zone" data-zone="night" aria-labelledby="ch2">
-    ${head(1, 'ch2')}
+    ${head(2, 'ch2')}
     <p class="gx-intro">${esc(t.c2)}</p>
     <div class="gx-pairs">
       ${PAIRS.map(([d, a], i) => d === null ? `
       <div class="gx-pair" data-reveal><div class="gx-morph solo"><img class="gx-fallback" src="${g(a + '.webp')}" alt="" loading="lazy"></div></div>` : `
       <div class="gx-pair" data-reveal>
         <div class="gx-morph" data-morph>
-          <canvas class="gx-depth" data-depth="${g(a + '.webp')}" data-map="${g(a + '.webp')}" data-draw="${g(d + '.webp')}" role="img" aria-label="${esc(t.ch[1])}"></canvas>
+          <canvas class="gx-depth" data-depth="${g(a + '.webp')}" data-map="${g(a + '.webp')}" data-draw="${g(d + '.webp')}" role="img" aria-label="${esc(t.ch[2])}"></canvas>
           <img class="gx-fallback" src="${g(d + '.webp')}" alt="" loading="lazy">
           <input type="range" min="0" max="100" value="0" aria-label="${esc(t.slider)}">
           <span class="gx-meter" aria-hidden="true"><i></i></span>
         </div>
       </div>`).join('')}
-    </div>
-  </section>
-
-  <section class="gx-zone" data-zone="pink" aria-labelledby="ch3">
-    ${head(2, 'ch3')}
-    <p class="gx-intro">${esc(t.c3)}</p>
-    <div class="gx-collages">
-      ${COLL.map((n, i) => `<figure class="gx-cut" data-cut style="--r:${(i % 5) - 2}deg"><img src="${g('c' + n + '.webp')}" alt="" loading="lazy"></figure>`).join('')}
     </div>
   </section>
 

@@ -216,3 +216,10 @@
 .gd-card.on{background:var(--teal);color:#fff}
 .gd-levels [aria-checked="true"]{background:var(--teal)}
 .gd-check{border-color:var(--teal)}
+/* collages: a pinned horizontal strip, big prints you scroll through */
+.gx-track{position:relative;height:var(--th,300vh)}
+.gx-track .gx-collages{position:sticky;top:0;height:100vh;display:flex;align-items:center;gap:clamp(24px,4vw,64px);columns:auto;padding:0 var(--gutter);will-change:transform;transform:translateX(var(--tx,0px));width:max-content}
+.gx-track .gx-cut{flex:none;height:min(72vh,760px);margin:0;box-shadow:0 30px 60px -30px rgba(15,15,15,.45)}
+.gx-track .gx-cut img{height:100%;width:auto}
+.gx-track .gx-cut:nth-child(odd){translate:0 -4vh}.gx-track .gx-cut:nth-child(even){translate:0 5vh}
+@media (max-width:820px),(prefers-reduced-motion:reduce){.gx-track{height:auto}.gx-track .gx-collages{position:static;height:auto;width:auto;flex-wrap:nowrap;overflow-x:auto;transform:none;scroll-snap-type:x mandatory}.gx-track .gx-cut{height:60vh;scroll-snap-align:center}}
