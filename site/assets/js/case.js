@@ -224,7 +224,9 @@
   if (!el) return;
   var D = JSON.parse(el.dataset.gid), lvl = 2, pts = 0;
   var steps = el.querySelector('.gd-steps'), go = el.querySelector('.gd-go'), badge = el.querySelector('.gd-badge');
-  var bar = el.querySelector('.gd-bar i'), ptsEl = el.querySelector('.gd-pts b');
+  var feet = el.querySelectorAll('.gd-foot'), ptsEl = el.querySelector('.gd-pts b');
+  var cards = el.querySelectorAll('.gd-card');
+  cards.forEach(function (c) { c.addEventListener('click', function () { cards.forEach(function (x) { x.classList.toggle('on', x === c); }); c.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' }); }); });
   el.querySelectorAll('[data-lvl]').forEach(function (b) {
     b.addEventListener('click', function () {
       lvl = +b.dataset.lvl;
@@ -233,7 +235,8 @@
   });
   var update = function () {
     var all = steps.querySelectorAll('.gd-check'), on = steps.querySelectorAll('.gd-check[aria-pressed="true"]');
-    bar.style.width = (all.length ? on.length / all.length * 100 : 0) + '%';
+    var k = all.length ? Math.round(on.length / all.length * feet.length) : 0;
+    feet.forEach(function (f, i) { f.classList.toggle('on', i < k); });
     ptsEl.textContent = pts;
     if (all.length && on.length === all.length) { badge.hidden = false; }
   };

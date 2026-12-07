@@ -49,8 +49,9 @@ export function casePage({ lang, project, c, next, nextHref }) {
     <div class="gd" data-gid='${JSON.stringify(D).replace(/'/g, '&#39;')}'>
       <div class="gd-phone">
         <div class="gd-screen">
-          <div class="gd-top"><span class="gd-pts"><b>0</b> ${esc(D.points)}</span><span class="gd-bar"><i></i></span></div>
-          <p class="gd-task">${esc(D.task)}</p>
+          <div class="gd-top"><span class="gd-pts"><b>0</b> ${esc(D.points)}</span></div>
+          <div class="gd-path" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<svg class="gd-foot${i % 2 ? ' r' : ''}" viewBox="0 0 12 20"><ellipse cx="6" cy="12" rx="4.2" ry="6.5"/><circle cx="3" cy="3" r="1.6"/><circle cx="6.5" cy="2" r="1.7"/><circle cx="9.6" cy="3.4" r="1.4"/></svg>`).join('')}</div>
+          <div class="gd-cards" tabindex="0">${(D.tasks || [D.task]).map((x, i) => `<span class="gd-card${i ? '' : ' on'}">${esc(x)}</span>`).join('')}</div>
           <div class="gd-levels" role="radiogroup">${D.levels.map((l, i) => `<button type="button" role="radio" aria-checked="${i === 1}" data-lvl="${i + 1}">${esc(l)}</button>`).join('')}</div>
           <button type="button" class="gd-go">${esc(D.go)}</button>
           <ol class="gd-steps" aria-live="polite"></ol>

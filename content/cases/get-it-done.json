@@ -255,7 +255,12 @@
           ]
         ]
       ],
-      "hint": "To działający prototyp pomysłu, zbudowany na nowo w moim systemie. Wybierz poziom, rozbij zadanie i odhaczaj kroki kciukiem po prawej."
+      "hint": "To działający prototyp pomysłu, zbudowany na nowo w moim systemie. Wybierz poziom, rozbij zadanie i odhaczaj kroki kciukiem po prawej.",
+      "tasks": [
+        "Posprzątaj kuchnię",
+        "Przyjmij gości",
+        "Znajdź hobby"
+      ]
     }
   },
   "en": {
@@ -506,7 +511,12 @@
           ]
         ]
       ],
-      "hint": "A working prototype of the idea, rebuilt in my own system. Pick a level, break the task down and tick steps off with your thumb on the right."
+      "hint": "A working prototype of the idea, rebuilt in my own system. Pick a level, break the task down and tick steps off with your thumb on the right.",
+      "tasks": [
+        "Clean the kitchen",
+        "Host friends",
+        "Find a hobby"
+      ]
     }
   }
 }

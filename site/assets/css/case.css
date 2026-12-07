@@ -202,3 +202,17 @@
 .gd-badge[hidden],.gd-go[hidden]{display:none}
 .cs,.cs-intro{padding-top:clamp(96px,12vw,192px)}
 .gx-zone{padding-top:clamp(120px,14vw,220px)}
+/* GSD style mix: its teal with my pink */
+.gd-screen{background:#F4FBFB;--teal:#1E9C9C}
+.gd-pts b{color:var(--teal)}
+.gd-path{display:flex;justify-content:space-between;align-items:end;height:26px;padding:0 4px}
+.gd-foot{width:11px;height:18px;fill:rgba(15,15,15,.12);transform:rotate(-10deg) translateY(-4px);transition:fill .3s,transform .4s cubic-bezier(.3,1.6,.5,1)}
+.gd-foot.r{transform:rotate(10deg)}
+.gd-foot.on{fill:var(--teal);transform:rotate(-10deg) translateY(-8px)}
+.gd-foot.r.on{transform:rotate(10deg) translateY(0)}
+.gd-cards{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:4px 20px 8px;scrollbar-width:none}
+.gd-cards::-webkit-scrollbar{display:none}
+.gd-card{flex:0 0 78%;scroll-snap-align:start;padding:18px;border-radius:20px;background:#fff;font:800 1.375rem/1.1 var(--font-display);letter-spacing:-.02em;box-shadow:0 8px 20px -12px rgba(30,156,156,.5);cursor:pointer}
+.gd-card.on{background:var(--teal);color:#fff}
+.gd-levels [aria-checked="true"]{background:var(--teal)}
+.gd-check{border-color:var(--teal)}
