@@ -4,7 +4,8 @@ import { esc } from '../i18n.mjs';
 const DRAW = ['d89', 'd98', 'o24c1', 'd104', 'o41c2', 'd108', 'd116', 'o51k4', 'd123', 'd128', 'o41c4', 'd130', 'd134', 'd135', 'd138'];
 const PAIRS = [['pn106', 'na2'], ['pn107a', 'na1'], ['pd137', 'na5'], ['pn48c', 'na6'], ['pd120', 'na4'], ['pn75c', 'na7'], ['pn38c1', 'na8'], ['pn41c3', 'pa3'], ['pn80cc', 'pa10'], [null, 'na3']];
 const AR = { na1: '528/1000', na2: '646/1000', na3: '674/1000', na4: '598/1000', na5: '778/1000', na6: '778/1000', na7: '778/1000', na8: '778/1000', pa3: '778/1000', pa10: '778/1000' };
-const COLL = [52, 53, 55, 57, 58, 62, 63, 65, 67, 69, 73, 74, 75, 78, 79, 83, 85, 86];
+// in the order she posted them on @st.aleksandra.collage
+const COLL = ['k15', 'k17', 'k18', 'c62', 'c86', 'c57', 'k40', 'k49', 'c53', 'k54', 'c65', 'k63', 'k76', 'k81', 'k86', 'c74'];
 const T = {
   pl: { title: 'Kolaże, grafiki AI i świrki', lead: 'Rysuję świrki, przerabiam je przez AI i wycinam kolaże. Tu nie ma briefu, jest kolor i zabawa.', ch: ['Rysunek', 'Kolaże', 'Rysunek → AI'], c1: 'Świrki to postaci, które rysuję od lat. Złap którąś i rzuć.', c2: 'Te same postaci przepuszczone przez AI. Najedź na rysunek, a rozpuści się w swoją wersję AI. Na telefonie stuknij.', c3: 'Wycinki ze starych rycin, zdjęć i atlasów, sklejone na nowo.', slider: 'Rysunek albo wersja AI', next: 'Następny projekt' },
   en: { title: 'Collages, AI art and the quirks', lead: 'I draw quirky characters, run them through AI and cut collages. No brief here, just colour and play.', ch: ['Drawing', 'Collages', 'Drawing → AI'], c1: 'The quirks are characters I have been drawing for years. Grab one and throw it.', c2: 'The same characters run through AI. Hover a drawing and it melts into its AI version. On a phone, tap it.', c3: 'Cut-outs from old engravings, photos and atlases, glued back together.', slider: 'Drawing or AI version', next: 'Next project' },
@@ -37,7 +38,7 @@ export function graphicsPage({ lang, project, next, nextHref }) {
     ${head(1, 'ch3')}
     <p class="gx-intro">${esc(t.c3)}</p>
     <div class="gx-track" data-track><div class="gx-collages">
-      ${COLL.map((n, i) => `<figure class="gx-cut" data-cut style="--r:${(i % 5) - 2}deg"><img src="${g('c' + n + '.webp')}" alt="" loading="lazy"></figure>`).join('')}
+      ${COLL.map((n, i) => `<figure class="gx-cut" data-cut style="--r:${(i % 5) - 2}deg"><img src="${g(n + '.webp')}" alt="" loading="lazy"></figure>`).join('')}
     </div></div>
   </section>
 
