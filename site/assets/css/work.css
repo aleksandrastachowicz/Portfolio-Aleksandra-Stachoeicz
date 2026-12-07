@@ -52,32 +52,24 @@
 
 
 /* Tiles: each project lives in its own colour world; screens and prints are cut-out stickers; a świrek peeks out on hover */
-.tiles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(20px,3vw,40px);row-gap:clamp(64px,8vw,128px);padding:0 var(--gutter);align-items:start}
-.tile.wide{grid-column:span 7}
-.tile.narrow{grid-column:span 5}
-.tile:nth-child(4n+2),.tile:nth-child(4n+4){margin-top:clamp(0px,9vw,144px)}
-@media (max-width:820px){.tile.wide,.tile.narrow{grid-column:1/-1}.tile:nth-child(n){margin-top:0}}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,3vw,40px);row-gap:clamp(56px,7vw,96px);padding:0 var(--gutter)}
+@media (max-width:820px){.tiles{grid-template-columns:1fr}}
+
 .tile{display:flex;flex-direction:column;gap:16px;text-decoration:none;color:inherit;outline:none}
-.tile-media{--px:0;--py:0;position:relative;display:block;height:clamp(380px,40vw,620px);border-radius:var(--radius-tile);background:var(--bg);overflow:hidden;isolation:isolate;transition:border-radius .5s var(--ease-out)}
-.tile.narrow .tile-media{height:clamp(420px,44vw,680px)}
-@media (max-width:820px){.tile .tile-media,.tile.narrow .tile-media{height:auto;aspect-ratio:4/5}}
-.tile:hover .tile-media{border-radius:calc(var(--radius-tile) * 2)}
+.tile-media{--px:0;--py:0;position:relative;display:block;aspect-ratio:5/4;border-radius:var(--radius-tile);background:var(--bg);overflow:hidden;isolation:isolate;transition:border-radius .5s var(--ease-out)}
 .tile:focus-visible .tile-media{outline:3px solid var(--accent-text);outline-offset:4px}
-.tile-word{position:absolute;left:-.04em;bottom:-.12em;z-index:0;font:900 clamp(7rem,17vw,18rem)/.8 var(--font-display);letter-spacing:-.06em;color:var(--ink);white-space:nowrap;transform:translateX(calc(var(--px) * -32px));transition:transform .8s var(--ease-out)}
-.tile.narrow .tile-word{font-size:clamp(6rem,13vw,13rem)}
+.tile-word{position:absolute;left:-.04em;bottom:-.1em;z-index:0;font:900 clamp(5rem,12vw,13rem)/.8 var(--font-display);letter-spacing:-.06em;color:var(--ink);white-space:pre;transform:translateX(calc(var(--px) * -32px));transition:transform .8s var(--ease-out)}
 .tile-meta{position:absolute;left:22px;right:22px;top:18px;z-index:5;display:flex;justify-content:space-between;font-size:.875rem;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
 .dev{position:absolute;z-index:2;display:block;overflow:hidden;transition:transform .7s var(--ease-out),box-shadow .7s var(--ease-out);box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 40px -18px rgba(0,0,0,.45)}
 .tile:hover .dev{box-shadow:0 1px 0 rgba(0,0,0,.04),0 34px 60px -24px rgba(0,0,0,.5)}
 .dev .shot{display:block;width:100%;height:auto}
 /* phones */
 .phone{width:clamp(104px,22%,188px);aspect-ratio:390/843;border-radius:clamp(16px,2.2vw,28px);border:clamp(4px,.5vw,7px) solid #0F0F0F;background:#0F0F0F}
-.tile.narrow .phone{width:clamp(96px,28%,176px)}
 .phone .shot{height:100%;object-fit:cover;object-position:top;border-radius:inherit}
 .phone.p1{left:22%;top:13%;--r:-6deg;transform:translate(calc(var(--px)*-14px),calc(var(--py)*-10px)) rotate(var(--r))}
 .phone.p2{left:44%;top:7%;z-index:3;--r:3deg;transform:translate(calc(var(--px)*8px),calc(var(--py)*-6px)) rotate(var(--r))}
 .phone.p3{left:66%;top:16%;--r:8deg;transform:translate(calc(var(--px)*16px),calc(var(--py)*10px)) rotate(var(--r))}
 .kind-phones:has(.p3) .p1{left:10%}.kind-phones:has(.p3) .p2{left:36%}.kind-phones:has(.p3) .p3{left:62%}
-.tile.narrow .phone.p1{left:12%}.tile.narrow .phone.p2{left:48%}
 .tile:hover .phone.p1{transform:translate(-18px,-10px) rotate(calc(var(--r) - 4deg))}
 .tile:hover .phone.p2{transform:translate(0,-22px) rotate(0deg)}
 .tile:hover .phone.p3{transform:translate(18px,-8px) rotate(calc(var(--r) + 4deg))}
@@ -90,12 +82,12 @@
 .tile:hover .browser.b1{transform:translate(-14px,-12px) rotate(-5deg)}
 .tile:hover .browser.b2{transform:translate(16px,10px) rotate(7deg)}
 /* stickers: prints, collages, drawings */
-.sticker{border:clamp(5px,.6vw,9px) solid #FBFBFB;border-radius:10px;background:#FBFBFB;width:34%}
+.sticker{border-radius:8px;width:34%}
 .sticker .shot{aspect-ratio:3/4;object-fit:cover;border-radius:4px}
 .sticker.s1{left:6%;top:16%;--r:-9deg;transform:translate(calc(var(--px)*-16px),calc(var(--py)*-10px)) rotate(var(--r))}
 .sticker.s2{left:34%;top:8%;z-index:3;--r:3deg;transform:translate(calc(var(--px)*8px),calc(var(--py)*-6px)) rotate(var(--r))}
 .sticker.s3{left:61%;top:20%;--r:10deg;transform:translate(calc(var(--px)*18px),calc(var(--py)*10px)) rotate(var(--r))}
-.kind-photos .sticker{width:40%}.kind-photos .s1{left:10%}.kind-photos .s2{left:48%;top:14%}
+.kind-photos .s1{left:8%;top:22%}.kind-photos .s2{left:33%;top:7%;width:36%}.kind-photos .s2 .shot{aspect-ratio:3/4}.kind-photos .s3{left:62%;top:24%}
 .sticker.solo{width:min(56%,440px);left:22%;top:10%;background:#FBFBFB;transform:translate(calc(var(--px)*-12px),calc(var(--py)*-10px)) rotate(-4deg)}
 .sticker.solo .shot{aspect-ratio:688/655;object-fit:contain}
 .tile:hover .sticker.s1{transform:translate(-22px,-8px) rotate(calc(var(--r) - 5deg))}
@@ -129,5 +121,4 @@
 .tile-tags{color:var(--muted);font-size:.9375rem}
 .tile:hover .tile-title strong{color:var(--accent-text)}
 @media (prefers-reduced-motion:reduce){.dev,.tile-word,.peek,.tile-media{transition:none}}
-.tile.narrow .kind-phones:has(.p3) .phone{width:clamp(88px,26%,160px)}
-.tile.narrow .kind-phones:has(.p3) .p1{left:5%;top:16%}.tile.narrow .kind-phones:has(.p3) .p2{left:37%;top:8%}.tile.narrow .kind-phones:has(.p3) .p3{left:68%;top:18%}
+.kind-single .sticker.solo{width:42%;left:auto;right:6%;top:8%}

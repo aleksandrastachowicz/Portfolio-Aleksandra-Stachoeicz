@@ -114,6 +114,7 @@
    "kind": "photos",
    "items": [
     "zach-posters",
+    "zach-poster",
     "zach-print"
    ]
   },
@@ -211,8 +212,8 @@
   "slug": "weryfikacje",
   "num": "06",
   "word": {
-   "pl": "ID",
-   "en": "ID"
+   "pl": "Zaufanie",
+   "en": "Trust"
   },
   "color": "#D6E9FF",
   "year": "2026",
@@ -296,8 +297,8 @@
   "slug": "get-it-done",
   "num": "08",
   "word": {
-   "pl": "Done",
-   "en": "Done"
+   "pl": "Get sh*t\ndone",
+   "en": "Get sh*t\ndone"
   },
   "color": "#E8FFAA",
   "year": "2021",
