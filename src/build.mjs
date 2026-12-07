@@ -4,7 +4,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assertSameKeys } from './i18n.mjs';
 import { layout } from './templates/layout.mjs';
-import { home, brand } from './templates/home.mjs';
+import { home, brand, graphics, intro, about } from './templates/home.mjs';
 import { work, clients } from './templates/work.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -24,6 +24,7 @@ try {
   assertSameKeys(site.en, site.pl, 'en', 'pl');
   const homeCopy = load('home.json');
   const projects = load('projects.json');
+  const frames = load('intro-frames.json');
   assertSameKeys(homeCopy.pl, homeCopy.en, 'pl', 'en');
   assertSameKeys(homeCopy.en, homeCopy.pl, 'en', 'pl');
 
@@ -34,7 +35,7 @@ try {
     const html = layout({
       lang, dict, path, altPath, contact: site.contact,
       title: site[lang].meta.title, description: site[lang].meta.description,
-      body: home({ lang, dict }) + brand({ lang, dict }) + work({ lang, dict, projects }) + clients({ lang, dict }),
+      body: intro({ frames }) + home({ lang, dict }) + brand({ lang, dict }) + work({ lang, dict, projects }) + clients({ lang, dict }) + graphics({ lang, dict }) + about({ lang, dict }),
     });
     write(lang === 'pl' ? 'index.html' : 'en/index.html', html);
   }

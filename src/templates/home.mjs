@@ -47,3 +47,43 @@ export function brand({ lang, dict }) {
   </div>
 </section>`;
 }
+
+const SWIRLS = [['s4', '#FFCADE', 4, 10], ['s1', '#BFA9FB', 22, 46], ['s3', '#C5ED5E', 40, 8], ['s7', '#A0CCFF', 58, 44], ['s8', '#E8D4FE', 76, 12], ['s5', '#E8FFAA', 88, 50]];
+
+export function graphics({ lang, dict }) {
+  const T = (k) => esc(t(dict, k, lang));
+  return `<section class="graphics" id="graphics" aria-labelledby="graphics-title">
+  <div class="section-head">
+    <h2 id="graphics-title">${T('home.graphics.title')}</h2>
+    <p class="kicker">${T('home.graphics.kicker')}</p>
+  </div>
+  <div class="swirl-stage" data-swirl-stage>
+    <p class="swirl-lead">${T('home.graphics.lead')}</p>
+    ${SWIRLS.map(([id, c, x, y], i) => `<button class="swirl-char" type="button" style="--fill:${c};--x:${x}%;--y:${y}%;--d:${3 + (i % 3) * 0.7}s;--delay:-${i * 0.6}s" data-swirl="${id}" aria-label="${T('home.graphics.hint')}"></button>`).join('')}
+  </div>
+</section>`;
+}
+
+export function intro({ frames }) {
+  return `<div class="intro" id="intro" aria-hidden="true" data-frames='${esc(JSON.stringify(frames))}'><div class="intro-row"><span>A</span><span class="intro-slot"></span><span>Z</span></div></div>`;
+}
+
+export function about({ lang, dict }) {
+  const T = (k) => esc(t(dict, k, lang));
+  const services = dict.home.about.services;
+  return `<section class="about" id="about" aria-labelledby="about-title">
+  <div class="section-head">
+    <h2 id="about-title">${T('home.about.title')}</h2>
+    <p class="kicker">${T('home.about.kicker')}</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-photo" role="img" aria-label="${T('home.about.photo_alt')}"><span class="about-photo-mark"></span></div>
+    <div class="about-text">
+      <p class="about-lead">${T('home.about.p1')}</p>
+      <p>${T('home.about.p2')}</p>
+      <h3 class="label">${T('home.about.services_title')}</h3>
+      <ol class="services">${services.map((s, i) => `<li><span class="num">0${i + 1}</span><strong>${esc(s.t)}</strong><span>${esc(s.d)}</span></li>`).join('')}</ol>
+    </div>
+  </div>
+</section>`;
+}

@@ -41,6 +41,39 @@
     },
     "clients": {
       "title": "Współpracowałam z"
+    },
+    "graphics": {
+      "num": "(09)",
+      "title": "Grafika",
+      "kicker": "Ilustracja · świrki",
+      "lead": "Rysuję postacie, które nazywam świrkami. Pojawiają się w mojej marce, na plakatach i w merchu. Porusz kursorem — patrzą na Ciebie.",
+      "hint": "Kliknij świrka"
+    },
+    "about": {
+      "title": "O mnie",
+      "kicker": "UX & Visual Designer",
+      "p1": "Jestem projektantką UX i graficzką. Łączę research z warstwą wizualną: najpierw rozumiem ludzi i proces, potem projektuję interfejs, który da się zrozumieć od pierwszego spojrzenia.",
+      "p2": "Dziś projektuję aplikację Moje Siepomaga — weryfikacje, pełnomocnictwa online i Program Codzienne Wydatki, z którego korzystają tysiące osób w trudnej sytuacji. Wcześniej w Crafton pracowałam nad systemem rejestracji własności intelektualnej dla Saudi Authority for Intellectual Property.",
+      "services_title": "W czym mogę pomóc",
+      "services": [
+        {
+          "t": "UX research",
+          "d": "Wywiady, testy użyteczności, analiza zgłoszeń i danych — żeby decyzje opierały się na faktach."
+        },
+        {
+          "t": "Projektowanie produktów",
+          "d": "Złożone procesy, formularze i aplikacje mobilne: od przepływów po gotowe ekrany i prototypy."
+        },
+        {
+          "t": "Identyfikacja wizualna",
+          "d": "Logo, kolory, typografia i materiały — spójna marka od strategii po zastosowania."
+        },
+        {
+          "t": "Ilustracja",
+          "d": "Postacie i grafiki, które nadają marce i produktowi charakter."
+        }
+      ],
+      "photo_alt": "Aleksandra Stachowicz"
     }
   },
   "en": {
@@ -85,6 +118,39 @@
     },
     "clients": {
       "title": "I’ve worked with"
+    },
+    "graphics": {
+      "num": "(09)",
+      "title": "Graphics",
+      "kicker": "Illustration · the quirks",
+      "lead": "I draw characters I call świrki — little quirks. They live in my brand, on posters and on merch. Move your cursor — they’re watching you.",
+      "hint": "Click a character"
+    },
+    "about": {
+      "title": "About",
+      "kicker": "UX & Visual Designer",
+      "p1": "I’m a UX and graphic designer. I combine research with visual craft: first I understand people and the process, then I design an interface that makes sense at first glance.",
+      "p2": "Today I design the Moje Siepomaga app — verification, online power of attorney and the Everyday Expenses Programme used by thousands of people in difficult situations. Before that, at Crafton, I worked on the intellectual-property registration system for the Saudi Authority for Intellectual Property.",
+      "services_title": "How I can help",
+      "services": [
+        {
+          "t": "UX research",
+          "d": "Interviews, usability tests, support tickets and data — so decisions rest on facts."
+        },
+        {
+          "t": "Product design",
+          "d": "Complex processes, forms and mobile apps: from flows to finished screens and prototypes."
+        },
+        {
+          "t": "Visual identity",
+          "d": "Logo, colour, type and collateral — a consistent brand from strategy to applications."
+        },
+        {
+          "t": "Illustration",
+          "d": "Characters and graphics that give a brand and a product personality."
+        }
+      ],
+      "photo_alt": "Aleksandra Stachowicz"
     }
   }
 }
