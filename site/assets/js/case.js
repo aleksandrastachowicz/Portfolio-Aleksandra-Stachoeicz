@@ -118,3 +118,87 @@
     li.addEventListener('pointerleave', function () { ph.style.removeProperty('--ry'); ph.style.removeProperty('--rx'); });
   });
 })();
+
+// Graphics gallery: colour zones, sliding chapter words, collage cut-ins, drawing/AI slider, depth parallax.
+(function () {
+  var gx = document.querySelector('.gx');
+  if (!gx) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var zones = gx.querySelectorAll('[data-zone]');
+  var zio = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) gx.dataset.zone = e.target.dataset.zone; });
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  zones.forEach(function (z) { zio.observe(z); });
+  addEventListener('scroll', function () {
+    if (window.scrollY < 200) delete gx.dataset.zone;
+  }, { passive: true });
+
+  var words = gx.querySelectorAll('[data-slide]');
+  if (!reduce) addEventListener('scroll', function () {
+    requestAnimationFrame(function () {
+      words.forEach(function (w) {
+        var r = w.getBoundingClientRect();
+        var t = (innerHeight - r.top) / (innerHeight + r.height);
+        w.style.setProperty('--sl', ((0.5 - t) * 30).toFixed(1) + 'vw');
+      });
+    });
+  }, { passive: true });
+
+  var cio = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); cio.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  gx.querySelectorAll('[data-cut]').forEach(function (c) { cio.observe(c); });
+
+  gx.querySelectorAll('[data-morph]').forEach(function (m) {
+    var input = m.querySelector('input');
+    input.addEventListener('input', function () { m.style.setProperty('--pos', input.value + '%'); });
+  });
+
+  // Depth parallax: the AI image is displaced by its depth map, following the pointer or a slow idle drift.
+  var VS = 'attribute vec2 p;varying vec2 uv;void main(){uv=p*0.5+0.5;uv.y=1.0-uv.y;gl_Position=vec4(p,0.0,1.0);}';
+  var FS = 'precision mediump float;varying vec2 uv;uniform sampler2D img;uniform sampler2D dep;uniform vec2 m;uniform vec2 sc;' +
+    'void main(){vec2 u=(uv-0.5)*sc+0.5;float d=texture2D(dep,u).r;vec2 o=m*(d-0.45)*0.035;gl_FragColor=texture2D(img,u+o);}';
+  var load = function (src) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = src; }); };
+  var setup = function (cv) {
+    var gl = cv.getContext('webgl', { premultipliedAlpha: false });
+    if (!gl) return;
+    Promise.all([load(cv.dataset.depth), load(cv.dataset.map)]).then(function (ims) {
+      var sh = function (t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+      var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
+      var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      ims.forEach(function (im, i) {
+        var tx = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tx);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      });
+      gl.uniform1i(gl.getUniformLocation(pr, 'img'), 0); gl.uniform1i(gl.getUniformLocation(pr, 'dep'), 1);
+      var um = gl.getUniformLocation(pr, 'm'), us = gl.getUniformLocation(pr, 'sc');
+      var box = cv.parentElement; box.classList.add('gl');
+      var tx = 0, ty = 0, cx = 0, cy = 0, over = false, vis = false, raf = 0;
+      var size = function () {
+        var r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+        cv.width = r.width * dpr; cv.height = r.height * dpr; gl.viewport(0, 0, cv.width, cv.height);
+        var ia = ims[0].width / ims[0].height, ca = r.width / r.height; // cover
+        gl.uniform2f(us, ca > ia ? 1 : ca / ia, ca > ia ? ia / ca : 1);
+      };
+      size(); addEventListener('resize', size);
+      box.addEventListener('pointermove', function (e) {
+        var r = box.getBoundingClientRect(); over = true;
+        tx = ((e.clientX - r.left) / r.width - 0.5) * 2; ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      });
+      box.addEventListener('pointerleave', function () { over = false; });
+      var frame = function (now) {
+        if (!over) { tx = reduce ? 0 : Math.sin(now / 1700) * 0.7; ty = reduce ? 0 : Math.cos(now / 2300) * 0.5; }
+        cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
+        gl.uniform2f(um, -cx, -cy); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        if (vis) raf = requestAnimationFrame(frame);
+      };
+      new IntersectionObserver(function (es) {
+        vis = es[0].isIntersecting; cancelAnimationFrame(raf); if (vis) raf = requestAnimationFrame(frame);
+      }).observe(cv);
+    }).catch(function () {});
+  };
+  gx.querySelectorAll('[data-depth]').forEach(setup);
+})();

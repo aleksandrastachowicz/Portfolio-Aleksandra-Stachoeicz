@@ -32,7 +32,7 @@ export function layout({ lang, dict, title, description, path, altPath, body, co
   <a class="site-brand" href="${lang === 'pl' ? '/' : '/en/'}" aria-label="Aleksandra Stachowicz — start"></a>
   <nav class="site-nav" aria-label="${lang === 'pl' ? 'Główna' : 'Main'}">
     <a href="${home}#projects">${T('nav.projects')}</a>
-    <a href="${home}#graphics">${T('nav.graphics')}</a>
+    <a href="${lang === 'pl' ? '/projekty/grafika/' : '/en/projects/grafika/'}">${T('nav.graphics')}</a>
     <a href="${home}#about">${T('nav.about')}</a>
     <a class="pill" href="#contact">${T('nav.contact')}</a>
     <a class="lang" href="${altPath}" hreflang="${otherLang}" lang="${otherLang}" aria-label="${T('nav.lang_label')}">${T('nav.lang_short')}</a>
