@@ -1,0 +1,251 @@
+{
+  "slug": "pcw",
+  "pl": {
+    "lead": "Program, który pokrywa codzienne wydatki osób w trudnej sytuacji. Zaprojektowałam drogę od wniosku po rozliczenie paragonu w aplikacji Moje Siepomaga.",
+    "facts": [
+      [
+        "Klient",
+        "Siepomaga"
+      ],
+      [
+        "Rok",
+        "2026"
+      ],
+      [
+        "Rola",
+        "UX designerka"
+      ],
+      [
+        "Zakres",
+        "Wniosek, rozliczanie, zgody, AI"
+      ]
+    ],
+    "context_title": "Punkt wyjścia",
+    "context": "Program Codzienne Wydatki zastąpił wcześniejsze Comiesięczne Wsparcie Siepomaga. Osoby w programie mogą rozliczać do 5000 zł miesięcznie: rachunki, czynsz, jedzenie. Każdy wydatek trzeba potwierdzić dokumentem, a z aplikacji korzystają ludzie w trudnej sytuacji, często na telefonie i w biegu.",
+    "goal_title": "Co miało się udać",
+    "goals": [
+      "Wniosek do wypełnienia w kilka minut, bez szukania instrukcji poza aplikacją",
+      "Rozliczenie paragonu w trzech krokach",
+      "Jasna zgoda na sprawdzanie dokumentów przez AI, z wyjściem bez konsekwencji"
+    ],
+    "flows_title": "Przeklikaj sam",
+    "flows_hint": "Kliknij w ekran albo w krok obok. Świrek mówi, dlaczego tak.",
+    "flows": [
+      {
+        "name": "Dołączenie do programu",
+        "steps": [
+          [
+            "02",
+            "Karta na pulpicie",
+            "Program zaczyna się od karty na pulpicie, nie od regulaminu. Najpierw korzyść, potem formularz."
+          ],
+          [
+            "03",
+            "Intro",
+            "Wprost: do 5000 zł miesięcznie na prąd, czynsz, jedzenie. I ile czeka się na odpowiedź: 30 dni."
+          ],
+          [
+            "04",
+            "Dane gospodarstwa",
+            "Tylko dwie kwoty i liczba osób. „Jak obliczyć?” rozwija instrukcję przy samym polu."
+          ],
+          [
+            "06",
+            "Oświadczenia",
+            "Każde oświadczenie to osobny checkbox z jednym zdaniem, a nie ściana regulaminu."
+          ],
+          [
+            "07",
+            "Zgoda na AI",
+            "Zgoda jest dobrowolna i można ją cofnąć. Piszę, co się stanie bez niej: dokumenty sprawdzi człowiek."
+          ],
+          [
+            "08",
+            "Wysłane",
+            "Potwierdzenie mówi, co dalej: 30 dni na rozpatrzenie i odpowiedź mailem."
+          ],
+          [
+            "11",
+            "Zaakceptowany",
+            "Status wniosku zostaje na pulpicie. Nie trzeba go szukać w historii."
+          ]
+        ]
+      },
+      {
+        "name": "Rozliczenie wydatku",
+        "steps": [
+          [
+            "13",
+            "Rodzaj rozliczenia",
+            "Trzy drogi w jednym miejscu: program, refundacja, opłacenie. Każda mówi, skąd idą pieniądze."
+          ],
+          [
+            "14",
+            "Limit",
+            "Po wyborze programu od razu widać, ile zostało do wykorzystania w tym miesiącu."
+          ],
+          [
+            "15",
+            "Załącz plik",
+            "Jeden plik to jeden dokument. Mówię to przed dodaniem pliku, a nie w błędzie po fakcie."
+          ],
+          [
+            "17",
+            "Przesłane",
+            "Dwie drogi dalej: rozlicz kolejny wydatek albo wróć na pulpit. Paragony przychodzą seriami."
+          ],
+          [
+            "18",
+            "Historia",
+            "Każdy dokument ma swój status: trwa weryfikacja albo zaakceptowano."
+          ],
+          [
+            "20",
+            "Saldo",
+            "Środki do wykorzystania są na samej górze pulpitu."
+          ]
+        ]
+      }
+    ],
+    "decisions_title": "Decyzje, które zostały",
+    "decisions": [
+      [
+        "Instrukcja przy polu",
+        "Wyjaśnienie „jak obliczyć przychód” rozwija się przy polu. Nikt nie musi wychodzić z wniosku."
+      ],
+      [
+        "Zgoda bez pułapki",
+        "Brak zgody na AI nie blokuje programu. Dokumenty sprawdza wtedy pracownik Fundacji."
+      ],
+      [
+        "Seria zamiast pętli",
+        "Po wysłaniu dokumentu przycisk „Rozlicz kolejny” skraca drogę przy kilku paragonach naraz."
+      ]
+    ],
+    "next": "Następny projekt"
+  },
+  "en": {
+    "lead": "A programme that covers everyday expenses for people in a difficult situation. I designed the path from application to settling a receipt in the Moje Siepomaga app.",
+    "facts": [
+      [
+        "Client",
+        "Siepomaga"
+      ],
+      [
+        "Year",
+        "2026"
+      ],
+      [
+        "Role",
+        "UX designer"
+      ],
+      [
+        "Scope",
+        "Application, settlement, consents, AI"
+      ]
+    ],
+    "context_title": "Starting point",
+    "context": "The Everyday Expenses Programme replaced the earlier Monthly Siepomaga Support. People in the programme can settle up to PLN 5,000 a month: bills, rent, food. Every expense needs a document, and the app is used by people in a difficult situation, often on a phone and on the go.",
+    "goal_title": "What had to work",
+    "goals": [
+      "An application you can fill in within minutes, without looking for instructions outside the app",
+      "Settling a receipt in three steps",
+      "A clear consent to AI document checks, with a way out that costs nothing"
+    ],
+    "flows_title": "Click through it",
+    "flows_hint": "Tap the screen or a step on the side. The świrek tells you why.",
+    "flows": [
+      {
+        "name": "Joining the programme",
+        "steps": [
+          [
+            "02",
+            "Dashboard card",
+            "The programme starts with a card on the dashboard, not the terms. Benefit first, form second."
+          ],
+          [
+            "03",
+            "Intro",
+            "Plainly: up to PLN 5,000 a month for electricity, rent, food. And how long the answer takes: 30 days."
+          ],
+          [
+            "04",
+            "Household data",
+            "Just two amounts and the number of people. “How to calculate?” opens the instructions right at the field."
+          ],
+          [
+            "06",
+            "Statements",
+            "Each statement is its own checkbox with one sentence, not a wall of terms."
+          ],
+          [
+            "07",
+            "AI consent",
+            "The consent is voluntary and can be withdrawn. I say what happens without it: a person checks the documents."
+          ],
+          [
+            "08",
+            "Sent",
+            "The confirmation says what's next: 30 days to review and an answer by email."
+          ],
+          [
+            "11",
+            "Accepted",
+            "The application status stays on the dashboard. No digging through history."
+          ]
+        ]
+      },
+      {
+        "name": "Settling an expense",
+        "steps": [
+          [
+            "13",
+            "Settlement type",
+            "Three paths in one place: programme, refund, direct payment. Each says where the money comes from."
+          ],
+          [
+            "14",
+            "Limit",
+            "After choosing the programme you see straight away what's left this month."
+          ],
+          [
+            "15",
+            "Attach a file",
+            "One file is one document. I say it before the upload, not in an error afterwards."
+          ],
+          [
+            "17",
+            "Sent",
+            "Two ways on: settle another expense or go back to the dashboard. Receipts come in batches."
+          ],
+          [
+            "18",
+            "History",
+            "Every document has its status: being verified or accepted."
+          ],
+          [
+            "20",
+            "Balance",
+            "Funds to use sit at the very top of the dashboard."
+          ]
+        ]
+      }
+    ],
+    "decisions_title": "Decisions that stayed",
+    "decisions": [
+      [
+        "Instructions at the field",
+        "“How to calculate income” expands right at the field. Nobody has to leave the application."
+      ],
+      [
+        "Consent without a trap",
+        "Saying no to AI doesn't block the programme. A Foundation employee checks the documents instead."
+      ],
+      [
+        "Batches, not loops",
+        "After sending a document, “Settle another” shortens the path when there are several receipts at once."
+      ]
+    ],
+    "next": "Next project"
+  }
+}

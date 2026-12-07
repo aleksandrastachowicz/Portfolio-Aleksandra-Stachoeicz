@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everyday Expenses Programme · Aleksandra Stachowicz</title>
+<meta name="description" content="A programme that covers everyday expenses for people in a difficult situation. I designed the path from application to settling a receipt in the Moje Siepomaga app.">
+<link rel="alternate" hreflang="pl" href="/projekty/pcw/">
+<link rel="alternate" hreflang="en" href="/en/projects/pcw/">
+<meta name="color-scheme" content="dark light">
+<script>(function(){var t='dark';try{var s=localStorage.getItem('as-theme');if(s==='light'||s==='dark')t=s;}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<link rel="preload" href="/assets/fonts/InterDisplay-Black.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/work.css">
+<link rel="stylesheet" href="/assets/css/case.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="site-brand" href="/en/" aria-label="Aleksandra Stachowicz — start"></a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/en/#projects">Work</a>
+    <a href="/en/#graphics">Graphics</a>
+    <a href="/en/#about">About</a>
+    <a class="pill" href="#contact">Contact</a>
+    <a class="lang" href="/projekty/pcw/" hreflang="pl" lang="pl" aria-label="Wersja polska">PL</a>
+    <button class="theme-toggle" type="button" data-label-light="Switch to light mode" data-label-dark="Switch to dark mode" aria-label="Switch to light mode">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+
+<article class="case" style="--bg:#FFCADE;--ink:#CA005C;--sf:#F60D78">
+  <header class="case-hero">
+    <p class="case-kicker">Siepomaga · 2026</p>
+    <h1 class="case-title">Everyday Expenses Programme</h1>
+    <span class="case-word" aria-hidden="true">PCW</span>
+    <div class="case-hero-media" aria-hidden="true">
+      <span class="dev phone p1"><img class="shot" src="/assets/img/cases/pcw/02.webp" alt="" decoding="async"></span><span class="dev phone p2"><img class="shot" src="/assets/img/cases/pcw/03.webp" alt="" decoding="async"></span><span class="dev phone p3"><img class="shot" src="/assets/img/cases/pcw/04.webp" alt="" decoding="async"></span>
+    </div>
+  </header>
+
+  <section class="case-intro">
+    <p class="case-lead">A programme that covers everyday expenses for people in a difficult situation. I designed the path from application to settling a receipt in the Moje Siepomaga app.</p>
+    <dl class="case-facts"><div><dt>Client</dt><dd>Siepomaga</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Role</dt><dd>UX designer</dd></div><div><dt>Scope</dt><dd>Application, settlement, consents, AI</dd></div></dl>
+  </section>
+
+  <section class="case-cols">
+    <div><h2>Starting point</h2><p>The Everyday Expenses Programme replaced the earlier Monthly Siepomaga Support. People in the programme can settle up to PLN 5,000 a month: bills, rent, food. Every expense needs a document, and the app is used by people in a difficult situation, often on a phone and on the go.</p></div>
+    <div><h2>What had to work</h2><ul class="case-goals"><li>An application you can fill in within minutes, without looking for instructions outside the app</li><li>Settling a receipt in three steps</li><li>A clear consent to AI document checks, with a way out that costs nothing</li></ul></div>
+  </section>
+
+  <section class="proto" aria-labelledby="proto-title" data-proto>
+    <div class="proto-head">
+      <h2 id="proto-title">Click through it</h2>
+      <p>Tap the screen or a step on the side. The świrek tells you why.</p>
+      <div class="proto-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="0">Joining the programme</button><button type="button" role="tab" aria-selected="false" data-tab="1">Settling an expense</button></div>
+    </div>
+    <div class="proto-stage">
+      
+      <div class="flow" data-flow="0">
+        <ol class="flow-steps">
+          <li><button type="button" class="flow-step" data-step="0" aria-pressed="true"><span class="n">01</span>Dashboard card</button></li>
+          <li><button type="button" class="flow-step" data-step="1" aria-pressed="false"><span class="n">02</span>Intro</button></li>
+          <li><button type="button" class="flow-step" data-step="2" aria-pressed="false"><span class="n">03</span>Household data</button></li>
+          <li><button type="button" class="flow-step" data-step="3" aria-pressed="false"><span class="n">04</span>Statements</button></li>
+          <li><button type="button" class="flow-step" data-step="4" aria-pressed="false"><span class="n">05</span>AI consent</button></li>
+          <li><button type="button" class="flow-step" data-step="5" aria-pressed="false"><span class="n">06</span>Sent</button></li>
+          <li><button type="button" class="flow-step" data-step="6" aria-pressed="false"><span class="n">07</span>Accepted</button></li>
+        </ol>
+        <script type="application/json" class="flow-data">[{"src":"/assets/img/cases/pcw/02.webp","title":"Dashboard card","note":"The programme starts with a card on the dashboard, not the terms. Benefit first, form second."},{"src":"/assets/img/cases/pcw/03.webp","title":"Intro","note":"Plainly: up to PLN 5,000 a month for electricity, rent, food. And how long the answer takes: 30 days."},{"src":"/assets/img/cases/pcw/04.webp","title":"Household data","note":"Just two amounts and the number of people. “How to calculate?” opens the instructions right at the field."},{"src":"/assets/img/cases/pcw/06.webp","title":"Statements","note":"Each statement is its own checkbox with one sentence, not a wall of terms."},{"src":"/assets/img/cases/pcw/07.webp","title":"AI consent","note":"The consent is voluntary and can be withdrawn. I say what happens without it: a person checks the documents."},{"src":"/assets/img/cases/pcw/08.webp","title":"Sent","note":"The confirmation says what's next: 30 days to review and an answer by email."},{"src":"/assets/img/cases/pcw/11.webp","title":"Accepted","note":"The application status stays on the dashboard. No digging through history."}]</script>
+      </div>
+      <div class="flow" data-flow="1" hidden>
+        <ol class="flow-steps">
+          <li><button type="button" class="flow-step" data-step="0" aria-pressed="true"><span class="n">01</span>Settlement type</button></li>
+          <li><button type="button" class="flow-step" data-step="1" aria-pressed="false"><span class="n">02</span>Limit</button></li>
+          <li><button type="button" class="flow-step" data-step="2" aria-pressed="false"><span class="n">03</span>Attach a file</button></li>
+          <li><button type="button" class="flow-step" data-step="3" aria-pressed="false"><span class="n">04</span>Sent</button></li>
+          <li><button type="button" class="flow-step" data-step="4" aria-pressed="false"><span class="n">05</span>History</button></li>
+          <li><button type="button" class="flow-step" data-step="5" aria-pressed="false"><span class="n">06</span>Balance</button></li>
+        </ol>
+        <script type="application/json" class="flow-data">[{"src":"/assets/img/cases/pcw/13.webp","title":"Settlement type","note":"Three paths in one place: programme, refund, direct payment. Each says where the money comes from."},{"src":"/assets/img/cases/pcw/14.webp","title":"Limit","note":"After choosing the programme you see straight away what's left this month."},{"src":"/assets/img/cases/pcw/15.webp","title":"Attach a file","note":"One file is one document. I say it before the upload, not in an error afterwards."},{"src":"/assets/img/cases/pcw/17.webp","title":"Sent","note":"Two ways on: settle another expense or go back to the dashboard. Receipts come in batches."},{"src":"/assets/img/cases/pcw/18.webp","title":"History","note":"Every document has its status: being verified or accepted."},{"src":"/assets/img/cases/pcw/20.webp","title":"Balance","note":"Funds to use sit at the very top of the dashboard."}]</script>
+      </div>
+      <button type="button" class="proto-phone" aria-label="Next screen">
+        <img class="proto-screen" src="/assets/img/cases/pcw/02.webp" alt="Dashboard card">
+        <span class="tap" aria-hidden="true"></span>
+      </button>
+      <div class="proto-guide">
+        <span class="peek-static" data-swirl="s1" aria-hidden="true"></span>
+        <p class="bubble" aria-live="polite">The programme starts with a card on the dashboard, not the terms. Benefit first, form second.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-decisions">
+    <h2>Decisions that stayed</h2>
+    <ol><li><span class="n">01</span><h3>Instructions at the field</h3><p>“How to calculate income” expands right at the field. Nobody has to leave the application.</p></li><li><span class="n">02</span><h3>Consent without a trap</h3><p>Saying no to AI doesn&#39;t block the programme. A Foundation employee checks the documents instead.</p></li><li><span class="n">03</span><h3>Batches, not loops</h3><p>After sending a document, “Settle another” shortens the path when there are several receipts at once.</p></li></ol>
+  </section>
+
+  <a class="case-next" href="/en/projects/weryfikacje/" style="--nbg:#D6E9FF;--nink:#2F5E9E">
+    <span class="case-next-label">Next project</span>
+    <span class="case-next-word">Power of attorney</span>
+  </a>
+</article>
+</main>
+<footer class="site-footer" id="contact">
+  <p class="footer-cta">Have a project? Let’s talk.</p>
+  <div class="footer-links">
+    <a class="pill pill--big pill--accent" href="mailto:aleksandra.stachowicz.ux@gmail.com">Email me</a>
+    <a class="pill pill--big" href="https://www.linkedin.com/in/aleksandra-stachowicz/" rel="me noopener" target="_blank">LinkedIn ↗</a>
+  </div>
+  <p class="footer-email">aleksandra.stachowicz.ux@gmail.com</p>
+  <p class="footer-meta">© 2026 Aleksandra Stachowicz. All rights reserved.</p>
+</footer>
+<script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/case.js" defer></script>
+</body>
+</html>

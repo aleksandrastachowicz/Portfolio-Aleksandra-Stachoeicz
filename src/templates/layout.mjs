@@ -3,7 +3,8 @@ import { t, esc } from '../i18n.mjs';
 // Sets the theme before first paint: saved choice, else dark (site default).
 const themeInit = `(function(){var t='dark';try{var s=localStorage.getItem('as-theme');if(s==='light'||s==='dark')t=s;}catch(e){}document.documentElement.dataset.theme=t;})();`;
 
-export function layout({ lang, dict, title, description, path, altPath, body, contact, noindex }) {
+export function layout({ lang, dict, title, description, path, altPath, body, contact, noindex, page = 'home' }) {
+  const home = lang === 'pl' ? '/' : '/en/';
   const otherLang = lang === 'pl' ? 'en' : 'pl';
   const hrefPl = lang === 'pl' ? path : altPath;
   const hrefEn = lang === 'en' ? path : altPath;
@@ -22,7 +23,7 @@ export function layout({ lang, dict, title, description, path, altPath, body, co
 <link rel="preload" href="/assets/fonts/InterDisplay-Black.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/assets/css/tokens.css">
 <link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/work.css">
+<link rel="stylesheet" href="/assets/css/work.css">${page === 'case' ? '\n<link rel="stylesheet" href="/assets/css/case.css">' : ''}
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
@@ -30,9 +31,9 @@ export function layout({ lang, dict, title, description, path, altPath, body, co
 <header class="site-header">
   <a class="site-brand" href="${lang === 'pl' ? '/' : '/en/'}" aria-label="Aleksandra Stachowicz — start"></a>
   <nav class="site-nav" aria-label="${lang === 'pl' ? 'Główna' : 'Main'}">
-    <a href="#projects">${T('nav.projects')}</a>
-    <a href="#graphics">${T('nav.graphics')}</a>
-    <a href="#about">${T('nav.about')}</a>
+    <a href="${home}#projects">${T('nav.projects')}</a>
+    <a href="${home}#graphics">${T('nav.graphics')}</a>
+    <a href="${home}#about">${T('nav.about')}</a>
     <a class="pill" href="#contact">${T('nav.contact')}</a>
     <a class="lang" href="${altPath}" hreflang="${otherLang}" lang="${otherLang}" aria-label="${T('nav.lang_label')}">${T('nav.lang_short')}</a>
     <button class="theme-toggle" type="button" data-label-light="${T('nav.theme_to_light')}" data-label-dark="${T('nav.theme_to_dark')}" aria-label="${T('nav.theme_to_light')}">
@@ -53,11 +54,11 @@ ${body}
   <p class="footer-meta">© ${new Date().getFullYear()} Aleksandra Stachowicz. ${T('footer.rights')}</p>
 </footer>
 <script src="/assets/js/theme.js" defer></script>
-<script type="module" src="/assets/js/logo3d.js"></script>
+${page === 'case' ? '<script src="/assets/js/case.js" defer></script>' : `<script type="module" src="/assets/js/logo3d.js"></script>
 <script type="module" src="/assets/js/hero3d.js"></script>
 <script src="/assets/js/tiles.js" defer></script>
 <script src="/assets/js/intro.js" defer></script>
-<script src="/assets/js/swirls.js" defer></script>
+<script src="/assets/js/swirls.js" defer></script>`}
 </body>
 </html>
 `;

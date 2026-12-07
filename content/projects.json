@@ -36,7 +36,8 @@
   "ink": "#FFCADE",
   "swirl": "s7",
   "swirlFill": "#FFCADE",
-  "siepomaga": false
+  "siepomaga": false,
+  "pastel": "#F60D78"
  },
  {
   "slug": "grafika",
@@ -79,7 +80,8 @@
   "ink": "#F60D78",
   "swirl": "s2",
   "swirlFill": "#F60D78",
-  "siepomaga": false
+  "siepomaga": false,
+  "pastel": "#E8D4FE"
  },
  {
   "slug": "zachmurzenie",
@@ -123,7 +125,8 @@
   "swirl": "s5",
   "swirlFill": "#FBFBFB",
   "siepomaga": false,
-  "fit": true
+  "fit": true,
+  "pastel": "#A0CCFF"
  },
  {
   "slug": "saip",
@@ -165,7 +168,8 @@
   "ink": "#C5ED5E",
   "swirl": "s3",
   "swirlFill": "#C5ED5E",
-  "siepomaga": false
+  "siepomaga": false,
+  "pastel": "#C5ED5E"
  },
  {
   "slug": "pcw",
@@ -207,7 +211,8 @@
   "ink": "#CA005C",
   "swirl": "s1",
   "swirlFill": "#F60D78",
-  "siepomaga": true
+  "siepomaga": true,
+  "pastel": "#FFCADE"
  },
  {
   "slug": "weryfikacje",
@@ -251,7 +256,8 @@
   "swirl": "s9",
   "swirlFill": "#A0CCFF",
   "siepomaga": true,
-  "fit": true
+  "fit": true,
+  "pastel": "#D6E9FF"
  },
  {
   "slug": "ilmi",
@@ -293,20 +299,21 @@
   "ink": "#3B1F86",
   "swirl": "s4",
   "swirlFill": "#E8FFAA",
-  "siepomaga": false
+  "siepomaga": false,
+  "pastel": "#BFA9FB"
  },
  {
   "slug": "get-it-done",
   "num": "08",
   "word": {
-   "pl": "Get sh*t\ndone",
-   "en": "Get sh*t\ndone"
+   "pl": "Get sh*t done",
+   "en": "Get sh*t done"
   },
   "color": "#E8FFAA",
   "year": "2021",
   "client": {
-   "pl": "Get **IT Done",
-   "en": "Get **IT Done"
+   "pl": "Get Sh*t Done",
+   "en": "Get Sh*t Done"
   },
   "title": {
    "pl": "Aplikacja, która rozbija zadania na kroki",
@@ -325,15 +332,17 @@
    ]
   },
   "media": {
-   "kind": "single",
+   "kind": "wide",
    "items": [
-    "gid-finish-task"
+    "gid-screens"
    ]
   },
   "bg": "#E8FFAA",
   "ink": "#3E5410",
   "swirl": "s10",
   "swirlFill": "#BFA9FB",
-  "siepomaga": false
+  "siepomaga": false,
+  "pastel": "#E8FFAA",
+  "fit": true
  }
 ]

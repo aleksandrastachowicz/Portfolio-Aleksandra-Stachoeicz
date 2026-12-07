@@ -6,6 +6,8 @@ import { assertSameKeys } from './i18n.mjs';
 import { layout } from './templates/layout.mjs';
 import { home, brand, graphics, intro, about } from './templates/home.mjs';
 import { work, clients } from './templates/work.mjs';
+import { casePage } from './templates/case.mjs';
+import { existsSync } from 'node:fs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const contentDir = process.env.CONTENT_DIR ? resolve(process.env.CONTENT_DIR) : join(root, 'content');
@@ -40,10 +42,31 @@ try {
       const html = layout({
         lang, dict, path, altPath, contact: site.contact, noindex: v.noindex,
         title: site[lang].meta.title, description: site[lang].meta.description,
-        body: intro({ frames }) + home({ lang, dict }) + work({ lang, dict, projects: v.projects }) + clients({ lang, dict, variant: v.id }) + graphics({ lang, dict }) + about({ lang, dict, variant: v.id }) + brand({ lang, dict }),
+        body: intro({ frames }) + home({ lang, dict }) + work({ lang, dict, projects: v.projects, variant: v.id }) + clients({ lang, dict, variant: v.id }) + graphics({ lang, dict }) + about({ lang, dict, variant: v.id }) + brand({ lang, dict }),
       });
       write(path.slice(1) + 'index.html', html);
     }
+  }
+  // Case study pages: one per project that has content/cases/<slug>.json
+  for (const v of variants) {
+    const list = v.projects;
+    list.forEach((p, i) => {
+      const file = join(contentDir, 'cases', p.slug + '.json');
+      if (!existsSync(file)) return;
+      const c = JSON.parse(readFileSync(file, 'utf8'));
+      const next = list[(i + 1) % list.length];
+      for (const lang of ['pl', 'en']) {
+        const dict = { ...site[lang], home: homeCopy[lang] };
+        const base = v.id === 'main' ? (lang === 'pl' ? '/projekty/' : '/en/projects/') : (lang === 'pl' ? '/wybrane/projekty/' : '/en/selected/projects/');
+        const altBase = v.id === 'main' ? (lang === 'pl' ? '/en/projects/' : '/projekty/') : (lang === 'pl' ? '/en/selected/projects/' : '/wybrane/projekty/');
+        const html = layout({
+          lang, dict, path: base + p.slug + '/', altPath: altBase + p.slug + '/', contact: site.contact, noindex: v.noindex, page: 'case',
+          title: `${p.title[lang]} · Aleksandra Stachowicz`, description: c[lang].lead,
+          body: casePage({ lang, project: p, c, next, nextHref: base + next.slug + '/' }),
+        });
+        write(base.slice(1) + p.slug + '/index.html', html);
+      }
+    });
   }
   console.log('built');
 } catch (err) {
