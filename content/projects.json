@@ -85,8 +85,8 @@
   "slug": "zachmurzenie",
   "num": "03",
   "word": {
-   "pl": "Chmury",
-   "en": "Clouds"
+   "pl": "Zachmurzenie",
+   "en": "Zachmurzenie"
   },
   "color": "#A0CCFF",
   "year": "2020/21",
@@ -122,7 +122,8 @@
   "ink": "#1D3F8F",
   "swirl": "s5",
   "swirlFill": "#FBFBFB",
-  "siepomaga": false
+  "siepomaga": false,
+  "fit": true
  },
  {
   "slug": "saip",
