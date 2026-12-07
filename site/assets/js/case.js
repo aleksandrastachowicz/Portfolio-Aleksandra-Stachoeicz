@@ -196,19 +196,17 @@
         tx = ((e.clientX - r.left) / r.width - 0.5) * 2; ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
       });
       box.addEventListener('pointerleave', function () { over = false; });
+      cv.dataset.mapless = '1';
       input.addEventListener('input', function () { manual = true; prog = input.value / 100; });
-      var fromScroll = function () {
-        if (manual) return;
-        var r = box.getBoundingClientRect();
-        prog = reduce ? 1 : Math.max(0, Math.min(1, (innerHeight * 0.9 - r.top) / (innerHeight * 0.7)));
-        input.value = Math.round(prog * 100);
-      };
-      addEventListener('scroll', fromScroll, { passive: true }); fromScroll();
+      // melt only while the pointer is on the card (tap toggles on touch), slowly
+      box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { manual = false; prog = 1; } });
+      box.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !manual) prog = 0; });
+      box.addEventListener('click', function () { prog = prog > 0.5 ? 0 : 1; input.value = prog * 100; });
       var frame = function (now) {
         if (!over) { tx = reduce ? 0 : Math.sin(now / 1700) * 0.7; ty = reduce ? 0 : Math.cos(now / 2300) * 0.5; }
-        cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06; shown += (prog - shown) * 0.12;
+        cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06; shown += (prog - shown) * (reduce ? 1 : 0.018);
         if (meter) meter.style.transform = 'scaleX(' + shown.toFixed(3) + ')';
-        gl.uniform2f(um, -cx, -cy); gl.uniform1f(up, shown); gl.uniform1f(ut, now / 1000);
+        gl.uniform2f(um, 0, 0); gl.uniform1f(up, shown); gl.uniform1f(ut, now / 1000);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         if (vis) raf = requestAnimationFrame(frame);
       };

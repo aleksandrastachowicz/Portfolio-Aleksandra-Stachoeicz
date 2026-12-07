@@ -170,3 +170,6 @@
 .browser.b3{width:30%;left:4%;top:48%;z-index:1;transform:rotate(-7deg)}
 .tile:hover .browser.b3{transform:translate(-14px,10px) rotate(-10deg)}
 .tile-media img{-webkit-user-drag:none;user-select:none}
+/* intro: drawn świrki on paper cards */
+.intro-slot{background:#FBFBFB;border-radius:18px;padding:1.4vw;box-sizing:border-box;rotate:-4deg;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.intro-slot img,.intro-slot canvas{max-width:100%;max-height:100%;object-fit:contain}
