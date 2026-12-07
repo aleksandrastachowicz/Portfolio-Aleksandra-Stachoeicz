@@ -200,3 +200,5 @@
 @media (max-width:820px){.gd{grid-template-columns:1fr;justify-items:center}}
 @media (prefers-reduced-motion:reduce){.gd-steps li,.gd-badge{animation:none}}
 .gd-badge[hidden],.gd-go[hidden]{display:none}
+.cs,.cs-intro{padding-top:clamp(96px,12vw,192px)}
+.gx-zone{padding-top:clamp(120px,14vw,220px)}
