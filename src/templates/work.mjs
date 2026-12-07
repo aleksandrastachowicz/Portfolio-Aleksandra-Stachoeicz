@@ -18,7 +18,7 @@ export function work({ lang, dict, projects }) {
   const tiles = projects.map((p, i) => `
     <a class="tile " href="${base}${p.slug}/" style="--bg:${p.bg};--ink:${p.ink};--sf:${p.swirlFill}" data-tile>
       <span class="tile-media kind-${p.media.kind}">
-        <span class="tile-word" aria-hidden="true">${esc(p.word[lang])}</span>
+        <span class="tile-word" aria-hidden="true"${p.fit ? ' data-fit' : ''}>${esc(p.word[lang])}</span>
         ${media(p.media)}
         <span class="peek" data-swirl="${p.swirl}" aria-hidden="true"></span>
         <span class="tile-meta" aria-hidden="true"><span>${p.num}</span><span>${esc(p.year)}</span></span>

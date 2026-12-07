@@ -212,8 +212,8 @@
   "slug": "weryfikacje",
   "num": "06",
   "word": {
-   "pl": "Zaufanie",
-   "en": "Trust"
+   "pl": "Pełnomocnictwa",
+   "en": "Power of attorney"
   },
   "color": "#D6E9FF",
   "year": "2026",
@@ -249,7 +249,8 @@
   "ink": "#2F5E9E",
   "swirl": "s9",
   "swirlFill": "#A0CCFF",
-  "siepomaga": true
+  "siepomaga": true,
+  "fit": true
  },
  {
   "slug": "ilmi",

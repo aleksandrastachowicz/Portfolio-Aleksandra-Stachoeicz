@@ -35,3 +35,15 @@
     });
   });
 })();
+// Long words shrink to fit their tile instead of being cut off.
+(function () {
+  function fit() {
+    document.querySelectorAll('.tile-word[data-fit]').forEach(function (w) {
+      w.style.fontSize = '';
+      var room = w.parentElement.clientWidth * 0.97, need = w.scrollWidth;
+      if (need > room) w.style.fontSize = (parseFloat(getComputedStyle(w).fontSize) * room / need) + 'px';
+    });
+  }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
+  addEventListener('resize', fit);
+})();
