@@ -149,39 +149,46 @@
   }, { rootMargin: '0px 0px -10% 0px' });
   gx.querySelectorAll('[data-cut]').forEach(function (c) { cio.observe(c); });
 
-  gx.querySelectorAll('[data-morph]').forEach(function (m) {
-    var input = m.querySelector('input');
-    input.addEventListener('input', function () { m.style.setProperty('--pos', input.value + '%'); });
-  });
-
-  // Depth parallax: the AI image is displaced by its depth map, following the pointer or a slow idle drift.
+  // Melt: the drawing dissolves top-down into the AI version with a pink dripping edge, driven by scroll
+  // (or the hidden slider / arrow keys). The AI layer is displaced by its depth map, following the pointer.
   var VS = 'attribute vec2 p;varying vec2 uv;void main(){uv=p*0.5+0.5;uv.y=1.0-uv.y;gl_Position=vec4(p,0.0,1.0);}';
-  var FS = 'precision mediump float;varying vec2 uv;uniform sampler2D img;uniform sampler2D dep;uniform vec2 m;uniform vec2 sc;' +
-    'void main(){vec2 u=(uv-0.5)*sc+0.5;float d=texture2D(dep,u).r;vec2 o=m*(d-0.45)*0.035;gl_FragColor=texture2D(img,u+o);}';
+  var FS = 'precision mediump float;varying vec2 uv;uniform sampler2D img,dep,drw;uniform vec2 m,sc,sd;uniform float pr,t;' +
+    'float h(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}' +
+    'float n(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.0-2.0*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}' +
+    'float fb(vec2 q){float s=0.0,a=0.5;for(int k=0;k<4;k++){s+=a*n(q);q*=2.03;a*=0.5;}return s;}' +
+    'void main(){vec2 u=(uv-0.5)*sc+0.5;float d=texture2D(dep,u).r;vec4 ai=texture2D(img,u+m*(d-0.45)*0.035);' +
+    'vec2 v=(uv-0.5)/sd+0.5;vec4 dr=(v.x<0.0||v.x>1.0||v.y<0.0||v.y>1.0)?vec4(0.984,0.984,0.984,1.0):texture2D(drw,v);' +
+    'float drip=fb(vec2(uv.x*7.0,uv.y*1.6+t*0.05))*0.55+uv.y*0.55+fb(uv*18.0)*0.12;' +
+    'float th=pr*1.25-0.05;float e=smoothstep(th-0.05,th,drip);' +
+    'vec3 rose=vec3(0.965,0.051,0.471),lime=vec3(0.910,1.0,0.667);float edge=smoothstep(0.06,0.0,abs(drip-th))*step(0.01,pr)*step(pr,0.99);' +
+    'vec3 c=mix(ai.rgb,dr.rgb,e);c=mix(c,mix(rose,lime,smoothstep(0.0,0.06,th-drip)),edge*0.9);gl_FragColor=vec4(c,1.0);}';
   var load = function (src) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = src; }); };
   var setup = function (cv) {
-    var gl = cv.getContext('webgl', { premultipliedAlpha: false });
+    var gl = cv.getContext('webgl');
     if (!gl) return;
-    Promise.all([load(cv.dataset.depth), load(cv.dataset.map)]).then(function (ims) {
-      var sh = function (t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
-      var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
+    var box = cv.parentElement, input = box.querySelector('input'), meter = box.querySelector('.gx-meter i');
+    Promise.all([load(cv.dataset.depth), load(cv.dataset.map), load(cv.dataset.draw)]).then(function (ims) {
+      var sh = function (ty, s) { var o = gl.createShader(ty); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+      var P = gl.createProgram(); gl.attachShader(P, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(P, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(P); gl.useProgram(P);
       var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-      var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-      ims.forEach(function (im, i) {
+      var loc = gl.getAttribLocation(P, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      ['img', 'dep', 'drw'].forEach(function (name, i) {
         var tx = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tx);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, ims[i]);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.uniform1i(gl.getUniformLocation(P, name), i);
       });
-      gl.uniform1i(gl.getUniformLocation(pr, 'img'), 0); gl.uniform1i(gl.getUniformLocation(pr, 'dep'), 1);
-      var um = gl.getUniformLocation(pr, 'm'), us = gl.getUniformLocation(pr, 'sc');
-      var box = cv.parentElement; box.classList.add('gl');
-      var tx = 0, ty = 0, cx = 0, cy = 0, over = false, vis = false, raf = 0;
+      var U = function (n) { return gl.getUniformLocation(P, n); };
+      var um = U('m'), us = U('sc'), ud = U('sd'), up = U('pr'), ut = U('t');
+      box.classList.add('gl');
+      var tx = 0, ty = 0, cx = 0, cy = 0, over = false, vis = false, raf = 0, manual = false, prog = 0, shown = 0;
       var size = function () {
         var r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
         cv.width = r.width * dpr; cv.height = r.height * dpr; gl.viewport(0, 0, cv.width, cv.height);
-        var ia = ims[0].width / ims[0].height, ca = r.width / r.height; // cover
+        var ca = r.width / r.height, ia = ims[0].width / ims[0].height, da = ims[2].width / ims[2].height;
         gl.uniform2f(us, ca > ia ? 1 : ca / ia, ca > ia ? ia / ca : 1);
+        var k = 0.84; gl.uniform2f(ud, ca > da ? k * da / ca : k, ca > da ? k : k * ca / da);
       };
       size(); addEventListener('resize', size);
       box.addEventListener('pointermove', function (e) {
@@ -189,10 +196,20 @@
         tx = ((e.clientX - r.left) / r.width - 0.5) * 2; ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
       });
       box.addEventListener('pointerleave', function () { over = false; });
+      input.addEventListener('input', function () { manual = true; prog = input.value / 100; });
+      var fromScroll = function () {
+        if (manual) return;
+        var r = box.getBoundingClientRect();
+        prog = reduce ? 1 : Math.max(0, Math.min(1, (innerHeight * 0.9 - r.top) / (innerHeight * 0.7)));
+        input.value = Math.round(prog * 100);
+      };
+      addEventListener('scroll', fromScroll, { passive: true }); fromScroll();
       var frame = function (now) {
         if (!over) { tx = reduce ? 0 : Math.sin(now / 1700) * 0.7; ty = reduce ? 0 : Math.cos(now / 2300) * 0.5; }
-        cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
-        gl.uniform2f(um, -cx, -cy); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06; shown += (prog - shown) * 0.12;
+        if (meter) meter.style.transform = 'scaleX(' + shown.toFixed(3) + ')';
+        gl.uniform2f(um, -cx, -cy); gl.uniform1f(up, shown); gl.uniform1f(ut, now / 1000);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         if (vis) raf = requestAnimationFrame(frame);
       };
       new IntersectionObserver(function (es) {

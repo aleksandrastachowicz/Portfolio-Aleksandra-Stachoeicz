@@ -5,8 +5,8 @@ const DRAW = [89, 93, 96, 97, 98, 100, 103, 108, 117, 118, 124, 125, 129, 130];
 const PAIRS = [[137, 18], [140, 3], [138, 1], [135, 13], [126, 9]];
 const COLL = [52, 53, 55, 57, 58, 62, 63, 65, 67, 69, 73, 74, 75, 78, 79, 83, 85, 86];
 const T = {
-  pl: { title: 'Kolaże, grafiki AI i świrki', lead: 'Rysuję świrki, przerabiam je przez AI i wycinam kolaże. Tu nie ma briefu, jest kolor i zabawa.', ch: ['Rysunek', 'Rysunek → AI', 'Kolaże'], c1: 'Świrki to postaci, które rysuję od lat. Złap którąś i rzuć.', c2: 'Te same postaci przepuszczone przez AI. Przesuń suwak, żeby zobaczyć rysunek, i porusz myszką, żeby zajrzeć w głąb.', c3: 'Wycinki ze starych rycin, zdjęć i atlasów, sklejone na nowo.', slider: 'Rysunek albo wersja AI', next: 'Następny projekt' },
-  en: { title: 'Collages, AI art and the quirks', lead: 'I draw quirky characters, run them through AI and cut collages. No brief here, just colour and play.', ch: ['Drawing', 'Drawing → AI', 'Collages'], c1: 'The quirks are characters I have been drawing for years. Grab one and throw it.', c2: 'The same characters run through AI. Move the slider to see the drawing, move your mouse to look inside.', c3: 'Cut-outs from old engravings, photos and atlases, glued back together.', slider: 'Drawing or AI version', next: 'Next project' },
+  pl: { title: 'Kolaże, grafiki AI i świrki', lead: 'Rysuję świrki, przerabiam je przez AI i wycinam kolaże. Tu nie ma briefu, jest kolor i zabawa.', ch: ['Rysunek', 'Rysunek → AI', 'Kolaże'], c1: 'Świrki to postaci, które rysuję od lat. Złap którąś i rzuć.', c2: 'Te same postaci przepuszczone przez AI. Przewijaj, a rysunek się rozpuszcza i wychodzi z niego wersja 3D. Porusz myszką, żeby zajrzeć w głąb.', c3: 'Wycinki ze starych rycin, zdjęć i atlasów, sklejone na nowo.', slider: 'Rysunek albo wersja AI', next: 'Następny projekt' },
+  en: { title: 'Collages, AI art and the quirks', lead: 'I draw quirky characters, run them through AI and cut collages. No brief here, just colour and play.', ch: ['Drawing', 'Drawing → AI', 'Collages'], c1: 'The quirks are characters I have been drawing for years. Grab one and throw it.', c2: 'The same characters run through AI. Scroll and the drawing melts into its 3D version. Move your mouse to look inside.', c3: 'Cut-outs from old engravings, photos and atlases, glued back together.', slider: 'Drawing or AI version', next: 'Next project' },
 };
 
 export function graphicsPage({ lang, project, next, nextHref }) {
@@ -38,12 +38,11 @@ export function graphicsPage({ lang, project, next, nextHref }) {
     <div class="gx-pairs">
       ${PAIRS.map(([d, a], i) => `
       <div class="gx-pair${i % 2 ? ' flip' : ''}" data-reveal>
-        <div class="gx-morph" data-morph style="--pos:30%">
-          <canvas class="gx-depth" data-depth="${g('pa' + a + '.webp')}" data-map="${g('pa' + a + '-depth.png')}" role="img" aria-label="${esc(t.ch[1])}"></canvas>
+        <div class="gx-morph" data-morph>
+          <canvas class="gx-depth" data-depth="${g('pa' + a + '.webp')}" data-map="${g('pa' + a + '-depth.png')}" data-draw="${g('pd' + d + '.webp')}" role="img" aria-label="${esc(t.ch[1])}"></canvas>
           <img class="gx-fallback" src="${g('pa' + a + '.webp')}" alt="" loading="lazy">
-          <div class="gx-drawing"><img src="${g('pd' + d + '.webp')}" alt="" loading="lazy" draggable="false"></div>
-          <input type="range" min="0" max="100" value="30" aria-label="${esc(t.slider)}">
-          <span class="gx-handle" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="0" aria-label="${esc(t.slider)}">
+          <span class="gx-meter" aria-hidden="true"><i></i></span>
         </div>
       </div>`).join('')}
     </div>
