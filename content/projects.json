@@ -84,8 +84,8 @@
   "swirlFill": "#F60D78",
   "siepomaga": false,
   "pastel": "#E8D4FE",
-  "tileBg": "#E8FFAA",
-  "tileWord": "#F60D78"
+  "tileBg": "#FFCADE",
+  "tileWord": "#CA005C"
  },
  {
   "slug": "zachmurzenie",
@@ -177,105 +177,12 @@
   "swirlFill": "#C5ED5E",
   "siepomaga": false,
   "pastel": "#C5ED5E",
-  "tileBg": "#C5ED5E",
-  "tileWord": "#3B1F86"
- },
- {
-  "slug": "pcw",
-  "num": "05",
-  "word": {
-   "pl": "PCW",
-   "en": "PCW"
-  },
-  "color": "#FFCADE",
-  "year": "2026",
-  "client": {
-   "pl": "Siepomaga",
-   "en": "Siepomaga"
-  },
-  "title": {
-   "pl": "Program Codzienne Wydatki",
-   "en": "Everyday Expenses Programme"
-  },
-  "tags": {
-   "pl": [
-    "UX",
-    "Research",
-    "AI"
-   ],
-   "en": [
-    "UX",
-    "Research",
-    "AI"
-   ]
-  },
-  "media": {
-   "kind": "phones",
-   "items": [
-    "pcw-limit",
-    "pcw-ai",
-    "pcw-sent"
-   ]
-  },
-  "bg": "#FFCADE",
-  "ink": "#CA005C",
-  "swirl": "s1",
-  "swirlFill": "#F60D78",
-  "siepomaga": true,
-  "pastel": "#FFCADE",
-  "tileBg": "#FFCADE",
-  "tileWord": "#1D3F8F"
- },
- {
-  "slug": "weryfikacje",
-  "num": "06",
-  "word": {
-   "pl": "Pełnomocnictwa",
-   "en": "Power of attorney"
-  },
-  "color": "#D6E9FF",
-  "year": "2026",
-  "client": {
-   "pl": "Siepomaga",
-   "en": "Siepomaga"
-  },
-  "title": {
-   "pl": "Weryfikacje i pełnomocnictwa online",
-   "en": "Verification and online power of attorney"
-  },
-  "tags": {
-   "pl": [
-    "UX",
-    "Bezpieczeństwo",
-    "Prawo"
-   ],
-   "en": [
-    "UX",
-    "Security",
-    "Legal"
-   ]
-  },
-  "media": {
-   "kind": "phones",
-   "items": [
-    "wer-method",
-    "pel-statement",
-    "wer-done"
-   ]
-  },
-  "bg": "#D6E9FF",
-  "ink": "#2F5E9E",
-  "swirl": "s9",
-  "swirlFill": "#A0CCFF",
-  "siepomaga": true,
-  "fit": true,
-  "pastel": "#D6E9FF",
   "tileBg": "#E8D4FE",
-  "tileWord": "#CA005C"
+  "tileWord": "#0F0F0F"
  },
  {
   "slug": "ilmi",
-  "num": "07",
+  "num": "05",
   "word": {
    "pl": "ilmi",
    "en": "ilmi"
@@ -320,7 +227,7 @@
  },
  {
   "slug": "get-it-done",
-  "num": "08",
+  "num": "06",
   "word": {
    "pl": "Get sh*t done",
    "en": "Get sh*t done"
@@ -362,5 +269,98 @@
   "fit": true,
   "tileBg": "#A0CCFF",
   "tileWord": "#F60D78"
+ },
+ {
+  "slug": "pcw",
+  "num": "07",
+  "word": {
+   "pl": "PCW",
+   "en": "PCW"
+  },
+  "color": "#FFCADE",
+  "year": "2026",
+  "client": {
+   "pl": "Siepomaga",
+   "en": "Siepomaga"
+  },
+  "title": {
+   "pl": "Program Codzienne Wydatki",
+   "en": "Everyday Expenses Programme"
+  },
+  "tags": {
+   "pl": [
+    "UX",
+    "Research",
+    "AI"
+   ],
+   "en": [
+    "UX",
+    "Research",
+    "AI"
+   ]
+  },
+  "media": {
+   "kind": "phones",
+   "items": [
+    "pcw-limit",
+    "pcw-ai",
+    "pcw-sent"
+   ]
+  },
+  "bg": "#FFCADE",
+  "ink": "#CA005C",
+  "swirl": "s1",
+  "swirlFill": "#F60D78",
+  "siepomaga": true,
+  "pastel": "#FFCADE",
+  "tileBg": "#E8FFAA",
+  "tileWord": "#CA005C"
+ },
+ {
+  "slug": "weryfikacje",
+  "num": "08",
+  "word": {
+   "pl": "Pełnomocnictwa",
+   "en": "Power of attorney"
+  },
+  "color": "#D6E9FF",
+  "year": "2026",
+  "client": {
+   "pl": "Siepomaga",
+   "en": "Siepomaga"
+  },
+  "title": {
+   "pl": "Weryfikacje i pełnomocnictwa online",
+   "en": "Verification and online power of attorney"
+  },
+  "tags": {
+   "pl": [
+    "UX",
+    "Bezpieczeństwo",
+    "Prawo"
+   ],
+   "en": [
+    "UX",
+    "Security",
+    "Legal"
+   ]
+  },
+  "media": {
+   "kind": "phones",
+   "items": [
+    "wer-method",
+    "pel-statement",
+    "wer-done"
+   ]
+  },
+  "bg": "#D6E9FF",
+  "ink": "#2F5E9E",
+  "swirl": "s9",
+  "swirlFill": "#A0CCFF",
+  "siepomaga": true,
+  "fit": true,
+  "pastel": "#D6E9FF",
+  "tileBg": "#C5ED5E",
+  "tileWord": "#0F0F0F"
  }
 ]
