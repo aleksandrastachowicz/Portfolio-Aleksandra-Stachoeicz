@@ -55,7 +55,7 @@
 .logo-row{flex:none;display:flex;align-items:center;gap:clamp(40px,6vw,88px);margin:0;padding:0 clamp(20px,3vw,44px);list-style:none;animation:marquee 40s linear infinite}
 .marquee:hover .logo-row{animation-play-state:paused}
 .logo-row img{display:block;height:34px;width:auto;opacity:.75;transition:opacity .2s}
-.logo-row img.sq{height:56px}
+.logo-row img.sq{height:44px;margin:0 -12px}
 .logo-row img:hover{opacity:1}
 [data-theme="light"] .logo-row img{filter:invert(1)}
 @keyframes marquee{to{transform:translateX(-100%)}}
