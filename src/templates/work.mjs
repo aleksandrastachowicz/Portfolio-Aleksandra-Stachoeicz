@@ -17,7 +17,7 @@ export function work({ lang, dict, projects, variant }) {
   const T = (k) => esc(t(dict, k, lang));
   const base = (variant === 'selected' ? (lang === 'pl' ? '/wybrane' : '/en/selected') : (lang === 'pl' ? '' : '/en')) + (lang === 'pl' ? '/projekty/' : '/projects/');
   const tiles = projects.map((p, i) => `
-    <a class="tile " href="${base}${p.slug}/" style="--bg:${p.bg};--ink:${p.ink};--pw:${p.pastel};--sf:${p.swirlFill}" data-tile>
+    <a class="tile " href="${base}${p.slug}/" style="--bg:${p.bg};--ink:${p.ink};--pw:${p.pastel};--tb:${p.tileBg};--tw:${p.tileWord};--sf:${p.swirlFill}" data-tile>
       <span class="tile-media kind-${p.media.kind}">
         <span class="tile-word" aria-hidden="true"${p.fit ? ' data-fit' : ''}>${esc(p.word[lang])}</span>
         ${media(p.media)}

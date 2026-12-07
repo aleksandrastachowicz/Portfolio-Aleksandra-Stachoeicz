@@ -37,7 +37,9 @@
   "swirl": "s7",
   "swirlFill": "#FFCADE",
   "siepomaga": false,
-  "pastel": "#F60D78"
+  "pastel": "#F60D78",
+  "tileBg": "#F60D78",
+  "tileWord": "#E8FFAA"
  },
  {
   "slug": "grafika",
@@ -81,7 +83,9 @@
   "swirl": "s2",
   "swirlFill": "#F60D78",
   "siepomaga": false,
-  "pastel": "#E8D4FE"
+  "pastel": "#E8D4FE",
+  "tileBg": "#E8FFAA",
+  "tileWord": "#F60D78"
  },
  {
   "slug": "zachmurzenie",
@@ -126,7 +130,9 @@
   "swirlFill": "#FBFBFB",
   "siepomaga": false,
   "fit": true,
-  "pastel": "#A0CCFF"
+  "pastel": "#A0CCFF",
+  "tileBg": "#D6E9FF",
+  "tileWord": "#CA005C"
  },
  {
   "slug": "saip",
@@ -169,7 +175,9 @@
   "swirl": "s3",
   "swirlFill": "#C5ED5E",
   "siepomaga": false,
-  "pastel": "#C5ED5E"
+  "pastel": "#C5ED5E",
+  "tileBg": "#C5ED5E",
+  "tileWord": "#3B1F86"
  },
  {
   "slug": "pcw",
@@ -212,7 +220,9 @@
   "swirl": "s1",
   "swirlFill": "#F60D78",
   "siepomaga": true,
-  "pastel": "#FFCADE"
+  "pastel": "#FFCADE",
+  "tileBg": "#FFCADE",
+  "tileWord": "#1D3F8F"
  },
  {
   "slug": "weryfikacje",
@@ -257,7 +267,9 @@
   "swirlFill": "#A0CCFF",
   "siepomaga": true,
   "fit": true,
-  "pastel": "#D6E9FF"
+  "pastel": "#D6E9FF",
+  "tileBg": "#E8D4FE",
+  "tileWord": "#CA005C"
  },
  {
   "slug": "ilmi",
@@ -300,7 +312,9 @@
   "swirl": "s4",
   "swirlFill": "#E8FFAA",
   "siepomaga": false,
-  "pastel": "#BFA9FB"
+  "pastel": "#BFA9FB",
+  "tileBg": "#BFA9FB",
+  "tileWord": "#E8FFAA"
  },
  {
   "slug": "get-it-done",
@@ -343,6 +357,8 @@
   "swirlFill": "#BFA9FB",
   "siepomaga": false,
   "pastel": "#E8FFAA",
-  "fit": true
+  "fit": true,
+  "tileBg": "#A0CCFF",
+  "tileWord": "#F60D78"
  }
 ]

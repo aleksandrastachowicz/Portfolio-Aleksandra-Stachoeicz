@@ -159,3 +159,9 @@
 [data-theme="light"] .tile-media{background:var(--pw)}
 [data-theme="light"] .tile-word{color:var(--ink)}
 [data-theme="light"] .tile-meta{color:var(--ink)}
+/* final: pastel tile in both themes, name in a contrasting AS colour */
+.tile-media,[data-theme="light"] .tile-media{background:var(--tb);box-shadow:none}
+.tile-word,[data-theme="light"] .tile-word{color:var(--tw)}
+.tile-meta,[data-theme="light"] .tile-meta{color:#0F0F0F}
+.tile-cta{background:#0F0F0F;color:#FBFBFB}
+.dev{box-shadow:0 2px 4px rgba(15,15,15,.08),0 24px 48px -20px rgba(15,15,15,.45)}

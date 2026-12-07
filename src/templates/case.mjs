@@ -1,62 +1,72 @@
 import { esc } from '../i18n.mjs';
 
-// One case study page: colour-world hero, facts, context, a clickable prototype narrated by a świrek, decisions, next project.
+// Case study: collage hero you can throw around, problem, research quotes, a flow map that draws on scroll,
+// before/after slider, decisions with screens, counting results, learnings, next project.
 export function casePage({ lang, project, c, next, nextHref }) {
   const L = c[lang];
   const img = (n) => `/assets/img/cases/${c.slug}/${n}.webp`;
-  const flows = L.flows.map((f, fi) => `
-      <div class="flow" data-flow="${fi}"${fi ? ' hidden' : ''}>
-        <ol class="flow-steps">${f.steps.map(([n, title], si) => `
-          <li><button type="button" class="flow-step" data-step="${si}" aria-pressed="${si === 0}"><span class="n">${String(si + 1).padStart(2, '0')}</span>${esc(title)}</button></li>`).join('')}
-        </ol>
-        <script type="application/json" class="flow-data">${JSON.stringify(f.steps.map(([n, title, note]) => ({ src: img(n), title, note }))).replace(/</g, '\\u003c')}</script>
-      </div>`).join('');
+  const sec = (label, inner, cls = '') => `<section class="cs ${cls}"><h2 class="cs-label">${esc(label)}</h2><div class="cs-body">${inner}</div></section>`;
+
+  const hero = `
+  <header class="cs-hero" data-throw-area data-scatter>
+    <div class="cs-hero-text">
+      <p class="cs-kicker">${esc(project.client[lang])} · ${esc(project.year)}</p>
+      <h1 class="cs-title">${esc(project.title[lang])}</h1>
+    </div>
+    <span class="cs-word" aria-hidden="true">${esc(project.word[lang])}</span>
+    <div class="cs-collage" aria-hidden="true">
+      ${c.hero.map((n, i) => `<span class="cs-shot s${i + 1}" data-throw><img src="${img(n)}" alt="" draggable="false" decoding="async"></span>`).join('')}
+    </div>
+    <p class="cs-drag-hint" aria-hidden="true">${esc(L.drag_hint)} ↗</p>
+  </header>`;
+
+  const intro = `
+  <section class="cs-intro">
+    <p class="cs-lead" data-reveal>${esc(L.lead)}</p>
+    <dl class="cs-meta" data-reveal>${L.meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+  </section>`;
+
+  const problem = sec(L.problem.label, `<p class="cs-statement" data-reveal>${esc(L.problem.statement)}</p><p class="cs-text" data-reveal>${esc(L.problem.text)}</p>`);
+
+  const research = sec(L.research.label, `<p class="cs-text" data-reveal>${esc(L.research.text)}</p>
+    <div class="cs-quotes" data-throw-area>
+      ${L.research.quotes.map((q, i) => `<blockquote class="cs-quote q${i + 1}" data-throw>„${esc(q)}”</blockquote>`).join('')}
+    </div>
+    <p class="cs-hint">${esc(L.research.quotes_hint)}</p>`);
+
+  const flow = sec(L.flow.label, `<h3 class="cs-h3" data-reveal>${esc(L.flow.title)}</h3>
+    <div class="cs-flow" data-flowmap>
+      <svg class="cs-flow-lines" aria-hidden="true"></svg>
+      ${L.flow.rows.map((r) => `
+      <div class="cs-flow-row">
+        <p class="cs-flow-name">${esc(r.name)}</p>
+        <ol>${r.steps.map(([n, label], i) => `<li class="cs-node"><span class="cs-node-phone"><img src="${img(n)}" alt="" loading="lazy" decoding="async"></span><span class="cs-node-label"><b>${String(i + 1).padStart(2, '0')}</b> ${esc(label)}</span></li>`).join('')}</ol>
+      </div>`).join('')}
+    </div>`, 'cs-wide');
+
+  const ba = L.before_after;
+  const side = (s, cls) => `<div class="cs-ba-side ${cls}"><p class="cs-ba-name">${esc(s.name)}</p><dl>${s.rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>`;
+  const beforeAfter = sec(ba.label, `
+    <div class="cs-ba" data-ba style="--pos:50%">
+      ${side(ba.after, 'after')}
+      ${side(ba.before, 'before')}
+      <input class="cs-ba-range" type="range" min="0" max="100" value="50" aria-label="${esc(ba.hint)}">
+      <span class="cs-ba-handle" aria-hidden="true"></span>
+    </div>
+    <p class="cs-hint">${esc(ba.hint)}</p>`, 'cs-wide');
+
+  const decisions = sec(L.decisions.label, `<ol class="cs-decisions">${L.decisions.items.map(([h, p, n], i) => `
+    <li data-reveal><span class="cs-dec-n">${String(i + 1).padStart(2, '0')}</span><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div><span class="cs-dec-phone" data-tilt><img src="${img(n)}" alt="" loading="lazy" decoding="async"></span></li>`).join('')}
+  </ol>`, 'cs-wide');
+
+  const results = sec(L.results.label, `<dl class="cs-stats">${L.results.stats.map(([num, suf, label]) => `<div data-reveal><dt><span data-count="${esc(num)}">${esc(num)}</span>${esc(suf)}</dt><dd>${esc(label)}</dd></div>`).join('')}</dl>`, 'cs-wide');
+
+  const learn = sec(L.learnings.label, `<p class="cs-text" data-reveal>${esc(L.learnings.text)}</p>`);
+
   return `
-<article class="case" style="--bg:${project.bg};--ink:${project.ink};--pw:${project.pastel};--sf:${project.swirlFill}">
-  <header class="case-hero">
-    <p class="case-kicker">${esc(project.client[lang])} · ${esc(project.year)}</p>
-    <h1 class="case-title">${esc(project.title[lang])}</h1>
-    <span class="case-word" aria-hidden="true">${esc(project.word[lang])}</span>
-    <div class="case-hero-media" aria-hidden="true">
-      ${L.flows[0].steps.slice(0, 3).map(([n], i) => `<span class="dev phone p${i + 1}"><img class="shot" src="${img(n)}" alt="" decoding="async"></span>`).join('')}
-    </div>
-  </header>
-
-  <section class="case-intro">
-    <p class="case-lead">${esc(L.lead)}</p>
-    <dl class="case-facts">${L.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-  </section>
-
-  <section class="case-cols">
-    <div><h2>${esc(L.context_title)}</h2><p>${esc(L.context)}</p></div>
-    <div><h2>${esc(L.goal_title)}</h2><ul class="case-goals">${L.goals.map((g) => `<li>${esc(g)}</li>`).join('')}</ul></div>
-  </section>
-
-  <section class="proto" aria-labelledby="proto-title" data-proto>
-    <div class="proto-head">
-      <h2 id="proto-title">${esc(L.flows_title)}</h2>
-      <p>${esc(L.flows_hint)}</p>
-      ${L.flows.length > 1 ? `<div class="proto-tabs" role="tablist">${L.flows.map((f, i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-tab="${i}">${esc(f.name)}</button>`).join('')}</div>` : ''}
-    </div>
-    <div class="proto-stage">
-      ${flows}
-      <button type="button" class="proto-phone" aria-label="${lang === 'pl' ? 'Następny ekran' : 'Next screen'}">
-        <img class="proto-screen" src="${img(L.flows[0].steps[0][0])}" alt="${esc(L.flows[0].steps[0][1])}">
-        <span class="tap" aria-hidden="true"></span>
-      </button>
-      <div class="proto-guide">
-        <span class="peek-static" data-swirl="${project.swirl}" aria-hidden="true"></span>
-        <p class="bubble" aria-live="polite">${esc(L.flows[0].steps[0][2])}</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="case-decisions">
-    <h2>${esc(L.decisions_title)}</h2>
-    <ol>${L.decisions.map(([h, p], i) => `<li><span class="n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol>
-  </section>
-
-  <a class="case-next" href="${nextHref}" style="--npw:${next.pastel}">
+<article class="case" style="--tb:${project.tileBg};--tw:${project.tileWord}">
+  ${hero}${intro}${problem}${research}${flow}${beforeAfter}${decisions}${results}${learn}
+  <a class="case-next" href="${nextHref}" style="--ntb:${next.tileBg};--ntw:${next.tileWord}">
     <span class="case-next-label">${esc(L.next)}</span>
     <span class="case-next-word">${esc(next.word[lang])}</span>
   </a>

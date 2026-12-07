@@ -1,251 +1,100 @@
 {
   "slug": "pcw",
+  "hero": ["02", "03", "07", "14", "15", "17", "20"],
   "pl": {
-    "lead": "Program, który pokrywa codzienne wydatki osób w trudnej sytuacji. Zaprojektowałam drogę od wniosku po rozliczenie paragonu w aplikacji Moje Siepomaga.",
-    "facts": [
-      [
-        "Klient",
-        "Siepomaga"
-      ],
-      [
-        "Rok",
-        "2026"
-      ],
-      [
-        "Rola",
-        "UX designerka"
-      ],
-      [
-        "Zakres",
-        "Wniosek, rozliczanie, zgody, AI"
+    "lead": "W 3,5 tygodnia stała wypłata zamieniła się w zwrot codziennych wydatków na podstawie paragonów. Zaprojektowałam drogę od wniosku po rozliczenie dokumentu w aplikacji Moje Siepomaga.",
+    "meta": [["Klient", "Siepomaga"], ["Rok", "2026"], ["Czas", "18.09–12.10"], ["Rola", "UX designerka w zespole produktowym"]],
+    "drag_hint": "Złap ekran i rzuć",
+    "problem": {
+      "label": "Problem",
+      "statement": "Program bez dokumentów musiał zamienić się w program z paragonami. Dla tysięcy osób naraz.",
+      "text": "Comiesięczne Wsparcie Siepomaga było stałą wypłatą 2900 zł bez żadnych dokumentów. Po decyzji organów odpowiedzialnych za 1,5% Fundacja musiała je zakończyć. Nowy program zwraca konkretne wydatki do 5000 zł miesięcznie przez 12 miesięcy. Każdy uczestnik musiał złożyć nowy wniosek, bez migracji ze starego programu."
+    },
+    "research": {
+      "label": "Research",
+      "text": "Prototyp przetestowałyśmy z rodziną korzystającą ze starego programu. Po starcie było co najmniej 26 wywiadów telefonicznych w kilku turach i analiza zgłoszeń z Zendeska. W teście uczestnik wybrał refundację, bo nie zauważył nowej opcji. W wywiadach wyszło, że ludzie nie wiedzą, że wystarczy paragon, i pytają o katalog wydatków: karmę, opał, paliwo, ubrania.",
+      "quotes": ["Łatwiej naprawdę nie można", "Przecież to jest sekunda zrobić zdjęcie i wysłać", "Jeśli ja to ogarnęłam, a naprawdę jestem nieinformatyczna, to łatwe", "Tamto rozwiązanie jest lepsze, bo nie ma takiego dyskomfortu, że trzeba to wysyłać"],
+      "quotes_hint": "Cytaty z wywiadów. Też można je rzucać."
+    },
+    "flow": {
+      "label": "User flow",
+      "title": "Dwie drogi: dołączyć i rozliczyć",
+      "rows": [
+        {"name": "Dołączenie", "steps": [["02", "Karta na pulpicie"], ["03", "Zasady programu"], ["04", "Trzy dane o domu"], ["06", "Oświadczenia"], ["07", "Zgoda na AI"], ["10", "Status w historii"]]},
+        {"name": "Rozliczenie", "steps": [["13", "Rodzaj rozliczenia"], ["14", "Limit na widoku"], ["15", "Jeden dokument"], ["17", "Rozlicz kolejny"], ["18", "Historia"], ["20", "Saldo"]]}
       ]
-    ],
-    "context_title": "Punkt wyjścia",
-    "context": "Program Codzienne Wydatki zastąpił wcześniejsze Comiesięczne Wsparcie Siepomaga. Osoby w programie mogą rozliczać do 5000 zł miesięcznie: rachunki, czynsz, jedzenie. Każdy wydatek trzeba potwierdzić dokumentem, a z aplikacji korzystają ludzie w trudnej sytuacji, często na telefonie i w biegu.",
-    "goal_title": "Co miało się udać",
-    "goals": [
-      "Wniosek do wypełnienia w kilka minut, bez szukania instrukcji poza aplikacją",
-      "Rozliczenie paragonu w trzech krokach",
-      "Jasna zgoda na sprawdzanie dokumentów przez AI, z wyjściem bez konsekwencji"
-    ],
-    "flows_title": "Przeklikaj sam",
-    "flows_hint": "Kliknij w ekran albo w krok obok. Świrek mówi, dlaczego tak.",
-    "flows": [
-      {
-        "name": "Dołączenie do programu",
-        "steps": [
-          [
-            "02",
-            "Karta na pulpicie",
-            "Program zaczyna się od karty na pulpicie, nie od regulaminu. Najpierw korzyść, potem formularz."
-          ],
-          [
-            "03",
-            "Intro",
-            "Wprost: do 5000 zł miesięcznie na prąd, czynsz, jedzenie. I ile czeka się na odpowiedź: 30 dni."
-          ],
-          [
-            "04",
-            "Dane gospodarstwa",
-            "Tylko dwie kwoty i liczba osób. „Jak obliczyć?” rozwija instrukcję przy samym polu."
-          ],
-          [
-            "06",
-            "Oświadczenia",
-            "Każde oświadczenie to osobny checkbox z jednym zdaniem, a nie ściana regulaminu."
-          ],
-          [
-            "07",
-            "Zgoda na AI",
-            "Zgoda jest dobrowolna i można ją cofnąć. Piszę, co się stanie bez niej: dokumenty sprawdzi człowiek."
-          ],
-          [
-            "08",
-            "Wysłane",
-            "Potwierdzenie mówi, co dalej: 30 dni na rozpatrzenie i odpowiedź mailem."
-          ],
-          [
-            "11",
-            "Zaakceptowany",
-            "Status wniosku zostaje na pulpicie. Nie trzeba go szukać w historii."
-          ]
-        ]
-      },
-      {
-        "name": "Rozliczenie wydatku",
-        "steps": [
-          [
-            "13",
-            "Rodzaj rozliczenia",
-            "Trzy drogi w jednym miejscu: program, refundacja, opłacenie. Każda mówi, skąd idą pieniądze."
-          ],
-          [
-            "14",
-            "Limit",
-            "Po wyborze programu od razu widać, ile zostało do wykorzystania w tym miesiącu."
-          ],
-          [
-            "15",
-            "Załącz plik",
-            "Jeden plik to jeden dokument. Mówię to przed dodaniem pliku, a nie w błędzie po fakcie."
-          ],
-          [
-            "17",
-            "Przesłane",
-            "Dwie drogi dalej: rozlicz kolejny wydatek albo wróć na pulpit. Paragony przychodzą seriami."
-          ],
-          [
-            "18",
-            "Historia",
-            "Każdy dokument ma swój status: trwa weryfikacja albo zaakceptowano."
-          ],
-          [
-            "20",
-            "Saldo",
-            "Środki do wykorzystania są na samej górze pulpitu."
-          ]
-        ]
-      }
-    ],
-    "decisions_title": "Decyzje, które zostały",
-    "decisions": [
-      [
-        "Instrukcja przy polu",
-        "Wyjaśnienie „jak obliczyć przychód” rozwija się przy polu. Nikt nie musi wychodzić z wniosku."
-      ],
-      [
-        "Zgoda bez pułapki",
-        "Brak zgody na AI nie blokuje programu. Dokumenty sprawdza wtedy pracownik Fundacji."
-      ],
-      [
-        "Seria zamiast pętli",
-        "Po wysłaniu dokumentu przycisk „Rozlicz kolejny” skraca drogę przy kilku paragonach naraz."
+    },
+    "before_after": {
+      "label": "Przed i po",
+      "before": {"name": "Comiesięczne Wsparcie", "rows": [["Pieniądze", "Stała wypłata 2900 zł"], ["Dokumenty", "Żadnych"], ["Wniosek", "Szczegółowa ankieta"], ["Sprawdzanie", "Brak"]]},
+      "after": {"name": "Codzienne Wydatki", "rows": [["Pieniądze", "Zwrot do 5000 zł miesięcznie"], ["Dokumenty", "Paragon, faktura, e-paragon"], ["Wniosek", "Trzy pola o gospodarstwie"], ["Sprawdzanie", "AI za zgodą albo człowiek"]]},
+      "hint": "Przeciągnij suwak"
+    },
+    "decisions": {
+      "label": "Decyzje",
+      "items": [
+        ["Jedno wejście i limit na widoku", "Ludzie znali już refundację i opłacenie, a w teście nowy program ginął obok nich. Wybór rodzaju rozliczenia jest na pierwszym ekranie, a przy programie widać pozostały limit.", "14"],
+        ["Jeden koszt, jedno przesłanie", "Dział Rozliczeń rozpatruje każdy dokument osobno, więc aplikacja też przyjmuje jeden naraz. Mówię o tym przed dodaniem pliku, a nie w błędzie po fakcie.", "15"],
+        ["AI tylko za zgodą, która nic nie blokuje", "Część osób wolała, żeby dokumenty sprawdzał człowiek. Zgoda jest dobrowolna, można ją cofnąć, a odwołanie zawsze rozpatruje pracownik.", "07"],
+        ["Krótki wniosek", "Zamiast ankiety ze starego programu trzy dane: przychód, wydatki i liczba osób. Przy każdym polu podpowiedź „Jak to obliczyć?”.", "04"]
       ]
-    ],
+    },
+    "results": {
+      "label": "Wyniki",
+      "stats": [["4277", "", "zaakceptowanych wniosków do 23.11"], ["92", "%", "wniosków ze zgodą na AI"], ["6/7", "", "osób oceniło łatwość wniosku na 7 w skali 1–7"], ["3,5", " tyg.", "od decyzji do startu wniosków"]]
+    },
+    "learnings": {
+      "label": "Wnioski",
+      "text": "Po wdrożeniu przyszło około 60 zgłoszeń o „znikających” środkach, bo saldo zmniejsza się już przy wysłaniu dokumentu. Odpowiedzią jest pasek wykorzystania limitu. Z wywiadów wyszły też krótsza pętla „Rozlicz kolejny wydatek”, potykacz przy zgodzie na AI i wysyłanie dokumentu prosto z innej aplikacji."
+    },
     "next": "Następny projekt"
   },
   "en": {
-    "lead": "A programme that covers everyday expenses for people in a difficult situation. I designed the path from application to settling a receipt in the Moje Siepomaga app.",
-    "facts": [
-      [
-        "Client",
-        "Siepomaga"
-      ],
-      [
-        "Year",
-        "2026"
-      ],
-      [
-        "Role",
-        "UX designer"
-      ],
-      [
-        "Scope",
-        "Application, settlement, consents, AI"
+    "lead": "In 3.5 weeks a fixed monthly payment turned into reimbursement of everyday expenses based on receipts. I designed the path from application to settling a document in the Moje Siepomaga app.",
+    "meta": [["Client", "Siepomaga"], ["Year", "2026"], ["Time", "18.09–12.10"], ["Role", "UX designer in the product team"]],
+    "drag_hint": "Grab a screen and throw it",
+    "problem": {
+      "label": "Problem",
+      "statement": "A programme with no paperwork had to become a programme with receipts. For thousands of people at once.",
+      "text": "Monthly Siepomaga Support was a fixed PLN 2,900 payment with no documents. After a decision by the authorities overseeing the 1.5% tax allocation, the Foundation had to end it. The new programme reimburses specific expenses up to PLN 5,000 a month for 12 months. Every participant had to apply again, with no migration from the old programme."
+    },
+    "research": {
+      "label": "Research",
+      "text": "We tested the prototype with a family using the old programme. After launch there were at least 26 phone interviews in several rounds and an analysis of Zendesk tickets. In the test, the participant chose a refund because they didn't notice the new option. Interviews showed people didn't know a receipt was enough, and asked about the catalogue: pet food, fuel, firewood, clothes.",
+      "quotes": ["It really couldn't be easier", "It takes a second to take a photo and send it", "If I managed it, and I'm really not into computers, it's easy", "The old way was better, there was no discomfort of having to send things"],
+      "quotes_hint": "Quotes from interviews, translated. You can throw these too."
+    },
+    "flow": {
+      "label": "User flow",
+      "title": "Two paths: join and settle",
+      "rows": [
+        {"name": "Joining", "steps": [["02", "Dashboard card"], ["03", "Programme rules"], ["04", "Three household facts"], ["06", "Statements"], ["07", "AI consent"], ["10", "Status in history"]]},
+        {"name": "Settling", "steps": [["13", "Settlement type"], ["14", "Limit in view"], ["15", "One document"], ["17", "Settle another"], ["18", "History"], ["20", "Balance"]]}
       ]
-    ],
-    "context_title": "Starting point",
-    "context": "The Everyday Expenses Programme replaced the earlier Monthly Siepomaga Support. People in the programme can settle up to PLN 5,000 a month: bills, rent, food. Every expense needs a document, and the app is used by people in a difficult situation, often on a phone and on the go.",
-    "goal_title": "What had to work",
-    "goals": [
-      "An application you can fill in within minutes, without looking for instructions outside the app",
-      "Settling a receipt in three steps",
-      "A clear consent to AI document checks, with a way out that costs nothing"
-    ],
-    "flows_title": "Click through it",
-    "flows_hint": "Tap the screen or a step on the side. The świrek tells you why.",
-    "flows": [
-      {
-        "name": "Joining the programme",
-        "steps": [
-          [
-            "02",
-            "Dashboard card",
-            "The programme starts with a card on the dashboard, not the terms. Benefit first, form second."
-          ],
-          [
-            "03",
-            "Intro",
-            "Plainly: up to PLN 5,000 a month for electricity, rent, food. And how long the answer takes: 30 days."
-          ],
-          [
-            "04",
-            "Household data",
-            "Just two amounts and the number of people. “How to calculate?” opens the instructions right at the field."
-          ],
-          [
-            "06",
-            "Statements",
-            "Each statement is its own checkbox with one sentence, not a wall of terms."
-          ],
-          [
-            "07",
-            "AI consent",
-            "The consent is voluntary and can be withdrawn. I say what happens without it: a person checks the documents."
-          ],
-          [
-            "08",
-            "Sent",
-            "The confirmation says what's next: 30 days to review and an answer by email."
-          ],
-          [
-            "11",
-            "Accepted",
-            "The application status stays on the dashboard. No digging through history."
-          ]
-        ]
-      },
-      {
-        "name": "Settling an expense",
-        "steps": [
-          [
-            "13",
-            "Settlement type",
-            "Three paths in one place: programme, refund, direct payment. Each says where the money comes from."
-          ],
-          [
-            "14",
-            "Limit",
-            "After choosing the programme you see straight away what's left this month."
-          ],
-          [
-            "15",
-            "Attach a file",
-            "One file is one document. I say it before the upload, not in an error afterwards."
-          ],
-          [
-            "17",
-            "Sent",
-            "Two ways on: settle another expense or go back to the dashboard. Receipts come in batches."
-          ],
-          [
-            "18",
-            "History",
-            "Every document has its status: being verified or accepted."
-          ],
-          [
-            "20",
-            "Balance",
-            "Funds to use sit at the very top of the dashboard."
-          ]
-        ]
-      }
-    ],
-    "decisions_title": "Decisions that stayed",
-    "decisions": [
-      [
-        "Instructions at the field",
-        "“How to calculate income” expands right at the field. Nobody has to leave the application."
-      ],
-      [
-        "Consent without a trap",
-        "Saying no to AI doesn't block the programme. A Foundation employee checks the documents instead."
-      ],
-      [
-        "Batches, not loops",
-        "After sending a document, “Settle another” shortens the path when there are several receipts at once."
+    },
+    "before_after": {
+      "label": "Before and after",
+      "before": {"name": "Monthly Support", "rows": [["Money", "Fixed PLN 2,900"], ["Documents", "None"], ["Application", "Detailed survey"], ["Checking", "None"]]},
+      "after": {"name": "Everyday Expenses", "rows": [["Money", "Up to PLN 5,000 a month back"], ["Documents", "Receipt, invoice, e-receipt"], ["Application", "Three household fields"], ["Checking", "AI with consent, or a person"]]},
+      "hint": "Drag the slider"
+    },
+    "decisions": {
+      "label": "Decisions",
+      "items": [
+        ["One entry, limit in view", "People already knew refunds and direct payments, and in the test the new programme got lost next to them. The settlement type is chosen on the first screen, and the programme option shows the remaining limit.", "14"],
+        ["One cost, one upload", "The settlement team reviews each document separately, so the app takes one at a time. I say it before the upload, not in an error afterwards.", "15"],
+        ["AI only with consent that blocks nothing", "Some people preferred a person to check their documents. Consent is voluntary, can be withdrawn, and appeals always go to an employee.", "07"],
+        ["A short application", "Instead of the old programme's survey, three facts: income, expenses and household size. Each field has a “How to calculate?” hint.", "04"]
       ]
-    ],
+    },
+    "results": {
+      "label": "Results",
+      "stats": [["4277", "", "applications accepted by 23.11"], ["92", "%", "of applications with AI consent"], ["6/7", "", "people rated the application 7 out of 7 for ease"], ["3.5", " wks", "from decision to applications opening"]]
+    },
+    "learnings": {
+      "label": "Learnings",
+      "text": "After launch about 60 people reported “disappearing” funds, because the balance drops as soon as a document is sent. The answer is a limit usage bar. Interviews also led to a shorter “Settle another expense” loop, a nudge at the AI consent and sending a document straight from another app."
+    },
     "next": "Next project"
   }
 }
