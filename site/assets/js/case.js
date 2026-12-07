@@ -152,18 +152,22 @@
   // Melt: the drawing dissolves top-down into the AI version with a pink dripping edge, driven by scroll
   // (or the hidden slider / arrow keys). The AI layer is displaced by its depth map, following the pointer.
   var VS = 'attribute vec2 p;varying vec2 uv;void main(){uv=p*0.5+0.5;uv.y=1.0-uv.y;gl_Position=vec4(p,0.0,1.0);}';
-  var FS = 'precision mediump float;varying vec2 uv;uniform sampler2D img,dep,drw;uniform vec2 m,sc,sd;uniform float pr,t;uniform vec3 tox;' +
+  var FS = 'precision mediump float;varying vec2 uv;uniform sampler2D img,dep,drw;uniform vec2 m,sc,sd;uniform float pr,t,asp;uniform vec3 tox;' +
     'float h(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}' +
-    'float n(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.0-2.0*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}' +
-    'float fb(vec2 q){float s=0.0,a=0.5;for(int k=0;k<4;k++){s+=a*n(q);q*=2.03;a*=0.5;}return s;}' +
-    'void main(){vec2 u=(uv-0.5)*sc+0.5;vec4 ai=texture2D(img,u);vec4 dr=texture2D(drw,(uv-0.5)*sd+0.5);' +
-    'float col=n(vec2(uv.x*16.0,3.1))*0.7+n(vec2(uv.x*41.0,7.3))*0.3;float drops=pow(col,5.0)*0.55*smoothstep(0.0,0.5,pr);' +
-    'float base=pr*1.4-0.25+0.015*sin(uv.x*19.0+t*0.7);' +
-    'float d0=uv.y-base;float d1=uv.y-(base+0.035+drops);' +
-    'float ai_on=1.0-smoothstep(-0.006,0.0,d0);float e=smoothstep(-0.01,0.004,d1);float goo=(1.0-ai_on)*(1.0-e);' +
-    'float sh=pow(max(0.0,1.0-abs(d1+0.012)*70.0),2.0)*0.55+pow(max(0.0,n(uv*vec2(60.0,9.0)+t*0.3)-0.55)*2.2,3.0)*0.5;' +
-    'vec3 liquid=tox*(0.75+0.5*fb(uv*vec2(8.0,3.0)-t*0.1))+vec3(sh);' +
-    'vec3 c=mix(ai.rgb,dr.rgb,e);c=mix(c,liquid,goo*step(0.002,pr)*step(pr,0.995)*0.97);gl_FragColor=vec4(c,1.0);}';
+    'float sm(float a,float b,float k){float r=clamp(0.5+0.5*(b-a)/k,0.0,1.0);return mix(b,a,r)-k*r*(1.0-r);}' +
+    'void main(){vec4 ai=texture2D(img,(uv-0.5)*sc+0.5);vec2 du=(uv-0.5)*sd+0.5;' +
+    'float inside=step(0.0,du.x)*step(du.x,1.0)*step(0.0,du.y)*step(du.y,1.0);vec3 dr=mix(vec3(1.0),texture2D(drw,clamp(du,0.0,1.0)).rgb,inside);' +
+    'float g=smoothstep(0.0,0.3,pr);float base=pr*1.45-0.3+0.008*sin(uv.x*23.0+t);' +
+    'float D=uv.y-(base+0.035*g);float gx=0.0;const float N=11.0;float i0=floor(uv.x*N);' +
+    'for(int k=-1;k<=1;k++){float i=i0+float(k);float r1=h(vec2(i,1.3)),r2=h(vec2(i,7.1)),r3=h(vec2(i,4.9));' +
+    'float cx=(i+0.5+(r1-0.5)*0.6)/N;float rad=(0.1+0.24*r2)/N*asp;float ln=pow(r3,2.0)*0.5*g*(1.0+0.04*sin(t*0.8+i));' +
+    'float y0=base;float qy=clamp(uv.y,y0,y0+ln);vec2 v=vec2((uv.x-cx)*asp,uv.y-qy);float bulb=rad*(1.0+0.35*smoothstep(y0,y0+ln,uv.y));' +
+    'float dc=length(v)-bulb;if(dc<D){gx=(uv.x-cx)*asp/bulb;}D=sm(D,dc,0.025);}' +
+    'float e=smoothstep(-0.0025,0.0025,D);float goo=(1.0-e)*smoothstep(-0.0025,0.0025,uv.y-base+0.03);' +
+    'float body=smoothstep(-0.1,0.0,D);float rim=exp(-pow((D+0.01)*80.0,2.0));float spec=exp(-pow((gx+0.45)*4.0,2.0))*step(base+0.035*g,uv.y);' +
+    'vec3 liquid=tox*(0.5+0.5*body)+vec3(1.0)*(rim*0.35+spec*0.45);' +
+    'float ai_on=1.0-smoothstep(-0.003,0.003,uv.y-base+0.03);' +
+    'vec3 c=mix(ai.rgb,dr,e);c=mix(c,liquid,(1.0-e)*(1.0-ai_on*0.0)*smoothstep(-0.003,0.003,uv.y-base)*step(0.002,pr)*step(pr,0.998));gl_FragColor=vec4(c,1.0);}';
   var load = function (src) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = src; }); };
   var setup = function (cv) {
     var gl = cv.getContext('webgl');
@@ -192,7 +196,7 @@
         cv.width = r.width * dpr; cv.height = r.height * dpr; gl.viewport(0, 0, cv.width, cv.height);
         var ca = r.width / r.height, ia = ims[0].width / ims[0].height, da = ims[2].width / ims[2].height;
         gl.uniform2f(us, ca > ia ? 1 : ca / ia, ca > ia ? ia / ca : 1);
-        gl.uniform2f(ud, ca > da ? 1 : ca / da, ca > da ? da / ca : 1);
+        gl.uniform1f(U('asp'), ca); gl.uniform2f(ud, (ca > da ? ca / da : 1) * 1.08, (ca > da ? 1 : da / ca) * 1.08);
       };
       size(); addEventListener('resize', size);
       box.addEventListener('pointermove', function (e) {

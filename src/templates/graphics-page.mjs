@@ -3,6 +3,7 @@ import { esc } from '../i18n.mjs';
 // Graphics gallery: three chapters (drawing, drawing → AI, collages), each with its own colour zone.
 const DRAW = ['d89', 'd98', 'o24c1', 'd104', 'o41c2', 'd108', 'd116', 'o51k4', 'd123', 'd128', 'o41c4', 'd130', 'd134', 'd135', 'd138'];
 const PAIRS = [['pn106', 'na2'], ['pn107a', 'na1'], ['pd137', 'na5'], ['pn48c', 'na6'], ['pd120', 'na4'], ['pn75c', 'na7'], ['pn38c1', 'na8'], ['pn41c3', 'pa3'], ['pn80cc', 'pa10'], [null, 'na3']];
+const AR = { na1: '528/1000', na2: '646/1000', na3: '674/1000', na4: '598/1000', na5: '778/1000', na6: '778/1000', na7: '778/1000', na8: '778/1000', pa3: '778/1000', pa10: '778/1000' };
 const COLL = [52, 53, 55, 57, 58, 62, 63, 65, 67, 69, 73, 74, 75, 78, 79, 83, 85, 86];
 const T = {
   pl: { title: 'Kolaże, grafiki AI i świrki', lead: 'Rysuję świrki, przerabiam je przez AI i wycinam kolaże. Tu nie ma briefu, jest kolor i zabawa.', ch: ['Rysunek', 'Kolaże', 'Rysunek → AI'], c1: 'Świrki to postaci, które rysuję od lat. Złap którąś i rzuć.', c2: 'Te same postaci przepuszczone przez AI. Najedź na rysunek, a rozpuści się w swoją wersję AI. Na telefonie stuknij.', c3: 'Wycinki ze starych rycin, zdjęć i atlasów, sklejone na nowo.', slider: 'Rysunek albo wersja AI', next: 'Następny projekt' },
@@ -45,13 +46,12 @@ export function graphicsPage({ lang, project, next, nextHref }) {
     <p class="gx-intro">${esc(t.c2)}</p>
     <div class="gx-pairs">
       ${PAIRS.map(([d, a], i) => d === null ? `
-      <div class="gx-pair" data-reveal><div class="gx-morph solo"><img class="gx-fallback" src="${g(a + '.webp')}" alt="" loading="lazy"></div></div>` : `
+      <div class="gx-pair" data-reveal><div class="gx-morph solo" style="aspect-ratio:${AR[a]}"><img class="gx-fallback" src="${g(a + '.webp')}" alt="" loading="lazy"></div></div>` : `
       <div class="gx-pair" data-reveal>
-        <div class="gx-morph" data-morph>
+        <div class="gx-morph" data-morph style="aspect-ratio:${AR[a]}">
           <canvas class="gx-depth" data-depth="${g(a + '.webp')}" data-map="${g(a + '.webp')}" data-draw="${g(d + '.webp')}" role="img" aria-label="${esc(t.ch[2])}"></canvas>
           <img class="gx-fallback" src="${g(d + '.webp')}" alt="" loading="lazy">
           <input type="range" min="0" max="100" value="0" aria-label="${esc(t.slider)}">
-          <span class="gx-meter" aria-hidden="true"><i></i></span>
         </div>
       </div>`).join('')}
     </div>
