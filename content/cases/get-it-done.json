@@ -1,9 +1,32 @@
 {
   "slug": "get-it-done",
-  "hero": ["splash1", "home3", "customize", "step3", "score", "trophies", "congrats"],
+  "hero": [
+    "home3",
+    "customize",
+    "step3",
+    "trophies",
+    "score"
+  ],
   "pl": {
     "lead": "Aplikacja do zadań, która rozbija przytłaczające rzeczy na małe kroki i nagradza za każdy z nich. Zrobiłyśmy ją we dwie, a ja odpowiadałam za research i UX.",
-    "meta": [["Projekt", "Własny, w duecie"], ["Rok", "2021"], ["Zespół", "Ola: research i UX, Nika: UX i UI"], ["Platforma", "Aplikacja mobilna"]],
+    "meta": [
+      [
+        "Projekt",
+        "Własny, w duecie"
+      ],
+      [
+        "Rok",
+        "2021"
+      ],
+      [
+        "Zespół",
+        "Ola: research i UX, Nika: UX i UI"
+      ],
+      [
+        "Platforma",
+        "Aplikacja mobilna"
+      ]
+    ],
     "drag_hint": "Złap ekran i rzuć",
     "problem": {
       "label": "Problem",
@@ -13,45 +36,248 @@
     "research": {
       "label": "Research",
       "text": "Zaczęłyśmy od analizy konkurencji: Forest za limity czasu, Duolingo za grywalizację, Addie za skupienie na osobach z ADHD i Calendly za proste planowanie. Potem były wywiady i testy użyteczności prototypu z 5 osobami, które gubią się w zadaniach albo szukają lepszego narzędzia.",
-      "quotes": ["Podział zadań jest świetny. Brakowało mi tego w innych aplikacjach", "Histogram motywowałby mnie do pracy nad sobą", "Kalendarz jest czysty i nie rozprasza. Trochę jak Google Tasks na sterydach", "Super, że widać, w której dziedzinie robię najwięcej"],
+      "quotes": [
+        "Podział zadań jest świetny. Brakowało mi tego w innych aplikacjach",
+        "Histogram motywowałby mnie do pracy nad sobą",
+        "Kalendarz jest czysty i nie rozprasza. Trochę jak Google Tasks na sterydach",
+        "Super, że widać, w której dziedzinie robię najwięcej"
+      ],
       "quotes_hint": "Cytaty z testów, przetłumaczone z angielskiego. Też można je rzucać."
     },
     "flow": {
       "label": "User flow",
       "title": "Od przytłoczenia do odznaki",
       "rows": [
-        {"name": "Nowe zadanie", "steps": [["category", "Wybór obszaru"], ["customize", "Ile kroków"], ["step1", "Rozbicie: 1 poziom"], ["step2", "2 poziomy"], ["step3", "3 poziomy"], ["home3", "Lista na dziś"]]},
-        {"name": "Nagroda", "steps": [["step31", "Odhaczanie kroków"], ["score", "Wynik"], ["progress", "Postęp"], ["trophies", "Trofea"], ["congrats", "Gratulacje"]]}
+        {
+          "name": "Nowe zadanie",
+          "steps": [
+            [
+              "category",
+              "Wybór obszaru"
+            ],
+            [
+              "customize",
+              "Ile kroków"
+            ],
+            [
+              "step1",
+              "Rozbicie: 1 poziom"
+            ],
+            [
+              "step2",
+              "2 poziomy"
+            ],
+            [
+              "step3",
+              "3 poziomy"
+            ],
+            [
+              "home3",
+              "Lista na dziś"
+            ]
+          ]
+        },
+        {
+          "name": "Nagroda",
+          "steps": [
+            [
+              "step31",
+              "Odhaczanie kroków"
+            ],
+            [
+              "score",
+              "Wynik"
+            ],
+            [
+              "progress",
+              "Postęp"
+            ],
+            [
+              "trophies",
+              "Trofea"
+            ],
+            [
+              "congrats",
+              "Gratulacje"
+            ]
+          ]
+        }
       ]
     },
     "before_after": {
       "label": "Przed i po",
-      "before": {"name": "Zwykła lista zadań", "rows": [["Zadanie", "Jedna duża pozycja"], ["Motywacja", "Brak"], ["Planowanie", "W innej aplikacji"], ["Checkbox", "Po lewej"]]},
-      "after": {"name": "Get Sh*t Done", "rows": [["Zadanie", "Od 1 do 3 poziomów kroków"], ["Motywacja", "Punkty, odznaki, poziomy"], ["Planowanie", "Kalendarz Google w środku"], ["Checkbox", "Po prawej, pod kciukiem"]]},
+      "before": {
+        "name": "Zwykła lista zadań",
+        "rows": [
+          [
+            "Zadanie",
+            "Jedna duża pozycja"
+          ],
+          [
+            "Motywacja",
+            "Brak"
+          ],
+          [
+            "Planowanie",
+            "W innej aplikacji"
+          ],
+          [
+            "Checkbox",
+            "Po lewej"
+          ]
+        ]
+      },
+      "after": {
+        "name": "Get Sh*t Done",
+        "rows": [
+          [
+            "Zadanie",
+            "Od 1 do 3 poziomów kroków"
+          ],
+          [
+            "Motywacja",
+            "Punkty, odznaki, poziomy"
+          ],
+          [
+            "Planowanie",
+            "Kalendarz Google w środku"
+          ],
+          [
+            "Checkbox",
+            "Po prawej, pod kciukiem"
+          ]
+        ]
+      },
       "hint": "Przeciągnij suwak"
     },
     "decisions": {
       "label": "Decyzje",
       "items": [
-        ["Sam wybierasz, na ile kroków rozbić zadanie", "Rozbicie ma trzy poziomy szczegółowości. Jedni chcą krótkiej listy, inni prowadzenia za rękę przy każdym ruchu.", "customize"],
-        ["Checkbox po prawej", "Przeniosłyśmy go z lewej strony tam, gdzie najłatwiej dosięgnąć kciukiem. Odhaczenie kroku ma być najszybszą akcją w aplikacji.", "step31"],
-        ["Mniej opcji, większe przyciski", "Zgodnie z prawem Fittsa mniej celów do wyboru i większe pola dotyku przyspieszają działanie i zmniejszają liczbę pomyłek.", "category"],
-        ["Odliczanie czasu", "Zadanie z limitem czasu korzysta z prawa Parkinsona: praca kończy się szybciej, gdy ma wyznaczony koniec.", "home3"]
+        [
+          "Sam wybierasz, na ile kroków rozbić zadanie",
+          "Rozbicie ma trzy poziomy szczegółowości. Jedni chcą krótkiej listy, inni prowadzenia za rękę przy każdym ruchu.",
+          "customize"
+        ],
+        [
+          "Checkbox po prawej",
+          "Przeniosłyśmy go z lewej strony tam, gdzie najłatwiej dosięgnąć kciukiem. Odhaczenie kroku ma być najszybszą akcją w aplikacji.",
+          "step31"
+        ],
+        [
+          "Mniej opcji, większe przyciski",
+          "Zgodnie z prawem Fittsa mniej celów do wyboru i większe pola dotyku przyspieszają działanie i zmniejszają liczbę pomyłek.",
+          "category"
+        ],
+        [
+          "Odliczanie czasu",
+          "Zadanie z limitem czasu korzysta z prawa Parkinsona: praca kończy się szybciej, gdy ma wyznaczony koniec.",
+          "home3"
+        ]
       ]
     },
     "results": {
       "label": "W liczbach",
-      "stats": [["5", "", "osób w wywiadach i testach"], ["3", "", "poziomy rozbicia zadania"], ["4", "", "aplikacje w analizie konkurencji"], ["2", "", "projektantki w zespole"]]
+      "stats": [
+        [
+          "5",
+          "",
+          "osób w wywiadach i testach"
+        ],
+        [
+          "3",
+          "",
+          "poziomy rozbicia zadania"
+        ],
+        [
+          "4",
+          "",
+          "aplikacje w analizie konkurencji"
+        ],
+        [
+          "2",
+          "",
+          "projektantki w zespole"
+        ]
+      ]
     },
     "learnings": {
       "label": "Wnioski",
       "text": "Najważniejsze okazały się intuicyjność, personalizacja i grywalizacja. W testach ludzie najbardziej docenili właśnie podział zadań, którego brakowało im w innych aplikacjach. Kolejne kroki to współdzielenie zadań ze znajomymi i biblioteka list od społeczności."
     },
-    "next": "Następny projekt"
+    "next": "Następny projekt",
+    "demo": {
+      "label": "Pomysł",
+      "title": "Spróbuj sama: rozbij zadanie",
+      "task": "Posprzątaj kuchnię",
+      "levels": [
+        "Krótko",
+        "Dokładnie",
+        "Krok po kroku"
+      ],
+      "go": "Rozbij na kroki",
+      "points": "pkt",
+      "done": "Kuchnia ogarnięta",
+      "again": "Jeszcze raz",
+      "steps": [
+        [
+          "Odłóż rzeczy na miejsce",
+          [
+            "Zbierz naczynia z blatu",
+            "Schowaj produkty do szafek"
+          ]
+        ],
+        [
+          "Umyj naczynia i zlew",
+          [
+            "Napełnij zlew",
+            "Umyj, wypłucz, odstaw"
+          ]
+        ],
+        [
+          "Przetrzyj blaty i sprzęty",
+          [
+            "Blat przy kuchence",
+            "Front lodówki i mikrofali"
+          ]
+        ],
+        [
+          "Wynieś śmieci",
+          [
+            "Zawiąż worek",
+            "Załóż nowy"
+          ]
+        ],
+        [
+          "Zamieć podłogę",
+          [
+            "Odsuń krzesła",
+            "Zamieć i zbierz"
+          ]
+        ]
+      ],
+      "hint": "To działający prototyp pomysłu, zbudowany na nowo w moim systemie. Wybierz poziom, rozbij zadanie i odhaczaj kroki kciukiem po prawej."
+    }
   },
   "en": {
     "lead": "A to-do app that breaks overwhelming tasks into small steps and rewards you for each one. We made it as a duo, and I was responsible for research and UX.",
-    "meta": [["Project", "Own, as a duo"], ["Year", "2021"], ["Team", "Ola: research and UX, Nika: UX and UI"], ["Platform", "Mobile app"]],
+    "meta": [
+      [
+        "Project",
+        "Own, as a duo"
+      ],
+      [
+        "Year",
+        "2021"
+      ],
+      [
+        "Team",
+        "Ola: research and UX, Nika: UX and UI"
+      ],
+      [
+        "Platform",
+        "Mobile app"
+      ]
+    ],
     "drag_hint": "Grab a screen and throw it",
     "problem": {
       "label": "Problem",
@@ -61,40 +287,226 @@
     "research": {
       "label": "Research",
       "text": "We started with a competitive analysis: Forest for time limits, Duolingo for gamification, Addie for its focus on people with ADHD and Calendly for easy scheduling. Then came interviews and usability tests of the prototype with 5 people who get lost in tasks or are looking for a better tool.",
-      "quotes": ["I think the division of tasks is great. It's something I missed in other apps", "The histogram would motivate me to work on myself", "The calendar looks clean, so non-distracting. A bit like Google Tasks on steroids", "It's great that you can check which area you do the most"],
+      "quotes": [
+        "I think the division of tasks is great. It's something I missed in other apps",
+        "The histogram would motivate me to work on myself",
+        "The calendar looks clean, so non-distracting. A bit like Google Tasks on steroids",
+        "It's great that you can check which area you do the most"
+      ],
       "quotes_hint": "Quotes from usability tests. You can throw these too."
     },
     "flow": {
       "label": "User flow",
       "title": "From overwhelm to a badge",
       "rows": [
-        {"name": "New task", "steps": [["category", "Pick an area"], ["customize", "How many steps"], ["step1", "Breakdown: level 1"], ["step2", "Level 2"], ["step3", "Level 3"], ["home3", "Today's list"]]},
-        {"name": "Reward", "steps": [["step31", "Ticking steps off"], ["score", "Score"], ["progress", "Progress"], ["trophies", "Trophies"], ["congrats", "Congrats"]]}
+        {
+          "name": "New task",
+          "steps": [
+            [
+              "category",
+              "Pick an area"
+            ],
+            [
+              "customize",
+              "How many steps"
+            ],
+            [
+              "step1",
+              "Breakdown: level 1"
+            ],
+            [
+              "step2",
+              "Level 2"
+            ],
+            [
+              "step3",
+              "Level 3"
+            ],
+            [
+              "home3",
+              "Today's list"
+            ]
+          ]
+        },
+        {
+          "name": "Reward",
+          "steps": [
+            [
+              "step31",
+              "Ticking steps off"
+            ],
+            [
+              "score",
+              "Score"
+            ],
+            [
+              "progress",
+              "Progress"
+            ],
+            [
+              "trophies",
+              "Trophies"
+            ],
+            [
+              "congrats",
+              "Congrats"
+            ]
+          ]
+        }
       ]
     },
     "before_after": {
       "label": "Before and after",
-      "before": {"name": "A plain to-do list", "rows": [["Task", "One big item"], ["Motivation", "None"], ["Scheduling", "In another app"], ["Checkbox", "On the left"]]},
-      "after": {"name": "Get Sh*t Done", "rows": [["Task", "1 to 3 levels of steps"], ["Motivation", "Points, badges, levels"], ["Scheduling", "Google Calendar inside"], ["Checkbox", "On the right, under the thumb"]]},
+      "before": {
+        "name": "A plain to-do list",
+        "rows": [
+          [
+            "Task",
+            "One big item"
+          ],
+          [
+            "Motivation",
+            "None"
+          ],
+          [
+            "Scheduling",
+            "In another app"
+          ],
+          [
+            "Checkbox",
+            "On the left"
+          ]
+        ]
+      },
+      "after": {
+        "name": "Get Sh*t Done",
+        "rows": [
+          [
+            "Task",
+            "1 to 3 levels of steps"
+          ],
+          [
+            "Motivation",
+            "Points, badges, levels"
+          ],
+          [
+            "Scheduling",
+            "Google Calendar inside"
+          ],
+          [
+            "Checkbox",
+            "On the right, under the thumb"
+          ]
+        ]
+      },
       "hint": "Drag the slider"
     },
     "decisions": {
       "label": "Decisions",
       "items": [
-        ["You choose how far to break a task down", "The breakdown has three levels of detail. Some people want a short list, others want guidance at every move.", "customize"],
-        ["Checkbox on the right", "We moved it from the left to where the thumb reaches most easily. Ticking off a step should be the fastest action in the app.", "step31"],
-        ["Fewer options, bigger buttons", "Following Fitts's law, fewer targets and bigger tap areas make actions faster and mistakes rarer.", "category"],
-        ["A countdown", "A task with a time limit uses Parkinson's law: work ends sooner when it has a set end.", "home3"]
+        [
+          "You choose how far to break a task down",
+          "The breakdown has three levels of detail. Some people want a short list, others want guidance at every move.",
+          "customize"
+        ],
+        [
+          "Checkbox on the right",
+          "We moved it from the left to where the thumb reaches most easily. Ticking off a step should be the fastest action in the app.",
+          "step31"
+        ],
+        [
+          "Fewer options, bigger buttons",
+          "Following Fitts's law, fewer targets and bigger tap areas make actions faster and mistakes rarer.",
+          "category"
+        ],
+        [
+          "A countdown",
+          "A task with a time limit uses Parkinson's law: work ends sooner when it has a set end.",
+          "home3"
+        ]
       ]
     },
     "results": {
       "label": "In numbers",
-      "stats": [["5", "", "people in interviews and tests"], ["3", "", "levels of task breakdown"], ["4", "", "apps in the competitive analysis"], ["2", "", "designers on the team"]]
+      "stats": [
+        [
+          "5",
+          "",
+          "people in interviews and tests"
+        ],
+        [
+          "3",
+          "",
+          "levels of task breakdown"
+        ],
+        [
+          "4",
+          "",
+          "apps in the competitive analysis"
+        ],
+        [
+          "2",
+          "",
+          "designers on the team"
+        ]
+      ]
     },
     "learnings": {
       "label": "Learnings",
       "text": "Intuitive design, personalisation and gamification mattered most. In tests, people valued the task breakdown above all, the thing they had missed in other apps. Next steps were sharing tasks with friends and a library of lists from the community."
     },
-    "next": "Next project"
+    "next": "Next project",
+    "demo": {
+      "label": "The idea",
+      "title": "Try it: break a task down",
+      "task": "Clean the kitchen",
+      "levels": [
+        "Short",
+        "Detailed",
+        "Step by step"
+      ],
+      "go": "Break it down",
+      "points": "pts",
+      "done": "Kitchen sorted",
+      "again": "Again",
+      "steps": [
+        [
+          "Put things away",
+          [
+            "Collect dishes from the counter",
+            "Put food back in cupboards"
+          ]
+        ],
+        [
+          "Wash dishes and the sink",
+          [
+            "Fill the sink",
+            "Wash, rinse, rack"
+          ]
+        ],
+        [
+          "Wipe counters and appliances",
+          [
+            "Counter by the stove",
+            "Fridge and microwave fronts"
+          ]
+        ],
+        [
+          "Take out the trash",
+          [
+            "Tie the bag",
+            "Put in a new one"
+          ]
+        ],
+        [
+          "Sweep the floor",
+          [
+            "Move the chairs",
+            "Sweep and collect"
+          ]
+        ]
+      ],
+      "hint": "A working prototype of the idea, rebuilt in my own system. Pick a level, break the task down and tick steps off with your thumb on the right."
+    }
   }
 }

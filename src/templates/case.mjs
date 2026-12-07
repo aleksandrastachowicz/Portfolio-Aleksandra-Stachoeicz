@@ -44,6 +44,21 @@ export function casePage({ lang, project, c, next, nextHref }) {
       </div>`).join('')}
     </div>`, 'cs-wide');
 
+  const D = L.demo;
+  const demo = D ? sec(D.label, `<h3 class="cs-h3" data-reveal>${esc(D.title)}</h3>
+    <div class="gd" data-gid='${JSON.stringify(D).replace(/'/g, '&#39;')}'>
+      <div class="gd-phone">
+        <div class="gd-screen">
+          <div class="gd-top"><span class="gd-pts"><b>0</b> ${esc(D.points)}</span><span class="gd-bar"><i></i></span></div>
+          <p class="gd-task">${esc(D.task)}</p>
+          <div class="gd-levels" role="radiogroup">${D.levels.map((l, i) => `<button type="button" role="radio" aria-checked="${i === 1}" data-lvl="${i + 1}">${esc(l)}</button>`).join('')}</div>
+          <button type="button" class="gd-go">${esc(D.go)}</button>
+          <ol class="gd-steps" aria-live="polite"></ol>
+          <div class="gd-badge" hidden><span>★</span><b>${esc(D.done)}</b><button type="button" class="gd-again">${esc(D.again)}</button></div>
+        </div>
+      </div>
+      <p class="cs-text gd-hint">${esc(D.hint)}</p>
+    </div>`, 'cs-wide') : '';
   const ba = L.before_after;
   const side = (s, cls) => `<div class="cs-ba-side ${cls}"><p class="cs-ba-name">${esc(s.name)}</p><dl>${s.rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>`;
   const beforeAfter = sec(ba.label, `
@@ -68,7 +83,7 @@ export function casePage({ lang, project, c, next, nextHref }) {
 
   return `
 <article class="case" style="--tb:${project.tileBg};--tw:${project.tileWord}">
-  ${hero}${intro}${problem}${research}${flow}${beforeAfter}${decisions}${results}${learn}
+  ${hero}${intro}${problem}${demo}${research}${D ? '' : flow}${beforeAfter}${decisions}${results}${learn}
   <a class="case-next" href="${nextHref}" style="--ntb:${next.tileBg};--ntw:${next.tileWord}">
     <span class="case-next-label">${esc(L.next)}</span>
     <span class="case-next-word"${next.fit ? ' data-fit' : ''}>${esc(next.word[lang])}</span>

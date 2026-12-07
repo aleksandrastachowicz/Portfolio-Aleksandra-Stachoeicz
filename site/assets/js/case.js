@@ -219,3 +219,46 @@
   };
   gx.querySelectorAll('[data-depth]').forEach(setup);
 })();
+
+// Get Sh*t Done: a working prototype of the idea
+(function () {
+  var el = document.querySelector('[data-gid]');
+  if (!el) return;
+  var D = JSON.parse(el.dataset.gid), lvl = 2, pts = 0;
+  var steps = el.querySelector('.gd-steps'), go = el.querySelector('.gd-go'), badge = el.querySelector('.gd-badge');
+  var bar = el.querySelector('.gd-bar i'), ptsEl = el.querySelector('.gd-pts b');
+  el.querySelectorAll('[data-lvl]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      lvl = +b.dataset.lvl;
+      el.querySelectorAll('[data-lvl]').forEach(function (x) { x.setAttribute('aria-checked', x === b); });
+    });
+  });
+  var update = function () {
+    var all = steps.querySelectorAll('.gd-check'), on = steps.querySelectorAll('.gd-check[aria-pressed="true"]');
+    bar.style.width = (all.length ? on.length / all.length * 100 : 0) + '%';
+    ptsEl.textContent = pts;
+    if (all.length && on.length === all.length) { badge.hidden = false; }
+  };
+  var build = function () {
+    steps.innerHTML = ''; pts = 0; badge.hidden = true;
+    var list = lvl === 1 ? D.steps.slice(0, 3) : D.steps, i = 0;
+    list.forEach(function (s) {
+      var add = function (txt, sub) {
+        var li = document.createElement('li'); li.style.setProperty('--i', i++);
+        if (sub) li.className = 'sub';
+        var sp = document.createElement('span'); sp.textContent = txt;
+        var cb = document.createElement('button'); cb.type = 'button'; cb.className = 'gd-check'; cb.textContent = '✓';
+        cb.setAttribute('aria-pressed', 'false'); cb.setAttribute('aria-label', txt);
+        cb.addEventListener('click', function () {
+          var on = cb.getAttribute('aria-pressed') !== 'true';
+          cb.setAttribute('aria-pressed', on); li.classList.toggle('done', on); pts += on ? 10 : -10; update();
+        });
+        li.appendChild(sp); li.appendChild(cb); steps.appendChild(li);
+      };
+      if (lvl === 3) { s[1].forEach(function (x) { add(x, true); }); } else add(s[0]);
+    });
+    go.hidden = true; update();
+  };
+  go.addEventListener('click', build);
+  el.querySelector('.gd-again').addEventListener('click', function () { steps.innerHTML = ''; badge.hidden = true; go.hidden = false; pts = 0; update(); });
+})();
