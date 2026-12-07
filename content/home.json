@@ -52,7 +52,7 @@
       "title": "O mnie",
       "kicker": "UX & Visual Designer",
       "p1": "Jestem projektantką UX i graficzką. Łączę research z warstwą wizualną: najpierw rozumiem ludzi i proces, potem projektuję interfejs, który da się zrozumieć od pierwszego spojrzenia.",
-      "p2": "Dziś projektuję aplikację Moje Siepomaga — weryfikacje, pełnomocnictwa online i Program Codzienne Wydatki, z którego korzystają tysiące osób w trudnej sytuacji. Wcześniej w Crafton pracowałam nad systemem rejestracji własności intelektualnej dla Saudi Authority for Intellectual Property.",
+      "p2": "Dziś projektuję aplikację Moje Siepomaga: weryfikacje, pełnomocnictwa online i Program Codzienne Wydatki dla osób w trudnej sytuacji. Wcześniej w Crafton pracowałam nad systemem rejestracji własności intelektualnej dla Saudi Authority for Intellectual Property.",
       "services_title": "W czym mogę pomóc",
       "services": [
         {
@@ -72,7 +72,8 @@
           "d": "Postacie i grafiki, które nadają marce i produktowi charakter."
         }
       ],
-      "photo_alt": "Aleksandra Stachowicz"
+      "photo_alt": "Aleksandra Stachowicz",
+      "p2_alt": "Projektuję produkty cyfrowe dla organizacji, w których proces jest złożony, a użytkownik nie może się pogubić. W Crafton pracowałam nad systemem rejestracji własności intelektualnej dla Saudi Authority for Intellectual Property."
     }
   },
   "en": {
@@ -128,7 +129,7 @@
       "title": "About",
       "kicker": "UX & Visual Designer",
       "p1": "I’m a UX and graphic designer. I combine research with visual craft: first I understand people and the process, then I design an interface that makes sense at first glance.",
-      "p2": "Today I design the Moje Siepomaga app — verification, online power of attorney and the Everyday Expenses Programme used by thousands of people in difficult situations. Before that, at Crafton, I worked on the intellectual-property registration system for the Saudi Authority for Intellectual Property.",
+      "p2": "Today I design the Moje Siepomaga app: verification, online power of attorney and the Everyday Expenses Programme for people in difficult situations. Before that, at Crafton, I worked on the intellectual-property registration system for the Saudi Authority for Intellectual Property.",
       "services_title": "How I can help",
       "services": [
         {
@@ -148,7 +149,8 @@
           "d": "Characters and graphics that give a brand and a product personality."
         }
       ],
-      "photo_alt": "Aleksandra Stachowicz"
+      "photo_alt": "Aleksandra Stachowicz",
+      "p2_alt": "I design digital products for organisations where the process is complex and the user can't afford to get lost. At Crafton I worked on the intellectual-property registration system for the Saudi Authority for Intellectual Property."
     }
   }
 }

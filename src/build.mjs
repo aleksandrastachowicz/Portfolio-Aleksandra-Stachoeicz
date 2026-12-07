@@ -28,16 +28,22 @@ try {
   assertSameKeys(homeCopy.pl, homeCopy.en, 'pl', 'en');
   assertSameKeys(homeCopy.en, homeCopy.pl, 'en', 'pl');
 
-  for (const lang of ['pl', 'en']) {
-    const dict = { ...site[lang], home: homeCopy[lang] };
-    const path = lang === 'pl' ? '/' : '/en/';
-    const altPath = lang === 'pl' ? '/en/' : '/';
-    const html = layout({
-      lang, dict, path, altPath, contact: site.contact,
-      title: site[lang].meta.title, description: site[lang].meta.description,
-      body: intro({ frames }) + home({ lang, dict }) + work({ lang, dict, projects }) + clients({ lang, dict }) + graphics({ lang, dict }) + about({ lang, dict }) + brand({ lang, dict }),
-    });
-    write(lang === 'pl' ? 'index.html' : 'en/index.html', html);
+  const variants = [
+    { id: 'main', paths: { pl: '/', en: '/en/' }, projects },
+    { id: 'selected', paths: { pl: '/wybrane/', en: '/en/selected/' }, projects: projects.filter((p) => !p.siepomaga), noindex: true },
+  ];
+  for (const v of variants) {
+    for (const lang of ['pl', 'en']) {
+      const dict = { ...site[lang], home: homeCopy[lang] };
+      const path = v.paths[lang];
+      const altPath = v.paths[lang === 'pl' ? 'en' : 'pl'];
+      const html = layout({
+        lang, dict, path, altPath, contact: site.contact, noindex: v.noindex,
+        title: site[lang].meta.title, description: site[lang].meta.description,
+        body: intro({ frames }) + home({ lang, dict }) + work({ lang, dict, projects: v.projects }) + clients({ lang, dict, variant: v.id }) + graphics({ lang, dict }) + about({ lang, dict, variant: v.id }) + brand({ lang, dict }),
+      });
+      write(path.slice(1) + 'index.html', html);
+    }
   }
   console.log('built');
 } catch (err) {

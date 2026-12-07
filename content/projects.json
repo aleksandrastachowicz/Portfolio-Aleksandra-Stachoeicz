@@ -1,341 +1,336 @@
 [
-  {
-    "slug": "marka-as",
-    "num": "01",
-    "word": {
-      "pl": "AS",
-      "en": "AS"
-    },
-    "color": "#F60D78",
-    "orb": "rose",
-    "year": "Branding",
-    "client": {
-      "pl": "Marka AS",
-      "en": "AS Brand"
-    },
-    "title": {
-      "pl": "Identyfikacja wizualna i strategia marki",
-      "en": "Visual identity and brand strategy"
-    },
-    "tags": {
-      "pl": [
-        "Strategia",
-        "Logo",
-        "System kolorów"
-      ],
-      "en": [
-        "Strategy",
-        "Logo",
-        "Colour system"
-      ]
-    },
-    "media": {
-      "kind": "brand",
-      "items": []
-    }
+ {
+  "slug": "marka-as",
+  "num": "01",
+  "word": {
+   "pl": "AS",
+   "en": "AS"
   },
-  {
-    "slug": "grafika",
-    "num": "02",
-    "word": {
-      "pl": "Art",
-      "en": "Art"
-    },
-    "color": "#F60D78",
-    "orb": "rose",
-    "year": "2019–2026",
-    "client": {
-      "pl": "Grafika",
-      "en": "Graphics"
-    },
-    "title": {
-      "pl": "Kolaże, grafiki AI i świrki",
-      "en": "Collages, AI art and the quirks"
-    },
-    "tags": {
-      "pl": [
-        "Kolaż",
-        "AI",
-        "Ilustracja"
-      ],
-      "en": [
-        "Collage",
-        "AI",
-        "Illustration"
-      ]
-    },
-    "media": {
-      "kind": "art",
-      "items": [
-        "gfx-ai",
-        "gfx-collage",
-        "gfx-drawing"
-      ]
-    }
+  "color": "#F60D78",
+  "year": "Branding",
+  "client": {
+   "pl": "Marka AS",
+   "en": "AS Brand"
   },
-  {
-    "slug": "zachmurzenie",
-    "num": "03",
-    "word": {
-      "pl": "Chmury",
-      "en": "Clouds"
-    },
-    "color": "#A0CCFF",
-    "orb": "jordy",
-    "year": "2020/21",
-    "client": {
-      "pl": "Projekt Zachmurzenie",
-      "en": "Projekt Zachmurzenie"
-    },
-    "title": {
-      "pl": "Service design o zaburzeniach afektywnych",
-      "en": "Service design on affective disorders"
-    },
-    "tags": {
-      "pl": [
-        "Service design",
-        "Research",
-        "Identyfikacja"
-      ],
-      "en": [
-        "Service design",
-        "Research",
-        "Identity"
-      ]
-    },
-    "media": {
-      "kind": "photos",
-      "items": [
-        "zach-posters",
-        "zach-print"
-      ]
-    }
+  "title": {
+   "pl": "Identyfikacja wizualna i strategia marki",
+   "en": "Visual identity and brand strategy"
   },
-  {
-    "slug": "saip",
-    "num": "04",
-    "word": {
-      "pl": "SAIP",
-      "en": "SAIP"
-    },
-    "color": "#C5ED5E",
-    "orb": "mindaro",
-    "year": "2024",
-    "client": {
-      "pl": "SAIP · Crafton",
-      "en": "SAIP · Crafton"
-    },
-    "title": {
-      "pl": "Rejestracja znaków towarowych w systemie rządowym",
-      "en": "Trademark registration in a government system"
-    },
-    "tags": {
-      "pl": [
-        "UX",
-        "Procesy",
-        "Web"
-      ],
-      "en": [
-        "UX",
-        "Processes",
-        "Web"
-      ]
-    },
-    "media": {
-      "kind": "desktop",
-      "items": [
-        "saip-mark-info",
-        "saip-confirmation"
-      ]
-    }
+  "tags": {
+   "pl": [
+    "Strategia",
+    "Logo",
+    "System kolorów"
+   ],
+   "en": [
+    "Strategy",
+    "Logo",
+    "Colour system"
+   ]
   },
-  {
-    "slug": "pcw",
-    "num": "05",
-    "word": {
-      "pl": "PCW",
-      "en": "PCW"
-    },
-    "color": "#FFCADE",
-    "orb": "rose",
-    "year": "2026",
-    "client": {
-      "pl": "Siepomaga",
-      "en": "Siepomaga"
-    },
-    "title": {
-      "pl": "Program Codzienne Wydatki",
-      "en": "Everyday Expenses Programme"
-    },
-    "tags": {
-      "pl": [
-        "UX",
-        "Research",
-        "AI"
-      ],
-      "en": [
-        "UX",
-        "Research",
-        "AI"
-      ]
-    },
-    "media": {
-      "kind": "phones",
-      "items": [
-        "pcw-limit",
-        "pcw-sent"
-      ]
-    }
+  "media": {
+   "kind": "brand",
+   "items": []
   },
-  {
-    "slug": "weryfikacje",
-    "num": "06",
-    "word": {
-      "pl": "ID",
-      "en": "ID"
-    },
-    "color": "#D6E9FF",
-    "orb": "jordy",
-    "year": "2026",
-    "client": {
-      "pl": "Siepomaga",
-      "en": "Siepomaga"
-    },
-    "title": {
-      "pl": "Weryfikacje: magic link, tożsamość, numer konta",
-      "en": "Verification: magic link, identity, bank account"
-    },
-    "tags": {
-      "pl": [
-        "UX",
-        "Bezpieczeństwo",
-        "Mobile"
-      ],
-      "en": [
-        "UX",
-        "Security",
-        "Mobile"
-      ]
-    },
-    "media": {
-      "kind": "phones",
-      "items": [
-        "wer-method",
-        "wer-done"
-      ]
-    }
+  "bg": "#F60D78",
+  "ink": "#FFCADE",
+  "swirl": "s7",
+  "swirlFill": "#FFCADE",
+  "siepomaga": false
+ },
+ {
+  "slug": "grafika",
+  "num": "02",
+  "word": {
+   "pl": "Art",
+   "en": "Art"
   },
-  {
-    "slug": "pelnomocnictwa",
-    "num": "07",
-    "word": {
-      "pl": "Podpis",
-      "en": "Sign"
-    },
-    "color": "#E8D4FE",
-    "orb": "mauve",
-    "year": "2026",
-    "client": {
-      "pl": "Siepomaga",
-      "en": "Siepomaga"
-    },
-    "title": {
-      "pl": "Pełnomocnictwa online i Odbiorca środków",
-      "en": "Online power of attorney and fund recipient"
-    },
-    "tags": {
-      "pl": [
-        "UX",
-        "Prawo",
-        "Mobile"
-      ],
-      "en": [
-        "UX",
-        "Legal",
-        "Mobile"
-      ]
-    },
-    "media": {
-      "kind": "phones",
-      "items": [
-        "pel-statement",
-        "pel-recipient"
-      ]
-    }
+  "color": "#F60D78",
+  "year": "2019–2026",
+  "client": {
+   "pl": "Grafika",
+   "en": "Graphics"
   },
-  {
-    "slug": "ilmi",
-    "num": "08",
-    "word": {
-      "pl": "ilmi",
-      "en": "ilmi"
-    },
-    "color": "#BFA9FB",
-    "orb": "mauve",
-    "year": "2024",
-    "client": {
-      "pl": "ilmi · Crafton",
-      "en": "ilmi · Crafton"
-    },
-    "title": {
-      "pl": "Wejście do aplikacji i onboarding",
-      "en": "App sign-in and onboarding"
-    },
-    "tags": {
-      "pl": [
-        "UX/UI",
-        "Onboarding",
-        "Mobile"
-      ],
-      "en": [
-        "UX/UI",
-        "Onboarding",
-        "Mobile"
-      ]
-    },
-    "media": {
-      "kind": "phones",
-      "items": [
-        "ilmi-onboarding",
-        "ilmi-quick-login"
-      ]
-    }
+  "title": {
+   "pl": "Kolaże, grafiki AI i świrki",
+   "en": "Collages, AI art and the quirks"
   },
-  {
-    "slug": "get-it-done",
-    "num": "09",
-    "word": {
-      "pl": "Done",
-      "en": "Done"
-    },
-    "color": "#E8FFAA",
-    "orb": "mindaro",
-    "year": "2021",
-    "client": {
-      "pl": "Get **IT Done",
-      "en": "Get **IT Done"
-    },
-    "title": {
-      "pl": "Aplikacja, która rozbija zadania na kroki",
-      "en": "An app that breaks tasks into steps"
-    },
-    "tags": {
-      "pl": [
-        "UX/UI",
-        "Research",
-        "Grywalizacja"
-      ],
-      "en": [
-        "UX/UI",
-        "Research",
-        "Gamification"
-      ]
-    },
-    "media": {
-      "kind": "single",
-      "items": [
-        "gid-finish-task"
-      ]
-    }
-  }
+  "tags": {
+   "pl": [
+    "Kolaż",
+    "AI",
+    "Ilustracja"
+   ],
+   "en": [
+    "Collage",
+    "AI",
+    "Illustration"
+   ]
+  },
+  "media": {
+   "kind": "art",
+   "items": [
+    "gfx-ai",
+    "gfx-collage",
+    "gfx-drawing"
+   ]
+  },
+  "bg": "#C5ED5E",
+  "ink": "#F60D78",
+  "swirl": "s2",
+  "swirlFill": "#F60D78",
+  "siepomaga": false
+ },
+ {
+  "slug": "zachmurzenie",
+  "num": "03",
+  "word": {
+   "pl": "Chmury",
+   "en": "Clouds"
+  },
+  "color": "#A0CCFF",
+  "year": "2020/21",
+  "client": {
+   "pl": "Projekt Zachmurzenie",
+   "en": "Projekt Zachmurzenie"
+  },
+  "title": {
+   "pl": "Service design o zaburzeniach afektywnych",
+   "en": "Service design on affective disorders"
+  },
+  "tags": {
+   "pl": [
+    "Service design",
+    "Research",
+    "Identyfikacja"
+   ],
+   "en": [
+    "Service design",
+    "Research",
+    "Identity"
+   ]
+  },
+  "media": {
+   "kind": "photos",
+   "items": [
+    "zach-posters",
+    "zach-print"
+   ]
+  },
+  "bg": "#A0CCFF",
+  "ink": "#1D3F8F",
+  "swirl": "s5",
+  "swirlFill": "#FBFBFB",
+  "siepomaga": false
+ },
+ {
+  "slug": "saip",
+  "num": "04",
+  "word": {
+   "pl": "SAIP",
+   "en": "SAIP"
+  },
+  "color": "#C5ED5E",
+  "year": "2024",
+  "client": {
+   "pl": "SAIP · Crafton",
+   "en": "SAIP · Crafton"
+  },
+  "title": {
+   "pl": "Rejestracja znaków towarowych w systemie rządowym",
+   "en": "Trademark registration in a government system"
+  },
+  "tags": {
+   "pl": [
+    "UX",
+    "Procesy",
+    "Web"
+   ],
+   "en": [
+    "UX",
+    "Processes",
+    "Web"
+   ]
+  },
+  "media": {
+   "kind": "desktop",
+   "items": [
+    "saip-mark-info",
+    "saip-confirmation"
+   ]
+  },
+  "bg": "#0D4A3A",
+  "ink": "#C5ED5E",
+  "swirl": "s3",
+  "swirlFill": "#C5ED5E",
+  "siepomaga": false
+ },
+ {
+  "slug": "pcw",
+  "num": "05",
+  "word": {
+   "pl": "PCW",
+   "en": "PCW"
+  },
+  "color": "#FFCADE",
+  "year": "2026",
+  "client": {
+   "pl": "Siepomaga",
+   "en": "Siepomaga"
+  },
+  "title": {
+   "pl": "Program Codzienne Wydatki",
+   "en": "Everyday Expenses Programme"
+  },
+  "tags": {
+   "pl": [
+    "UX",
+    "Research",
+    "AI"
+   ],
+   "en": [
+    "UX",
+    "Research",
+    "AI"
+   ]
+  },
+  "media": {
+   "kind": "phones",
+   "items": [
+    "pcw-limit",
+    "pcw-sent"
+   ]
+  },
+  "bg": "#FFCADE",
+  "ink": "#CA005C",
+  "swirl": "s1",
+  "swirlFill": "#F60D78",
+  "siepomaga": true
+ },
+ {
+  "slug": "weryfikacje",
+  "num": "06",
+  "word": {
+   "pl": "ID",
+   "en": "ID"
+  },
+  "color": "#D6E9FF",
+  "year": "2026",
+  "client": {
+   "pl": "Siepomaga",
+   "en": "Siepomaga"
+  },
+  "title": {
+   "pl": "Weryfikacje i pełnomocnictwa online",
+   "en": "Verification and online power of attorney"
+  },
+  "tags": {
+   "pl": [
+    "UX",
+    "Bezpieczeństwo",
+    "Prawo"
+   ],
+   "en": [
+    "UX",
+    "Security",
+    "Legal"
+   ]
+  },
+  "media": {
+   "kind": "phones",
+   "items": [
+    "wer-method",
+    "pel-statement",
+    "wer-done"
+   ]
+  },
+  "bg": "#D6E9FF",
+  "ink": "#2F5E9E",
+  "swirl": "s9",
+  "swirlFill": "#A0CCFF",
+  "siepomaga": true
+ },
+ {
+  "slug": "ilmi",
+  "num": "07",
+  "word": {
+   "pl": "ilmi",
+   "en": "ilmi"
+  },
+  "color": "#BFA9FB",
+  "year": "2024",
+  "client": {
+   "pl": "ilmi · Crafton",
+   "en": "ilmi · Crafton"
+  },
+  "title": {
+   "pl": "Wejście do aplikacji i onboarding",
+   "en": "App sign-in and onboarding"
+  },
+  "tags": {
+   "pl": [
+    "UX/UI",
+    "Onboarding",
+    "Mobile"
+   ],
+   "en": [
+    "UX/UI",
+    "Onboarding",
+    "Mobile"
+   ]
+  },
+  "media": {
+   "kind": "phones",
+   "items": [
+    "ilmi-onboarding",
+    "ilmi-quick-login"
+   ]
+  },
+  "bg": "#BFA9FB",
+  "ink": "#3B1F86",
+  "swirl": "s4",
+  "swirlFill": "#E8FFAA",
+  "siepomaga": false
+ },
+ {
+  "slug": "get-it-done",
+  "num": "08",
+  "word": {
+   "pl": "Done",
+   "en": "Done"
+  },
+  "color": "#E8FFAA",
+  "year": "2021",
+  "client": {
+   "pl": "Get **IT Done",
+   "en": "Get **IT Done"
+  },
+  "title": {
+   "pl": "Aplikacja, która rozbija zadania na kroki",
+   "en": "An app that breaks tasks into steps"
+  },
+  "tags": {
+   "pl": [
+    "UX/UI",
+    "Research",
+    "Grywalizacja"
+   ],
+   "en": [
+    "UX/UI",
+    "Research",
+    "Gamification"
+   ]
+  },
+  "media": {
+   "kind": "single",
+   "items": [
+    "gid-finish-task"
+   ]
+  },
+  "bg": "#E8FFAA",
+  "ink": "#3E5410",
+  "swirl": "s10",
+  "swirlFill": "#BFA9FB",
+  "siepomaga": false
+ }
 ]

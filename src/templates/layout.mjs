@@ -3,7 +3,7 @@ import { t, esc } from '../i18n.mjs';
 // Sets the theme before first paint: saved choice, else dark (site default).
 const themeInit = `(function(){var t='dark';try{var s=localStorage.getItem('as-theme');if(s==='light'||s==='dark')t=s;}catch(e){}document.documentElement.dataset.theme=t;})();`;
 
-export function layout({ lang, dict, title, description, path, altPath, body, contact }) {
+export function layout({ lang, dict, title, description, path, altPath, body, contact, noindex }) {
   const otherLang = lang === 'pl' ? 'en' : 'pl';
   const hrefPl = lang === 'pl' ? path : altPath;
   const hrefEn = lang === 'en' ? path : altPath;
@@ -12,7 +12,7 @@ export function layout({ lang, dict, title, description, path, altPath, body, co
 <html lang="${lang}" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="alternate" hreflang="pl" href="${hrefPl}">

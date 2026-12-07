@@ -67,7 +67,7 @@ export function intro({ frames }) {
   return `<div class="intro" id="intro" aria-hidden="true" data-frames='${esc(JSON.stringify(frames))}'><div class="intro-row"><span>A</span><span class="intro-slot"></span><span>Z</span></div></div>`;
 }
 
-export function about({ lang, dict }) {
+export function about({ lang, dict, variant }) {
   const T = (k) => esc(t(dict, k, lang));
   const services = dict.home.about.services;
   return `<section class="about" id="about" aria-labelledby="about-title">
@@ -79,7 +79,7 @@ export function about({ lang, dict }) {
     <div class="about-photo" role="img" aria-label="${T('home.about.photo_alt')}"><span class="about-photo-mark"></span></div>
     <div class="about-text">
       <p class="about-lead">${T('home.about.p1')}</p>
-      <p>${T('home.about.p2')}</p>
+      <p>${T(variant === 'selected' ? 'home.about.p2_alt' : 'home.about.p2')}</p>
       <h3 class="label">${T('home.about.services_title')}</h3>
       <ol class="services">${services.map((s, i) => `<li><span class="num">0${i + 1}</span><strong>${esc(s.t)}</strong><span>${esc(s.d)}</span></li>`).join('')}</ol>
     </div>
