@@ -209,3 +209,12 @@ section{scroll-margin-top:96px}
 .kind-chips .chips{top:86%}
 .kind-chips .chip{width:clamp(120px,13.5vw,210px)}
 @media (max-width:820px){.kind-chips .chips{top:92%}.kind-chips .chip{width:30%}}
+
+/* liquid chrome clouds */
+.kind-clouds .cloud{width:36%;filter:drop-shadow(0 24px 22px rgba(15,15,15,.22))}
+.kind-clouds .k1{left:3%;top:44%}.kind-clouds .k2{left:33%;top:30%;width:34%}.kind-clouds .k3{left:62%;top:50%}
+.kind-clouds .cloud .lm{position:absolute;pointer-events:none}
+.kind-clouds .cloud.lm-on svg{visibility:hidden}
+@media (max-width:820px){.kind-clouds .cloud{width:44%}.kind-clouds .k2{width:42%}}
+.kind-clouds .k1{left:3%;top:50%;width:30%}.kind-clouds .k2{left:36%;top:32%;width:28%}.kind-clouds .k3{left:67%;top:52%;width:29%}
+@media (max-width:820px){.kind-clouds .k1{left:4%;top:34%;width:46%}.kind-clouds .k2{left:46%;top:50%;width:44%}.kind-clouds .k3{left:10%;top:68%;width:46%}}
