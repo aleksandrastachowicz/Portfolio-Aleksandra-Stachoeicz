@@ -1,4 +1,12 @@
 import { t, esc } from '../i18n.mjs';
+import { readFileSync } from 'node:fs';
+
+const CLOUDS = ['agresja', 'zmiennosc', 'apatia'].map((n) => {
+  const svg = readFileSync(new URL(`../../site/assets/img/zach/${n}.svg`, import.meta.url), 'utf8');
+  return { n, vb: svg.match(/viewBox="([^"]+)"/)[1], d: svg.match(/ d="([^"]+)"/)[1] };
+});
+const CLOUD_LABEL = { agresja: 'Agresja', zmiennosc: 'Zmienność', apatia: 'Apatia' };
+const CHIPS = [['Rose', '#F60D78'], ['Rose red', '#CA005C'], ['Fairy tale', '#FFCADE'], ['Mindaro', '#E8FFAA'], ['Jordy', '#A0CCFF'], ['Thistle', '#E8D4FE'], ['Night', '#0F0F0F']];
 
 const img = (name, cls) => `<img class="${cls}" src="/assets/img/work/${name}.webp" alt="" loading="lazy" decoding="async">`;
 
@@ -9,6 +17,8 @@ function media(m) {
   if (m.kind === 'desktop') return (c ? `<span data-throw class="dev browser b3"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>${img(c, 'shot')}</span>` : '') + `<span data-throw class="dev browser b1"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>${img(a, 'shot')}</span><span data-throw class="dev browser b2"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>${img(b, 'shot')}</span>`;
   if (m.kind === 'photos' || m.kind === 'art') return m.items.map((n, i) => `<span data-throw class="dev sticker s${i + 1}">${img(n, 'shot')}</span>`).join('');
   if (m.kind === 'wide') return `<span data-throw class="dev wideshot">${img(a, 'shot')}</span>`;
+  if (m.kind === 'clouds') return `<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBFBFB"/><stop offset=".22" stop-color="#8E8E96"/><stop offset=".42" stop-color="#0F0F0F"/><stop offset=".5" stop-color="#F4F4F8"/><stop offset=".62" stop-color="#5C5C66"/><stop offset=".8" stop-color="#FBFBFB"/><stop offset="1" stop-color="#2A2A30"/><animateTransform attributeName="gradientTransform" type="translate" values="-.3 -.3;.3 .3;-.3 -.3" dur="7s" repeatCount="indefinite"/></linearGradient></defs></svg>` + CLOUDS.map((c, i) => `<span data-throw class="dev cloud k${i + 1}"><svg viewBox="${c.vb}"><path fill="url(#chrome)" fill-rule="evenodd" d="${c.d}"/></svg><span class="cloud-name">${CLOUD_LABEL[c.n]}</span></span>`).join('');
+  if (m.kind === 'chips') return `<span class="chips">${CHIPS.map(([n, bg], i) => `<span data-throw class="dev chip" style="--i:${i};--cb:${bg}"><span class="chip-sw"></span><span class="chip-l"><b>${n}</b><span>${bg}</span></span></span>`).join('')}</span>`;
   if (m.kind === 'brand') return `<span data-throw class="dev card card-night c1"><span class="card-logo"></span></span><span data-throw class="dev card card-rose c2"><span class="card-logo"></span></span><span data-throw class="dev card card-light c3"><span class="card-logo"></span></span>`;
   return `<span data-throw class="dev sticker solo">${img(a, 'shot')}</span>`;
 }
@@ -21,7 +31,6 @@ export function work({ lang, dict, projects, variant }) {
       <span class="tile-media kind-${p.media.kind}" data-throw-area>
         <span class="tile-word" aria-hidden="true"${p.fit ? ' data-fit' : ''}>${esc(p.word[lang])}</span>
         ${media(p.media)}
-        <span class="peek" data-swirl="${p.swirl}" aria-hidden="true"></span>
         <span class="tile-meta" aria-hidden="true"><span>${p.num}</span><span>${esc(p.year)}</span></span>
         <span class="tile-cta" aria-hidden="true">${T('home.work.cta')} →</span>
       </span>

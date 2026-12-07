@@ -29,12 +29,8 @@
    ]
   },
   "media": {
-   "kind": "photos",
-   "items": [
-    "zach-posters",
-    "zach-poster",
-    "zach-print"
-   ]
+   "kind": "clouds",
+   "items": []
   },
   "bg": "#A0CCFF",
   "ink": "#1D3F8F",
@@ -76,7 +72,7 @@
    ]
   },
   "media": {
-   "kind": "brand",
+   "kind": "chips",
    "items": []
   },
   "bg": "#F60D78",
