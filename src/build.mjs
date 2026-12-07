@@ -35,7 +35,7 @@ try {
     const html = layout({
       lang, dict, path, altPath, contact: site.contact,
       title: site[lang].meta.title, description: site[lang].meta.description,
-      body: intro({ frames }) + home({ lang, dict }) + work({ lang, dict, projects }) + clients({ lang, dict }) + brand({ lang, dict }) + graphics({ lang, dict }) + about({ lang, dict }),
+      body: intro({ frames }) + home({ lang, dict }) + work({ lang, dict, projects }) + clients({ lang, dict }) + graphics({ lang, dict }) + about({ lang, dict }) + brand({ lang, dict }),
     });
     write(lang === 'pl' ? 'index.html' : 'en/index.html', html);
   }

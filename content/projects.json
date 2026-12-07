@@ -35,8 +35,47 @@
     }
   },
   {
-    "slug": "zachmurzenie",
+    "slug": "grafika",
     "num": "02",
+    "word": {
+      "pl": "Art",
+      "en": "Art"
+    },
+    "color": "#F60D78",
+    "orb": "rose",
+    "year": "2019–2026",
+    "client": {
+      "pl": "Grafika",
+      "en": "Graphics"
+    },
+    "title": {
+      "pl": "Kolaże, grafiki AI i świrki",
+      "en": "Collages, AI art and the quirks"
+    },
+    "tags": {
+      "pl": [
+        "Kolaż",
+        "AI",
+        "Ilustracja"
+      ],
+      "en": [
+        "Collage",
+        "AI",
+        "Illustration"
+      ]
+    },
+    "media": {
+      "kind": "art",
+      "items": [
+        "gfx-ai",
+        "gfx-collage",
+        "gfx-drawing"
+      ]
+    }
+  },
+  {
+    "slug": "zachmurzenie",
+    "num": "03",
     "word": {
       "pl": "Chmury",
       "en": "Clouds"
@@ -74,7 +113,7 @@
   },
   {
     "slug": "saip",
-    "num": "03",
+    "num": "04",
     "word": {
       "pl": "SAIP",
       "en": "SAIP"
@@ -112,7 +151,7 @@
   },
   {
     "slug": "pcw",
-    "num": "04",
+    "num": "05",
     "word": {
       "pl": "PCW",
       "en": "PCW"
@@ -150,7 +189,7 @@
   },
   {
     "slug": "weryfikacje",
-    "num": "05",
+    "num": "06",
     "word": {
       "pl": "ID",
       "en": "ID"
@@ -188,7 +227,7 @@
   },
   {
     "slug": "pelnomocnictwa",
-    "num": "06",
+    "num": "07",
     "word": {
       "pl": "Podpis",
       "en": "Sign"
@@ -226,7 +265,7 @@
   },
   {
     "slug": "ilmi",
-    "num": "07",
+    "num": "08",
     "word": {
       "pl": "ilmi",
       "en": "ilmi"
@@ -264,7 +303,7 @@
   },
   {
     "slug": "get-it-done",
-    "num": "08",
+    "num": "09",
     "word": {
       "pl": "Done",
       "en": "Done"

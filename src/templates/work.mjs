@@ -7,6 +7,7 @@ function media(m) {
   if (m.kind === 'phones') return `<span class="dev phone m1">${img(a, 'shot')}</span><span class="dev phone m2">${img(b, 'shot')}</span>`;
   if (m.kind === 'desktop') return `<span class="dev browser m1"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>${img(a, 'shot')}</span><span class="dev browser small m2"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>${img(b, 'shot')}</span>`;
   if (m.kind === 'photos') return `<span class="dev photo m1">${img(a, 'shot')}</span><span class="dev photo m2">${img(b, 'shot')}</span>`;
+  if (m.kind === 'art') return m.items.map((n, i) => `<span class="dev art a${i + 1}">${img(n, 'shot')}</span>`).join('');
   if (m.kind === 'brand') return `<span class="dev card card-night m1"><span class="card-logo"></span></span><span class="dev card card-rose m2"><span class="card-logo"></span></span>`;
   return `<span class="dev single m1">${img(a, 'shot')}</span>`;
 }
@@ -19,7 +20,6 @@ export function work({ lang, dict, projects }) {
       <span class="tile-media">
         <span class="tile-word" aria-hidden="true">${esc(p.word[lang])}</span>
         ${media(p.media)}
-        <span class="tile-orb orb-${p.orb}" aria-hidden="true"></span>
         <span class="tile-meta" aria-hidden="true"><span>(${p.num})</span><span>${esc(p.year)}</span></span>
         <span class="tile-cta" aria-hidden="true">${T('home.work.cta')} →</span>
       </span>
