@@ -99,3 +99,11 @@
 @media (max-width:560px){.services{grid-template-columns:1fr}}
 .services li{display:grid;gap:6px;padding-top:16px;border-top:1px solid var(--line)}
 .services span:last-child{color:var(--muted)}
+.card{width:40%;aspect-ratio:85/55;border-radius:14px;display:grid;place-items:center}
+.card-logo{width:38%;aspect-ratio:285/203;background:currentColor;-webkit-mask:url(/assets/img/logo-as.svg) center/contain no-repeat;mask:url(/assets/img/logo-as.svg) center/contain no-repeat}
+.card-night{background:#0F0F0F;color:#FBFBFB;box-shadow:var(--shadow),inset 0 0 0 1px #2A2A2A}
+.card-rose{background:#CA005C;color:#FBFBFB}
+.card.m1{left:20%;top:34%;transform:translate(calc(var(--px)*-10px),calc(var(--py)*-8px)) rotate(-8deg)}
+.card.m2{left:44%;top:46%;transform:translate(calc(var(--px)*12px),calc(var(--py)*10px)) rotate(6deg)}
+.tile:hover .card.m1{transform:translate(-18px,-12px) rotate(-12deg)}
+.tile:hover .card.m2{transform:translate(18px,6px) rotate(10deg)}

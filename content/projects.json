@@ -1,5 +1,40 @@
 [
   {
+    "slug": "marka-as",
+    "num": "01",
+    "word": {
+      "pl": "AS",
+      "en": "AS"
+    },
+    "color": "#F60D78",
+    "orb": "rose",
+    "year": "Branding",
+    "client": {
+      "pl": "Marka AS",
+      "en": "AS Brand"
+    },
+    "title": {
+      "pl": "Identyfikacja wizualna i strategia marki",
+      "en": "Visual identity and brand strategy"
+    },
+    "tags": {
+      "pl": [
+        "Strategia",
+        "Logo",
+        "System kolorów"
+      ],
+      "en": [
+        "Strategy",
+        "Logo",
+        "Colour system"
+      ]
+    },
+    "media": {
+      "kind": "brand",
+      "items": []
+    }
+  },
+  {
     "slug": "zachmurzenie",
     "num": "02",
     "word": {

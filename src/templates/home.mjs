@@ -22,7 +22,6 @@ export function brand({ lang, dict }) {
   const T = (k) => esc(t(dict, k, lang));
   return `<section class="brand" id="brand" aria-labelledby="brand-title">
   <div class="section-head">
-    <span class="num">${T('home.brand.num')}</span>
     <h2 id="brand-title">${T('home.brand.title')}</h2>
     <p class="kicker">${T('home.brand.kicker')}</p>
   </div>

@@ -7,6 +7,7 @@ function media(m) {
   if (m.kind === 'phones') return `<span class="dev phone m1">${img(a, 'shot')}</span><span class="dev phone m2">${img(b, 'shot')}</span>`;
   if (m.kind === 'desktop') return `<span class="dev browser m1"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>${img(a, 'shot')}</span><span class="dev browser small m2"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>${img(b, 'shot')}</span>`;
   if (m.kind === 'photos') return `<span class="dev photo m1">${img(a, 'shot')}</span><span class="dev photo m2">${img(b, 'shot')}</span>`;
+  if (m.kind === 'brand') return `<span class="dev card card-night m1"><span class="card-logo"></span></span><span class="dev card card-rose m2"><span class="card-logo"></span></span>`;
   return `<span class="dev single m1">${img(a, 'shot')}</span>`;
 }
 
