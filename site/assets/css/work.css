@@ -72,7 +72,7 @@
 
 /* Graphics: filled, animated characters */
 .graphics{padding:clamp(48px,10vh,120px) 0}
-.swirl-stage{position:relative;margin:0 var(--gutter);height:clamp(520px,62vw,760px);border-radius:var(--radius-tile);background:var(--surface);overflow:hidden}
+.swirl-stage{position:relative;margin:0 var(--gutter);height:clamp(520px,62vw,760px);border-radius:var(--radius-tile);background:radial-gradient(40% 50% at 15% 20%,#FFE3EE 0,transparent 70%),radial-gradient(40% 50% at 85% 70%,#E8E0FE 0,transparent 70%),radial-gradient(35% 45% at 55% 35%,#F1FFD0 0,transparent 70%),#FBFBFB;color:#0F0F0F;overflow:hidden}
 .swirl-lead{position:absolute;left:clamp(20px,3vw,40px);bottom:clamp(20px,3vw,36px);margin:0;max-width:38ch;font-size:1.125rem;z-index:2}
 .swirl-char{position:absolute;left:var(--x);top:var(--y);width:clamp(110px,14vw,210px);aspect-ratio:191/247;padding:0;border:0;background:none;cursor:pointer;color:#0F0F0F;translate:-50% 0;animation:swirl-float var(--d) ease-in-out var(--delay) infinite alternate;rotate:var(--tilt,0deg);transition:rotate .5s var(--ease-out)}
 .swirl-char .swirl{width:100%;height:100%;overflow:visible}
