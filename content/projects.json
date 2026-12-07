@@ -255,9 +255,11 @@
    ]
   },
   "media": {
-   "kind": "wide",
+   "kind": "phones",
    "items": [
-    "gid-screens"
+    "gid-home3",
+    "gid-step3",
+    "gid-trophies"
    ]
   },
   "bg": "#E8FFAA",
