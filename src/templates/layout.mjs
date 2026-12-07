@@ -54,6 +54,7 @@ ${body}
   <p class="footer-meta">© ${new Date().getFullYear()} Aleksandra Stachowicz. ${T('footer.rights')}</p>
 </footer>
 <script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/throw.js" defer></script>
 ${page === 'case' ? '<script src="/assets/js/case.js" defer></script>' : `<script type="module" src="/assets/js/logo3d.js"></script>
 <script type="module" src="/assets/js/hero3d.js"></script>
 <script src="/assets/js/tiles.js" defer></script>

@@ -167,7 +167,8 @@
    "kind": "desktop",
    "items": [
     "saip-mark-info",
-    "saip-confirmation"
+    "saip-confirmation",
+    "saip-priority"
    ]
   },
   "bg": "#0D4A3A",
@@ -212,6 +213,7 @@
    "kind": "phones",
    "items": [
     "pcw-limit",
+    "pcw-ai",
     "pcw-sent"
    ]
   },

@@ -21,63 +21,6 @@
     addEventListener('scroll', function () { requestAnimationFrame(update); }, { passive: true });
   } else if (hero) hero.style.setProperty('--k', 0);
 
-  // 2. Throw: grab a screen or quote, throw it, it slides and bounces off the edges.
-  document.querySelectorAll('[data-throw-area]').forEach(function (area) {
-    area.querySelectorAll('[data-throw]').forEach(function (el) {
-      var s = { x: 0, y: 0, r: 0, vx: 0, vy: 0, hist: [] }, raf = 0;
-      var apply = function () {
-        el.style.setProperty('--tx', s.x.toFixed(1) + 'px');
-        el.style.setProperty('--ty', s.y.toFixed(1) + 'px');
-        el.style.setProperty('--tr', s.r.toFixed(2) + 'deg');
-      };
-      var bounds = function () {
-        var a = area.getBoundingClientRect(), e = el.getBoundingClientRect();
-        return { left: a.left - e.left, right: a.right - e.right, top: a.top - e.top, bottom: a.bottom - e.bottom };
-      };
-      el.addEventListener('pointerdown', function (e) {
-        e.preventDefault();
-        cancelAnimationFrame(raf);
-        el.setPointerCapture(e.pointerId);
-        el.classList.add('grabbing');
-        var sx = e.clientX - s.x, sy = e.clientY - s.y;
-        s.hist = [{ x: e.clientX, y: e.clientY, t: e.timeStamp }];
-        var move = function (ev) {
-          s.x = ev.clientX - sx; s.y = ev.clientY - sy;
-          s.hist.push({ x: ev.clientX, y: ev.clientY, t: ev.timeStamp });
-          if (s.hist.length > 5) s.hist.shift();
-          var h = s.hist, dt = (h[h.length - 1].t - h[0].t) || 16;
-          s.r = clamp((h[h.length - 1].x - h[0].x) / dt * 6, -18, 18);
-          apply();
-        };
-        var up = function (ev) {
-          el.removeEventListener('pointermove', move);
-          el.removeEventListener('pointerup', up);
-          el.removeEventListener('pointercancel', up);
-          el.classList.remove('grabbing');
-          var h = s.hist, dt = (h[h.length - 1].t - h[0].t) || 16;
-          s.vx = (h[h.length - 1].x - h[0].x) / dt * 16;
-          s.vy = (h[h.length - 1].y - h[0].y) / dt * 16;
-          var glide = function () {
-            s.x += s.vx; s.y += s.vy; s.vx *= 0.93; s.vy *= 0.93; s.r *= 0.92;
-            apply();
-            var b = bounds();
-            if (b.left > 0) { s.x += b.left; s.vx = Math.abs(s.vx) * 0.6; }
-            if (b.right < 0) { s.x += b.right; s.vx = -Math.abs(s.vx) * 0.6; }
-            if (b.top > 0) { s.y += b.top; s.vy = Math.abs(s.vy) * 0.6; }
-            if (b.bottom < 0) { s.y += b.bottom; s.vy = -Math.abs(s.vy) * 0.6; }
-            apply();
-            if (Math.abs(s.vx) + Math.abs(s.vy) > 0.3 || Math.abs(s.r) > 0.2) raf = requestAnimationFrame(glide);
-          };
-          if (reduce) { s.vx = s.vy = 0; }
-          raf = requestAnimationFrame(glide);
-        };
-        el.addEventListener('pointermove', move);
-        el.addEventListener('pointerup', up);
-        el.addEventListener('pointercancel', up);
-      });
-    });
-  });
-
   // 3. Flow map: a line connects the screens and draws itself as you scroll.
   document.querySelectorAll('[data-flowmap]').forEach(function (map) {
     var svg = map.querySelector('svg'), rows = map.querySelectorAll('.cs-flow-row');
@@ -115,6 +58,18 @@
     build();
   });
 
+  // Timeline fills as you scroll
+  document.querySelectorAll('[data-timeline]').forEach(function (tl) {
+    var items = tl.querySelectorAll('li');
+    var draw = function () {
+      var r = tl.getBoundingClientRect();
+      var t = reduce ? 1 : clamp((innerHeight * 0.8 - r.top) / (innerHeight * 0.5), 0, 1);
+      tl.style.setProperty('--tl', (t * 100).toFixed(1) + '%');
+      items.forEach(function (li, i) { li.classList.toggle('on', t >= i / items.length); });
+    };
+    addEventListener('scroll', function () { requestAnimationFrame(draw); }, { passive: true }); draw();
+  });
+
   // 4. Before / after slider
   document.querySelectorAll('[data-ba]').forEach(function (ba) {
     var input = ba.querySelector('input');
@@ -141,6 +96,16 @@
     });
   }, { threshold: 0.2 });
   document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
+
+  // Long project names shrink to fit
+  var fit = function () {
+    document.querySelectorAll('[data-fit]').forEach(function (w) {
+      w.style.fontSize = '';
+      var room = w.parentElement.clientWidth * 0.97, need = w.scrollWidth;
+      if (need > room) w.style.fontSize = (parseFloat(getComputedStyle(w).fontSize) * room / need) + 'px';
+    });
+  };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit); addEventListener('resize', fit);
 
   // 6. Decision screens tilt toward the pointer
   if (!reduce) document.querySelectorAll('.cs-decisions li').forEach(function (li) {

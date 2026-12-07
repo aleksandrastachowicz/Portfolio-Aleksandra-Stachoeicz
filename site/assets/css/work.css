@@ -165,3 +165,8 @@
 .tile-meta,[data-theme="light"] .tile-meta{color:#0F0F0F}
 .tile-cta{background:#0F0F0F;color:#FBFBFB}
 .dev{box-shadow:0 2px 4px rgba(15,15,15,.08),0 24px 48px -20px rgba(15,15,15,.45)}
+.dev{cursor:grab;touch-action:pan-y}
+.dev:active{cursor:grabbing}
+.browser.b3{width:30%;left:4%;top:48%;z-index:1;transform:rotate(-7deg)}
+.tile:hover .browser.b3{transform:translate(-14px,10px) rotate(-10deg)}
+.tile-media img{-webkit-user-drag:none;user-select:none}

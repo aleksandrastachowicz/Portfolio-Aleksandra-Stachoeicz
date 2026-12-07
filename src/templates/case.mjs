@@ -13,7 +13,7 @@ export function casePage({ lang, project, c, next, nextHref }) {
       <p class="cs-kicker">${esc(project.client[lang])} · ${esc(project.year)}</p>
       <h1 class="cs-title">${esc(project.title[lang])}</h1>
     </div>
-    <span class="cs-word" aria-hidden="true">${esc(project.word[lang])}</span>
+    <span class="cs-word" aria-hidden="true"${project.fit ? ' data-fit' : ''}>${esc(project.word[lang])}</span>
     <div class="cs-collage" aria-hidden="true">
       ${c.hero.map((n, i) => `<span class="cs-shot s${i + 1}" data-throw><img src="${img(n)}" alt="" draggable="false" decoding="async"></span>`).join('')}
     </div>
@@ -59,7 +59,10 @@ export function casePage({ lang, project, c, next, nextHref }) {
     <li data-reveal><span class="cs-dec-n">${String(i + 1).padStart(2, '0')}</span><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div><span class="cs-dec-phone" data-tilt><img src="${img(n)}" alt="" loading="lazy" decoding="async"></span></li>`).join('')}
   </ol>`, 'cs-wide');
 
-  const results = sec(L.results.label, `<dl class="cs-stats">${L.results.stats.map(([num, suf, label]) => `<div data-reveal><dt><span data-count="${esc(num)}">${esc(num)}</span>${esc(suf)}</dt><dd>${esc(label)}</dd></div>`).join('')}</dl>`, 'cs-wide');
+  const R = L.results;
+  const results = R.timeline
+    ? sec(R.label, `<ol class="cs-timeline" data-timeline>${R.timeline.map(([d, t]) => `<li><span class="cs-tl-date">${esc(d)}</span><span class="cs-tl-text">${esc(t)}</span></li>`).join('')}</ol>`, 'cs-wide')
+    : sec(R.label, `<dl class="cs-stats">${R.stats.map(([num, suf, label]) => `<div data-reveal><dt><span data-count="${esc(num)}">${esc(num)}</span>${esc(suf)}</dt><dd>${esc(label)}</dd></div>`).join('')}</dl>`, 'cs-wide');
 
   const learn = sec(L.learnings.label, `<p class="cs-text" data-reveal>${esc(L.learnings.text)}</p>`);
 
@@ -68,7 +71,7 @@ export function casePage({ lang, project, c, next, nextHref }) {
   ${hero}${intro}${problem}${research}${flow}${beforeAfter}${decisions}${results}${learn}
   <a class="case-next" href="${nextHref}" style="--ntb:${next.tileBg};--ntw:${next.tileWord}">
     <span class="case-next-label">${esc(L.next)}</span>
-    <span class="case-next-word">${esc(next.word[lang])}</span>
+    <span class="case-next-word"${next.fit ? ' data-fit' : ''}>${esc(next.word[lang])}</span>
   </a>
 </article>`;
 }

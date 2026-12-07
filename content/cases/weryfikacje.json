@@ -1,0 +1,102 @@
+{
+  "slug": "weryfikacje",
+  "hero": ["t05", "t06", "m01", "m05", "m07", "m08", "t08"],
+  "pl": {
+    "lead": "Weryfikacja tożsamości przestała być ślepą uliczką, a pełnomocnictwa nie trzeba już drukować, podpisywać ani fotografować. Druga osoba potwierdza wszystko z linku w SMS-ie, bez zakładania konta.",
+    "meta": [["Klient", "Siepomaga"], ["Rok", "2026"], ["Czas", "styczeń–wrzesień"], ["Rola", "UX designerka w zespole produktowym"]],
+    "drag_hint": "Złap ekran i rzuć",
+    "problem": {
+      "label": "Problem",
+      "statement": "Gdy automatyczna weryfikacja zawodziła, w aplikacji nie było żadnej innej drogi.",
+      "text": "Były tylko metody automatyczne. Druga osoba, na przykład drugi rodzic, mogła się zweryfikować wyłącznie z własnym kontem. Pełnomocnictwo trzeba było wydrukować, podpisać i sfotografować razem z dowodem, a pracownik Fundacji sprawdzał każde ręcznie. Bez niego zbiórka czekała."
+    },
+    "research": {
+      "label": "Research",
+      "text": "Przeanalizowałam raporty weryfikacji i zgłoszenia do Działu Weryfikacji, a ścieżki mObywatela, mojeID i skanu dokumentu rozpisałam krok po kroku. mObywatela testowałam na desktopie i smartfonie. Pełnomocnictwo prototypowałam w Axure z Product Ownerem i prawnikami, a po wdrożeniu były wywiady z rodzinami.",
+      "quotes": ["Jak tacy starsi ludzie jak my daliśmy radę, to każdy da", "Status „canceled” znaczył dwie różne rzeczy", "Druga osoba musiała mieć konto", "Weryfikacja po 15 minutach kończyła się niejasnym stanem"],
+      "quotes_hint": "Pierwszy cytat to 74-letni mąż Podopiecznej po pełnomocnictwie przez mObywatel. Reszta to wnioski z analizy. Wszystko można rzucać."
+    },
+    "flow": {
+      "label": "User flow",
+      "title": "Trzy osoby, jeden proces",
+      "rows": [
+        {"name": "Weryfikacja tożsamości", "steps": [["t01", "Metody automatyczne"], ["t04", "Pierwsza nieudana próba"], ["t05", "Pracownik na górze"], ["t06", "Reszta w akordeonie"], ["t07", "Zdjęcie dokumentu"], ["t08", "Zweryfikowana"]]},
+        {"name": "Pełnomocnik", "steps": [["p06", "Wybór ścieżki"], ["p07", "Numer Mocodawcy"], ["p12", "Prośba wysłana"], ["p15", "Status na pulpicie"]]},
+        {"name": "Mocodawca, z linku", "steps": [["m01", "Prośba i regulamin"], ["m04", "Kod z maila"], ["m05", "Oświadczenie"], ["m07", "Odbiorca środków"], ["m08", "Podpis weryfikacją"], ["m11", "Status"]]}
+      ]
+    },
+    "before_after": {
+      "label": "Przed i po",
+      "before": {"name": "Papier", "rows": [["Pełnomocnictwo", "Druk, podpis, zdjęcie"], ["Dowód", "Zdjęcie dowodu Mocodawcy"], ["Sprawdzanie", "Ręcznie, każde osobno"], ["Druga osoba", "Musi mieć konto"]]},
+      "after": {"name": "Online", "rows": [["Pełnomocnictwo", "Link w SMS-ie"], ["Dowód", "Podpis weryfikacją tożsamości"], ["Sprawdzanie", "Akceptacja automatyczna"], ["Druga osoba", "Bez konta, z linku"]]},
+      "hint": "Przeciągnij suwak"
+    },
+    "decisions": {
+      "label": "Decyzje",
+      "items": [
+        ["Pracownik odsłania się po niepowodzeniach", "Metody automatyczne są szybsze i tańsze, więc są na start. Po dwóch nieudanych próbach na górę wychodzi weryfikacja przez pracownika, a reszta chowa się w akordeonie. Nikt nie zostaje bez wyjścia.", "t05"],
+        ["Najpierw oświadczenie, potem weryfikacja", "Weryfikacja tożsamości po przeczytaniu treści działa jak podpis. Mocodawca wie, co podpisuje, i nie trzeba ani papieru, ani zdjęcia dowodu.", "m05"],
+        ["„Mam uwagi” zamiast ślepej uliczki", "Mocodawca, który nie zgadza się z treścią, nie musi niczego odrzucać. Proces się wstrzymuje, a uwaga trafia do pracownika.", "m01"],
+        ["Zawsze wiadomo, czyje to konto", "Gdy weryfikowane jest konto innej osoby, żółty dymek podaje imię właściciela. Forma „Twój” zostaje tylko przy własnym koncie.", "t04"]
+      ]
+    },
+    "results": {
+      "label": "Na produkcji",
+      "timeline": [["23.03", "Weryfikacja przez pracownika Fundacji"], ["15.04", "Weryfikacja przez mObywatel"], ["kwiecień", "Magic link dla osoby bez konta"], ["27.07", "Pełnomocnictwo online"], ["04.09", "Wybór Odbiorcy środków, szkolenie zespołu"]]
+    },
+    "learnings": {
+      "label": "Wnioski",
+      "text": "Pracownicy bali się, że Mocodawcy od razu klikną „Mam uwagi”. W badaniach ten problem się nie pojawił. Ścieżka papierowa została dla osób z telefonem bez internetu, a jej rozpoczęcie anuluje wysłany link, żeby nie powstały dwa pełnomocnictwa naraz."
+    },
+    "next": "Następny projekt"
+  },
+  "en": {
+    "lead": "Identity verification stopped being a dead end, and a power of attorney no longer has to be printed, signed and photographed. The other person confirms everything from a text message link, without creating an account.",
+    "meta": [["Client", "Siepomaga"], ["Year", "2026"], ["Time", "January–September"], ["Role", "UX designer in the product team"]],
+    "drag_hint": "Grab a screen and throw it",
+    "problem": {
+      "label": "Problem",
+      "statement": "When automatic verification failed, the app offered no other way.",
+      "text": "There were only automatic methods. A second person, such as the other parent, could only verify with an account of their own. A power of attorney had to be printed, signed and photographed together with an ID, and a Foundation employee checked each one by hand. Without it, the fundraiser waited."
+    },
+    "research": {
+      "label": "Research",
+      "text": "I analysed verification reports and tickets to the verification team, and mapped the mObywatel, mojeID and document scan paths step by step. I tested mObywatel on desktop and smartphone. The power of attorney was prototyped in Axure with the Product Owner and lawyers, and families were interviewed after launch.",
+      "quotes": ["If old people like us managed it, anyone can", "The “canceled” status meant two different things", "The second person needed an account", "Verification over 15 minutes ended in an unclear state"],
+      "quotes_hint": "The first quote is a 74-year-old husband after a power of attorney via mObywatel, translated. The rest are findings. You can throw them all."
+    },
+    "flow": {
+      "label": "User flow",
+      "title": "Three people, one process",
+      "rows": [
+        {"name": "Identity verification", "steps": [["t01", "Automatic methods"], ["t04", "First failed attempt"], ["t05", "Employee on top"], ["t06", "The rest folded"], ["t07", "Document photo"], ["t08", "Verified"]]},
+        {"name": "Attorney", "steps": [["p06", "Choose a path"], ["p07", "Grantor's number"], ["p12", "Request sent"], ["p15", "Status on dashboard"]]},
+        {"name": "Grantor, from the link", "steps": [["m01", "Request and terms"], ["m04", "Email code"], ["m05", "Statement"], ["m07", "Fund recipient"], ["m08", "Sign by verifying"], ["m11", "Status"]]}
+      ]
+    },
+    "before_after": {
+      "label": "Before and after",
+      "before": {"name": "Paper", "rows": [["Power of attorney", "Print, sign, photograph"], ["ID", "Photo of the grantor's ID"], ["Checking", "By hand, one by one"], ["Second person", "Needs an account"]]},
+      "after": {"name": "Online", "rows": [["Power of attorney", "A text message link"], ["ID", "Signed by identity verification"], ["Checking", "Accepted automatically"], ["Second person", "No account, from the link"]]},
+      "hint": "Drag the slider"
+    },
+    "decisions": {
+      "label": "Decisions",
+      "items": [
+        ["The employee option appears after failures", "Automatic methods are faster and cheaper, so they come first. After two failed attempts, verification by an employee moves to the top and the rest fold into an accordion. Nobody is left without a way out.", "t05"],
+        ["Statement first, then verification", "Verifying identity after reading the text works as a signature. The grantor knows what they sign, with no paper and no ID photo.", "m05"],
+        ["“I have comments” instead of a dead end", "A grantor who disagrees with the text doesn't have to reject anything. The process pauses and the comment goes to an employee.", "m01"],
+        ["You always know whose account it is", "When someone else's account is being verified, the yellow note names the owner. “Your” stays only for your own account.", "t04"]
+      ]
+    },
+    "results": {
+      "label": "In production",
+      "timeline": [["23.03", "Verification by a Foundation employee"], ["15.04", "Verification with mObywatel"], ["April", "Magic link for people without an account"], ["27.07", "Online power of attorney"], ["04.09", "Choosing the fund recipient, team training"]]
+    },
+    "learnings": {
+      "label": "Learnings",
+      "text": "Employees worried grantors would click “I have comments” straight away. It didn't happen in research. The paper path stays for people whose phone has no internet, and starting it cancels the sent link so two powers of attorney can't exist at once."
+    },
+    "next": "Next project"
+  }
+}

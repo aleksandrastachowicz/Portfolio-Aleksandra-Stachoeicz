@@ -4,13 +4,13 @@ const img = (name, cls) => `<img class="${cls}" src="/assets/img/work/${name}.we
 
 function media(m) {
   const [a, b, c] = m.items;
-  const phone = (n, i) => `<span class="dev phone p${i}">${img(n, 'shot')}</span>`;
+  const phone = (n, i) => `<span data-throw class="dev phone p${i}">${img(n, 'shot')}</span>`;
   if (m.kind === 'phones') return m.items.map((n, i) => phone(n, i + 1)).join('') + (c ? '' : '');
-  if (m.kind === 'desktop') return `<span class="dev browser b1"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>${img(a, 'shot')}</span><span class="dev browser b2"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>${img(b, 'shot')}</span>`;
-  if (m.kind === 'photos' || m.kind === 'art') return m.items.map((n, i) => `<span class="dev sticker s${i + 1}">${img(n, 'shot')}</span>`).join('');
-  if (m.kind === 'wide') return `<span class="dev wideshot">${img(a, 'shot')}</span>`;
-  if (m.kind === 'brand') return `<span class="dev card card-night c1"><span class="card-logo"></span></span><span class="dev card card-rose c2"><span class="card-logo"></span></span><span class="dev card card-light c3"><span class="card-logo"></span></span>`;
-  return `<span class="dev sticker solo">${img(a, 'shot')}</span>`;
+  if (m.kind === 'desktop') return (c ? `<span data-throw class="dev browser b3"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>${img(c, 'shot')}</span>` : '') + `<span data-throw class="dev browser b1"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>${img(a, 'shot')}</span><span data-throw class="dev browser b2"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>${img(b, 'shot')}</span>`;
+  if (m.kind === 'photos' || m.kind === 'art') return m.items.map((n, i) => `<span data-throw class="dev sticker s${i + 1}">${img(n, 'shot')}</span>`).join('');
+  if (m.kind === 'wide') return `<span data-throw class="dev wideshot">${img(a, 'shot')}</span>`;
+  if (m.kind === 'brand') return `<span data-throw class="dev card card-night c1"><span class="card-logo"></span></span><span data-throw class="dev card card-rose c2"><span class="card-logo"></span></span><span data-throw class="dev card card-light c3"><span class="card-logo"></span></span>`;
+  return `<span data-throw class="dev sticker solo">${img(a, 'shot')}</span>`;
 }
 
 export function work({ lang, dict, projects, variant }) {
@@ -18,7 +18,7 @@ export function work({ lang, dict, projects, variant }) {
   const base = (variant === 'selected' ? (lang === 'pl' ? '/wybrane' : '/en/selected') : (lang === 'pl' ? '' : '/en')) + (lang === 'pl' ? '/projekty/' : '/projects/');
   const tiles = projects.map((p, i) => `
     <a class="tile " href="${base}${p.slug}/" style="--bg:${p.bg};--ink:${p.ink};--pw:${p.pastel};--tb:${p.tileBg};--tw:${p.tileWord};--sf:${p.swirlFill}" data-tile>
-      <span class="tile-media kind-${p.media.kind}">
+      <span class="tile-media kind-${p.media.kind}" data-throw-area>
         <span class="tile-word" aria-hidden="true"${p.fit ? ' data-fit' : ''}>${esc(p.word[lang])}</span>
         ${media(p.media)}
         <span class="peek" data-swirl="${p.swirl}" aria-hidden="true"></span>
