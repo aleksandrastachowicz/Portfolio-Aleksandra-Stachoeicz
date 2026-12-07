@@ -1,7 +1,7 @@
 import { esc } from '../i18n.mjs';
 
 // Graphics gallery: three chapters (drawing, drawing → AI, collages), each with its own colour zone.
-const DRAW = ['d89', 'd98', 'pn24c1', 'd104', 'pn41c2', 'd108', 'd116', 'pn51k4', 'd123', 'd128', 'pn41c4', 'd130', 'd134', 'd135', 'd138'];
+const DRAW = ['d89', 'd98', 'o24c1', 'd104', 'o41c2', 'd108', 'd116', 'o51k4', 'd123', 'd128', 'o41c4', 'd130', 'd134', 'd135', 'd138'];
 const PAIRS = [['pn106', 'na2'], ['pn107a', 'na1'], ['pd137', 'na5'], ['pn48c', 'na6'], ['pd120', 'na4'], ['pn75c', 'na7'], ['pn38c1', 'na8'], ['pn41c3', 'pa3'], ['pn80cc', 'pa10'], [null, 'na3']];
 const COLL = [52, 53, 55, 57, 58, 62, 63, 65, 67, 69, 73, 74, 75, 78, 79, 83, 85, 86];
 const T = {
