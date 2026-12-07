@@ -12,7 +12,7 @@ export function casePage({ lang, project, c, next, nextHref }) {
         <script type="application/json" class="flow-data">${JSON.stringify(f.steps.map(([n, title, note]) => ({ src: img(n), title, note }))).replace(/</g, '\\u003c')}</script>
       </div>`).join('');
   return `
-<article class="case" style="--bg:${project.bg};--ink:${project.ink};--sf:${project.swirlFill}">
+<article class="case" style="--bg:${project.bg};--ink:${project.ink};--pw:${project.pastel};--sf:${project.swirlFill}">
   <header class="case-hero">
     <p class="case-kicker">${esc(project.client[lang])} · ${esc(project.year)}</p>
     <h1 class="case-title">${esc(project.title[lang])}</h1>
@@ -56,7 +56,7 @@ export function casePage({ lang, project, c, next, nextHref }) {
     <ol>${L.decisions.map(([h, p], i) => `<li><span class="n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol>
   </section>
 
-  <a class="case-next" href="${nextHref}" style="--nbg:${next.bg};--nink:${next.ink}">
+  <a class="case-next" href="${nextHref}" style="--npw:${next.pastel}">
     <span class="case-next-label">${esc(L.next)}</span>
     <span class="case-next-word">${esc(next.word[lang])}</span>
   </a>
