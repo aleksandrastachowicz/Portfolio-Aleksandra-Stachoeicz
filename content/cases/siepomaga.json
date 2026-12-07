@@ -1,0 +1,460 @@
+{
+ "slug": "siepomaga",
+ "hero": [
+  "02",
+  "14",
+  "t05",
+  "m05",
+  "m07",
+  "17",
+  "t08"
+ ],
+ "pl": {
+  "lead": "W 2026 roku zaprojektowałam w aplikacji Moje Siepomaga trzy procesy, które wcześniej wymagały papieru, telefonów albo ręcznej pracy Fundacji. Siepomaga jest tu jedną z pierwszych organizacji pozarządowych w Polsce, które robią to w pełni cyfrowo.",
+  "meta": [
+   [
+    "Klient",
+    "Siepomaga"
+   ],
+   [
+    "Rok",
+    "2026"
+   ],
+   [
+    "Rola",
+    "UX designerka w zespole produktowym"
+   ],
+   [
+    "Zakres",
+    "3 procesy na produkcji"
+   ]
+  ],
+  "drag_hint": "Złap ekran i rzuć",
+  "problem": {
+   "label": "Problem",
+   "statement": "Pomoc nie może czekać na papier.",
+   "text": "Stała wypłata bez dokumentów musiała zamienić się w rozliczanie paragonów. Weryfikacja tożsamości kończyła się ślepą uliczką, gdy zawodziły metody automatyczne. Pełnomocnictwo trzeba było drukować, podpisywać i fotografować, a zbiórka w tym czasie czekała."
+  },
+  "research": {
+   "label": "Research",
+   "text": "Przy każdym procesie zaczynałam od zgłoszeń i raportów, potem prototyp i testy. Przy Codziennych Wydatkach było co najmniej 26 wywiadów telefonicznych po starcie, przy pełnomocnictwach wywiady z rodzinami po wdrożeniu.",
+   "quotes": [
+    "Łatwiej naprawdę nie można",
+    "Jeśli ja to ogarnęłam, a naprawdę jestem nieinformatyczna, to łatwe",
+    "Jak tacy starsi ludzie jak my daliśmy radę, to każdy da",
+    "Tamto rozwiązanie jest lepsze, bo nie ma takiego dyskomfortu, że trzeba to wysyłać"
+   ],
+   "quotes_hint": "Cytaty z wywiadów. Też można je rzucać."
+  },
+  "flow": {
+   "label": "Trzy procesy",
+   "title": "Jak to się rozwijało",
+   "rows": [
+    {
+     "name": "Codzienne Wydatki: zwrot za paragony",
+     "steps": [
+      [
+       "02",
+       "Karta na pulpicie"
+      ],
+      [
+       "04",
+       "Trzy dane o domu"
+      ],
+      [
+       "07",
+       "Zgoda na AI"
+      ],
+      [
+       "14",
+       "Limit na widoku"
+      ],
+      [
+       "15",
+       "Jeden dokument"
+      ],
+      [
+       "17",
+       "Rozlicz kolejny"
+      ]
+     ]
+    },
+    {
+     "name": "Weryfikacja: nikt nie zostaje bez wyjścia",
+     "steps": [
+      [
+       "t01",
+       "Metody automatyczne"
+      ],
+      [
+       "t04",
+       "Nieudana próba"
+      ],
+      [
+       "t05",
+       "Pracownik na górze"
+      ],
+      [
+       "t07",
+       "Zdjęcie dokumentu"
+      ],
+      [
+       "t08",
+       "Zweryfikowana"
+      ]
+     ]
+    },
+    {
+     "name": "Pełnomocnictwo: podpis bez papieru",
+     "steps": [
+      [
+       "p07",
+       "Numer Mocodawcy"
+      ],
+      [
+       "m01",
+       "Prośba z linku"
+      ],
+      [
+       "m05",
+       "Oświadczenie"
+      ],
+      [
+       "m07",
+       "Odbiorca środków"
+      ],
+      [
+       "m08",
+       "Podpis weryfikacją"
+      ]
+     ]
+    }
+   ]
+  },
+  "before_after": {
+   "label": "Przed i po",
+   "before": {
+    "name": "Wcześniej",
+    "rows": [
+     [
+      "Wydatki",
+      "Stała wypłata, bez dokumentów"
+     ],
+     [
+      "Weryfikacja",
+      "Tylko automatyczna"
+     ],
+     [
+      "Pełnomocnictwo",
+      "Druk, podpis, zdjęcie"
+     ],
+     [
+      "Druga osoba",
+      "Musi mieć konto"
+     ]
+    ]
+   },
+   "after": {
+    "name": "Teraz",
+    "rows": [
+     [
+      "Wydatki",
+      "Zwrot za paragony do 5000 zł"
+     ],
+     [
+      "Weryfikacja",
+      "mObywatel albo pracownik"
+     ],
+     [
+      "Pełnomocnictwo",
+      "Link w SMS-ie i podpis weryfikacją"
+     ],
+     [
+      "Druga osoba",
+      "Bez konta, z linku"
+     ]
+    ]
+   },
+   "hint": "Przeciągnij suwak"
+  },
+  "decisions": {
+   "label": "Co ulepszają",
+   "items": [
+    [
+     "Limit na widoku i jeden dokument naraz",
+     "Nowy program ginął obok refundacji, więc wybór jest na pierwszym ekranie, a przy nim pozostały limit. Pętla „Rozlicz kolejny” skraca drogę przy kilku paragonach.",
+     "14"
+    ],
+    [
+     "Pracownik odsłania się po niepowodzeniach",
+     "Szybsze metody są na start, a po dwóch nieudanych próbach na górę wychodzi weryfikacja przez pracownika Fundacji.",
+     "t05"
+    ],
+    [
+     "Najpierw oświadczenie, potem podpis",
+     "Weryfikacja tożsamości po przeczytaniu treści działa jak podpis. Mocodawca wie, co podpisuje, i wskazuje, kto dostaje środki.",
+     "m05"
+    ],
+    [
+     "AI tylko za zgodą",
+     "Zgoda jest dobrowolna i nic nie blokuje. Odwołanie zawsze rozpatruje człowiek.",
+     "07"
+    ]
+   ]
+  },
+  "results": {
+   "label": "Wyniki",
+   "stats": [
+    [
+     "4277",
+     "",
+     "zaakceptowanych wniosków do Codziennych Wydatków do 23.11"
+    ],
+    [
+     "92",
+     "%",
+     "wniosków ze zgodą na AI"
+    ],
+    [
+     "6/7",
+     "",
+     "osób oceniło łatwość wniosku na 7 w skali 1–7"
+    ],
+    [
+     "3",
+     "",
+     "procesy, które przeszły z papieru do aplikacji"
+    ]
+   ]
+  },
+  "learnings": {
+   "label": "Wnioski",
+   "text": "Każdy proces dostawał poprawki po starcie: pętlę „Rozlicz kolejny wydatek”, potykacz przy zgodzie na AI, wysyłanie dokumentu z innej aplikacji i pasek wykorzystania limitu. Ścieżka papierowa została dla osób z telefonem bez internetu."
+  },
+  "next": "Następny projekt"
+ },
+ "en": {
+  "lead": "In 2026 I designed three processes in the Moje Siepomaga app that used to need paper, phone calls or manual work at the Foundation. Siepomaga is one of the first NGOs in Poland to run them fully digitally.",
+  "meta": [
+   [
+    "Client",
+    "Siepomaga"
+   ],
+   [
+    "Year",
+    "2026"
+   ],
+   [
+    "Role",
+    "UX designer in the product team"
+   ],
+   [
+    "Scope",
+    "3 processes in production"
+   ]
+  ],
+  "drag_hint": "Grab a screen and throw it",
+  "problem": {
+   "label": "Problem",
+   "statement": "Help can't wait for paperwork.",
+   "text": "A fixed payment with no documents had to become receipt-based reimbursement. Identity verification hit a dead end when automatic methods failed. A power of attorney had to be printed, signed and photographed while the fundraiser waited."
+  },
+  "research": {
+   "label": "Research",
+   "text": "Each process started with tickets and reports, then a prototype and tests. Everyday Expenses had at least 26 phone interviews after launch, and families were interviewed after the online power of attorney shipped.",
+   "quotes": [
+    "It really couldn't be easier",
+    "If I managed it, and I'm really not into computers, it's easy",
+    "If old people like us managed it, anyone can",
+    "The old way was better, there was no discomfort of having to send things"
+   ],
+   "quotes_hint": "Quotes from interviews, translated. You can throw these too."
+  },
+  "flow": {
+   "label": "Three processes",
+   "title": "How it evolved",
+   "rows": [
+    {
+     "name": "Everyday Expenses: money back for receipts",
+     "steps": [
+      [
+       "02",
+       "Dashboard card"
+      ],
+      [
+       "04",
+       "Three household facts"
+      ],
+      [
+       "07",
+       "AI consent"
+      ],
+      [
+       "14",
+       "Limit in view"
+      ],
+      [
+       "15",
+       "One document"
+      ],
+      [
+       "17",
+       "Settle another"
+      ]
+     ]
+    },
+    {
+     "name": "Verification: nobody is left stuck",
+     "steps": [
+      [
+       "t01",
+       "Automatic methods"
+      ],
+      [
+       "t04",
+       "Failed attempt"
+      ],
+      [
+       "t05",
+       "Employee on top"
+      ],
+      [
+       "t07",
+       "Document photo"
+      ],
+      [
+       "t08",
+       "Verified"
+      ]
+     ]
+    },
+    {
+     "name": "Power of attorney: signed without paper",
+     "steps": [
+      [
+       "p07",
+       "Grantor's number"
+      ],
+      [
+       "m01",
+       "Request from a link"
+      ],
+      [
+       "m05",
+       "Statement"
+      ],
+      [
+       "m07",
+       "Fund recipient"
+      ],
+      [
+       "m08",
+       "Sign by verifying"
+      ]
+     ]
+    }
+   ]
+  },
+  "before_after": {
+   "label": "Before and after",
+   "before": {
+    "name": "Before",
+    "rows": [
+     [
+      "Expenses",
+      "Fixed payment, no documents"
+     ],
+     [
+      "Verification",
+      "Automatic only"
+     ],
+     [
+      "Power of attorney",
+      "Print, sign, photograph"
+     ],
+     [
+      "Second person",
+      "Needs an account"
+     ]
+    ]
+   },
+   "after": {
+    "name": "Now",
+    "rows": [
+     [
+      "Expenses",
+      "Receipts reimbursed up to PLN 5,000"
+     ],
+     [
+      "Verification",
+      "mObywatel or an employee"
+     ],
+     [
+      "Power of attorney",
+      "Text message link, signed by verifying"
+     ],
+     [
+      "Second person",
+      "No account, from the link"
+     ]
+    ]
+   },
+   "hint": "Drag the slider"
+  },
+  "decisions": {
+   "label": "What they improve",
+   "items": [
+    [
+     "Limit in view, one document at a time",
+     "The new programme got lost next to refunds, so the choice is on the first screen with the remaining limit. “Settle another” shortens the path for several receipts.",
+     "14"
+    ],
+    [
+     "The employee option appears after failures",
+     "Faster methods come first; after two failed attempts, verification by a Foundation employee moves to the top.",
+     "t05"
+    ],
+    [
+     "Statement first, then signature",
+     "Verifying identity after reading the text works as a signature. The grantor knows what they sign and chooses who receives the funds.",
+     "m05"
+    ],
+    [
+     "AI only with consent",
+     "Consent is voluntary and blocks nothing. Appeals always go to a person.",
+     "07"
+    ]
+   ]
+  },
+  "results": {
+   "label": "Results",
+   "stats": [
+    [
+     "4277",
+     "",
+     "Everyday Expenses applications accepted by 23.11"
+    ],
+    [
+     "92",
+     "%",
+     "of applications with AI consent"
+    ],
+    [
+     "6/7",
+     "",
+     "people rated the application 7 out of 7 for ease"
+    ],
+    [
+     "3",
+     "",
+     "processes moved from paper into the app"
+    ]
+   ]
+  },
+  "learnings": {
+   "label": "Learnings",
+   "text": "Every process got fixes after launch: the “Settle another expense” loop, a nudge at the AI consent, sending a document from another app and a limit usage bar. The paper path stays for people whose phone has no internet."
+  },
+  "next": "Next project"
+ }
+}

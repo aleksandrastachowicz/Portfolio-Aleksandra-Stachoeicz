@@ -1,95 +1,7 @@
 [
  {
-  "slug": "marka-as",
-  "num": "01",
-  "word": {
-   "pl": "AS",
-   "en": "AS"
-  },
-  "color": "#F60D78",
-  "year": "Branding",
-  "client": {
-   "pl": "Marka AS",
-   "en": "AS Brand"
-  },
-  "title": {
-   "pl": "Identyfikacja wizualna i strategia marki",
-   "en": "Visual identity and brand strategy"
-  },
-  "tags": {
-   "pl": [
-    "Strategia",
-    "Logo",
-    "System kolorów"
-   ],
-   "en": [
-    "Strategy",
-    "Logo",
-    "Colour system"
-   ]
-  },
-  "media": {
-   "kind": "brand",
-   "items": []
-  },
-  "bg": "#F60D78",
-  "ink": "#FFCADE",
-  "swirl": "s7",
-  "swirlFill": "#FFCADE",
-  "siepomaga": false,
-  "pastel": "#F60D78",
-  "tileBg": "#F60D78",
-  "tileWord": "#E8FFAA"
- },
- {
-  "slug": "grafika",
-  "num": "02",
-  "word": {
-   "pl": "Art",
-   "en": "Art"
-  },
-  "color": "#F60D78",
-  "year": "2019–2026",
-  "client": {
-   "pl": "Grafika",
-   "en": "Graphics"
-  },
-  "title": {
-   "pl": "Kolaże, grafiki AI i świrki",
-   "en": "Collages, AI art and the quirks"
-  },
-  "tags": {
-   "pl": [
-    "Kolaż",
-    "AI",
-    "Ilustracja"
-   ],
-   "en": [
-    "Collage",
-    "AI",
-    "Illustration"
-   ]
-  },
-  "media": {
-   "kind": "art",
-   "items": [
-    "gfx-ai",
-    "gfx-collage",
-    "gfx-drawing"
-   ]
-  },
-  "bg": "#C5ED5E",
-  "ink": "#F60D78",
-  "swirl": "s2",
-  "swirlFill": "#F60D78",
-  "siepomaga": false,
-  "pastel": "#E8D4FE",
-  "tileBg": "#FFCADE",
-  "tileWord": "#CA005C"
- },
- {
   "slug": "zachmurzenie",
-  "num": "03",
+  "num": "01",
   "word": {
    "pl": "Zachmurzenie",
    "en": "Zachmurzenie"
@@ -132,6 +44,94 @@
   "fit": true,
   "pastel": "#A0CCFF",
   "tileBg": "#D6E9FF",
+  "tileWord": "#CA005C"
+ },
+ {
+  "slug": "marka-as",
+  "num": "02",
+  "word": {
+   "pl": "AS",
+   "en": "AS"
+  },
+  "color": "#F60D78",
+  "year": "Branding",
+  "client": {
+   "pl": "Marka AS",
+   "en": "AS Brand"
+  },
+  "title": {
+   "pl": "Identyfikacja wizualna i strategia marki",
+   "en": "Visual identity and brand strategy"
+  },
+  "tags": {
+   "pl": [
+    "Strategia",
+    "Logo",
+    "System kolorów"
+   ],
+   "en": [
+    "Strategy",
+    "Logo",
+    "Colour system"
+   ]
+  },
+  "media": {
+   "kind": "brand",
+   "items": []
+  },
+  "bg": "#F60D78",
+  "ink": "#FFCADE",
+  "swirl": "s7",
+  "swirlFill": "#FFCADE",
+  "siepomaga": false,
+  "pastel": "#F60D78",
+  "tileBg": "#F60D78",
+  "tileWord": "#E8FFAA"
+ },
+ {
+  "slug": "grafika",
+  "num": "03",
+  "word": {
+   "pl": "Art",
+   "en": "Art"
+  },
+  "color": "#F60D78",
+  "year": "2019–2026",
+  "client": {
+   "pl": "Grafika",
+   "en": "Graphics"
+  },
+  "title": {
+   "pl": "Kolaże, grafiki AI i świrki",
+   "en": "Collages, AI art and the quirks"
+  },
+  "tags": {
+   "pl": [
+    "Kolaż",
+    "AI",
+    "Ilustracja"
+   ],
+   "en": [
+    "Collage",
+    "AI",
+    "Illustration"
+   ]
+  },
+  "media": {
+   "kind": "art",
+   "items": [
+    "gfx-ai",
+    "gfx-collage",
+    "gfx-drawing"
+   ]
+  },
+  "bg": "#C5ED5E",
+  "ink": "#F60D78",
+  "swirl": "s2",
+  "swirlFill": "#F60D78",
+  "siepomaga": false,
+  "pastel": "#E8D4FE",
+  "tileBg": "#FFCADE",
   "tileWord": "#CA005C"
  },
  {
@@ -273,11 +273,11 @@
   "tileWord": "#F60D78"
  },
  {
-  "slug": "pcw",
+  "slug": "siepomaga",
   "num": "07",
   "word": {
-   "pl": "PCW",
-   "en": "PCW"
+   "pl": "Siepomaga",
+   "en": "Siepomaga"
   },
   "color": "#FFCADE",
   "year": "2026",
@@ -286,27 +286,27 @@
    "en": "Siepomaga"
   },
   "title": {
-   "pl": "Program Codzienne Wydatki",
-   "en": "Everyday Expenses Programme"
+   "pl": "Codzienne wydatki, weryfikacje i pełnomocnictwa online",
+   "en": "Everyday expenses, verification and online power of attorney"
   },
   "tags": {
    "pl": [
     "UX",
-    "Research",
-    "AI"
+    "NGO",
+    "Produkcja 2026"
    ],
    "en": [
     "UX",
-    "Research",
-    "AI"
+    "NGO",
+    "Shipped 2026"
    ]
   },
   "media": {
    "kind": "phones",
    "items": [
     "pcw-limit",
-    "pcw-ai",
-    "pcw-sent"
+    "wer-method",
+    "pel-statement"
    ]
   },
   "bg": "#FFCADE",
@@ -316,53 +316,7 @@
   "siepomaga": true,
   "pastel": "#FFCADE",
   "tileBg": "#E8FFAA",
-  "tileWord": "#CA005C"
- },
- {
-  "slug": "weryfikacje",
-  "num": "08",
-  "word": {
-   "pl": "Pełnomocnictwa",
-   "en": "Power of attorney"
-  },
-  "color": "#D6E9FF",
-  "year": "2026",
-  "client": {
-   "pl": "Siepomaga",
-   "en": "Siepomaga"
-  },
-  "title": {
-   "pl": "Weryfikacje i pełnomocnictwa online",
-   "en": "Verification and online power of attorney"
-  },
-  "tags": {
-   "pl": [
-    "UX",
-    "Bezpieczeństwo",
-    "Prawo"
-   ],
-   "en": [
-    "UX",
-    "Security",
-    "Legal"
-   ]
-  },
-  "media": {
-   "kind": "phones",
-   "items": [
-    "wer-method",
-    "pel-statement",
-    "wer-done"
-   ]
-  },
-  "bg": "#D6E9FF",
-  "ink": "#2F5E9E",
-  "swirl": "s9",
-  "swirlFill": "#A0CCFF",
-  "siepomaga": true,
-  "fit": true,
-  "pastel": "#D6E9FF",
-  "tileBg": "#C5ED5E",
-  "tileWord": "#0F0F0F"
+  "tileWord": "#CA005C",
+  "fit": true
  }
 ]

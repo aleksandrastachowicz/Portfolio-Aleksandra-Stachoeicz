@@ -152,16 +152,18 @@
   // Melt: the drawing dissolves top-down into the AI version with a pink dripping edge, driven by scroll
   // (or the hidden slider / arrow keys). The AI layer is displaced by its depth map, following the pointer.
   var VS = 'attribute vec2 p;varying vec2 uv;void main(){uv=p*0.5+0.5;uv.y=1.0-uv.y;gl_Position=vec4(p,0.0,1.0);}';
-  var FS = 'precision mediump float;varying vec2 uv;uniform sampler2D img,dep,drw;uniform vec2 m,sc,sd;uniform float pr,t;' +
+  var FS = 'precision mediump float;varying vec2 uv;uniform sampler2D img,dep,drw;uniform vec2 m,sc,sd;uniform float pr,t;uniform vec3 tox;' +
     'float h(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}' +
     'float n(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.0-2.0*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}' +
     'float fb(vec2 q){float s=0.0,a=0.5;for(int k=0;k<4;k++){s+=a*n(q);q*=2.03;a*=0.5;}return s;}' +
-    'void main(){vec2 u=(uv-0.5)*sc+0.5;float d=texture2D(dep,u).r;vec4 ai=texture2D(img,u+m*(d-0.45)*0.035);' +
-    'vec2 v=(uv-0.5)/sd+0.5;vec4 dr=(v.x<0.0||v.x>1.0||v.y<0.0||v.y>1.0)?vec4(0.984,0.984,0.984,1.0):texture2D(drw,v);' +
-    'float drip=fb(vec2(uv.x*7.0,uv.y*1.6+t*0.05))*0.55+uv.y*0.55+fb(uv*18.0)*0.12;' +
-    'float th=pr*1.25-0.05;float e=smoothstep(th-0.05,th,drip);' +
-    'vec3 rose=vec3(0.965,0.051,0.471),lime=vec3(0.910,1.0,0.667);float edge=smoothstep(0.06,0.0,abs(drip-th))*step(0.01,pr)*step(pr,0.99);' +
-    'vec3 c=mix(ai.rgb,dr.rgb,e);c=mix(c,mix(rose,lime,smoothstep(0.0,0.06,th-drip)),edge*0.9);gl_FragColor=vec4(c,1.0);}';
+    'void main(){vec2 u=(uv-0.5)*sc+0.5;vec4 ai=texture2D(img,u);vec4 dr=texture2D(drw,(uv-0.5)*sd+0.5);' +
+    'float col=n(vec2(uv.x*16.0,3.1))*0.7+n(vec2(uv.x*41.0,7.3))*0.3;float drops=pow(col,5.0)*0.55*smoothstep(0.0,0.5,pr);' +
+    'float base=pr*1.4-0.25+0.015*sin(uv.x*19.0+t*0.7);' +
+    'float d0=uv.y-base;float d1=uv.y-(base+0.035+drops);' +
+    'float ai_on=1.0-smoothstep(-0.006,0.0,d0);float e=smoothstep(-0.01,0.004,d1);float goo=(1.0-ai_on)*(1.0-e);' +
+    'float sh=pow(max(0.0,1.0-abs(d1+0.012)*70.0),2.0)*0.55+pow(max(0.0,n(uv*vec2(60.0,9.0)+t*0.3)-0.55)*2.2,3.0)*0.5;' +
+    'vec3 liquid=tox*(0.75+0.5*fb(uv*vec2(8.0,3.0)-t*0.1))+vec3(sh);' +
+    'vec3 c=mix(ai.rgb,dr.rgb,e);c=mix(c,liquid,goo*step(0.002,pr)*step(pr,0.995)*0.97);gl_FragColor=vec4(c,1.0);}';
   var load = function (src) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = src; }); };
   var setup = function (cv) {
     var gl = cv.getContext('webgl');
@@ -181,6 +183,8 @@
       });
       var U = function (n) { return gl.getUniformLocation(P, n); };
       var um = U('m'), us = U('sc'), ud = U('sd'), up = U('pr'), ut = U('t');
+      var green = [].indexOf.call(document.querySelectorAll('[data-depth]'), cv) % 2;
+      gl.uniform3f(U('tox'), green ? 0.62 : 0.97, green ? 1.0 : 0.05, green ? 0.08 : 0.47);
       box.classList.add('gl');
       var tx = 0, ty = 0, cx = 0, cy = 0, over = false, vis = false, raf = 0, manual = false, prog = 0, shown = 0;
       var size = function () {
@@ -188,7 +192,7 @@
         cv.width = r.width * dpr; cv.height = r.height * dpr; gl.viewport(0, 0, cv.width, cv.height);
         var ca = r.width / r.height, ia = ims[0].width / ims[0].height, da = ims[2].width / ims[2].height;
         gl.uniform2f(us, ca > ia ? 1 : ca / ia, ca > ia ? ia / ca : 1);
-        var k = 0.84; gl.uniform2f(ud, ca > da ? k * da / ca : k, ca > da ? k : k * ca / da);
+        gl.uniform2f(ud, ca > da ? 1 : ca / da, ca > da ? da / ca : 1);
       };
       size(); addEventListener('resize', size);
       box.addEventListener('pointermove', function (e) {
