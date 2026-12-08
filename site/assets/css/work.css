@@ -231,3 +231,5 @@ section{scroll-margin-top:96px}
 @keyframes neon-flick{0%{opacity:1}8%{opacity:.35}12%{opacity:1}20%{opacity:.6}24%{opacity:1}100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.tile:hover .kind-clouds .neon svg{animation:none}}
 .kind-clouds .n-agresja{--core:#FFC2CC}.kind-clouds .n-zmiennosc{--core:#E3C9FF}.kind-clouds .n-apatia{--core:#C6D8FF}
+.intro-slot{padding:0;overflow:hidden}.intro-slot img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
+.intro-slot{width:17vw;height:24vw}.intro-slot img{object-position:50% 45%}

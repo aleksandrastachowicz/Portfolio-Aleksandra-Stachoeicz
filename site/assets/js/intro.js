@@ -1,5 +1,5 @@
-// noth.in-style intro: "A [slot] Z", the slot flips through 3D characters, then reveals the name.
-// Once per browser session; click / any key skips; skipped entirely for reduced motion.
+// Intro: "A [slot] Z", the slot flips through her coloured drawings, then reveals the page.
+// Short (about 1.6 s), once per browser session; click or any key skips; skipped for reduced motion.
 (function () {
   var intro = document.getElementById('intro');
   if (!intro) return;
@@ -19,32 +19,15 @@
   }
   intro.addEventListener('click', done);
   addEventListener('keydown', done, { once: true });
-  setTimeout(done, 4000); // safety net
-  // Key out the flat grey studio background so the characters sit on the page colour.
-  function keyed(src) {
-    return new Promise(function (res) {
-      var im = new Image(); im.crossOrigin = 'anonymous';
-      im.onload = function () {
-        try {
-          var c = document.createElement('canvas'); c.width = c.height = 384;
-          var x = c.getContext('2d'); x.drawImage(im, 0, 0, 384, 384);
-          var d = x.getImageData(0, 0, 384, 384), p = d.data, r0 = p[0], g0 = p[1], b0 = p[2];
-          for (var i = 0; i < p.length; i += 4) { var k = Math.abs(p[i] - r0) + Math.abs(p[i + 1] - g0) + Math.abs(p[i + 2] - b0); p[i + 3] = k < 18 ? 0 : k < 40 ? Math.round((k - 18) / 22 * 255) : 255; }
-          x.putImageData(d, 0, 0); res(c.toDataURL('image/png'));
-        } catch (e) { res(null); }
-      };
-      im.onerror = function () { res(null); };
-      im.src = src;
-    });
-  }
-  Promise.all(srcs.map(keyed)).then(function (frames) {
-    frames = frames.filter(Boolean);
-    if (!frames.length) return done();
-    var n = 0, total = 8;
-    var tick = setInterval(function () {
-      var img = new Image(); img.alt = ''; img.src = frames[n % frames.length];
-      slot.replaceChildren(img);
-      if (++n >= total) { clearInterval(tick); setTimeout(done, 260); }
-    }, 175);
-  });
+  setTimeout(done, 3200); // never hold the page longer than this
+  // small thumbnails, shown as soon as each one arrives
+  var ready = [];
+  srcs.forEach(function (s) { var im = new Image(); im.onload = function () { ready.push(s); }; im.src = s; });
+  var n = 0, shown = 0;
+  var tick = setInterval(function () {
+    if (!ready.length) return;
+    var img = new Image(); img.alt = ''; img.src = ready[n % ready.length]; n++;
+    slot.replaceChildren(img);
+    if (++shown >= 8) { clearInterval(tick); setTimeout(done, 300); }
+  }, 170);
 })();
