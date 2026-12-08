@@ -152,7 +152,7 @@
   // Melt: the drawing dissolves top-down into the AI version with a pink dripping edge, driven by scroll
   // (or the hidden slider / arrow keys). The AI layer is displaced by its depth map, following the pointer.
   var VS = 'attribute vec2 p;varying vec2 uv;void main(){uv=p*0.5+0.5;uv.y=1.0-uv.y;gl_Position=vec4(p,0.0,1.0);}';
-  var FS = 'precision highp float;varying vec2 uv;uniform sampler2D img,dep,drw;uniform vec2 m,sc,sd;uniform float pr,t,asp;uniform vec3 tox;' +
+  var FS = 'precision highp float;varying vec2 uv;uniform sampler2D img,dep,drw;uniform vec2 m,sc,sd;uniform float pr,t,asp;uniform vec3 tox,bgc;' +
     'float h(float i,float k){return fract(sin(i*127.1+k*311.7)*43758.5453);}' +
     'float sm(float a,float b,float k){float r=clamp(0.5+0.5*(b-a)/k,0.0,1.0);return mix(b,a,r)-k*r*(1.0-r);}' +
     'const float N=8.0;' +
@@ -163,7 +163,7 @@
     'float dc=length(vec2((q.x-cx)*asp,q.y-qy))-bulb;D=sm(D,dc,0.03);}return D;}' +
     'float Ls(float x){float i0=floor(x*N),acc=0.0,w=0.0;for(int k=-1;k<=1;k++){float i=i0+float(k);float cx=(i+0.5)/N;float ww=exp(-pow((x-cx)*N*1.2,2.0));acc+=L(i)*ww;w+=ww;}return acc/w;}' +
     'vec3 under(vec2 q,float rev){vec2 du=(q-0.5)*sd+0.5;float ins=step(0.0,du.x)*step(du.x,1.0)*step(0.0,du.y)*step(du.y,1.0);' +
-    'vec3 dr=mix(vec3(1.0),texture2D(drw,clamp(du,0.0,1.0)).rgb,ins);return mix(dr,texture2D(img,(q-0.5)*sc+0.5).rgb,rev);}' +
+    'vec3 dr=mix(bgc,texture2D(drw,clamp(du,0.0,1.0)).rgb,ins);return mix(dr,texture2D(img,(q-0.5)*sc+0.5).rgb,rev);}' +
     'void main(){if(pr<0.001){gl_FragColor=vec4(under(uv,0.0),1.0);return;}if(pr>0.999){gl_FragColor=vec4(under(uv,1.0),1.0);return;}' +
     'float D=field(uv);float e=0.0025;vec2 g=vec2(field(uv+vec2(e,0.0))-D,field(uv+vec2(0.0,e))-D)/e;' +
     'float inl=1.0-smoothstep(-0.0015,0.0015,D);float depth=clamp(-D*9.0,0.0,1.0);' +
@@ -194,6 +194,10 @@
       var um = U('m'), us = U('sc'), ud = U('sd'), up = U('pr'), ut = U('t');
       var green = [].indexOf.call(document.querySelectorAll('[data-depth]'), cv) % 2;
       gl.uniform3f(U('tox'), green ? 0.62 : 0.97, green ? 1.0 : 0.05, green ? 0.08 : 0.47);
+      // paper colour of the drawing, so a tinted sheet fills the card instead of sitting on white
+      var pc = document.createElement('canvas'); pc.width = pc.height = 4; var px = pc.getContext('2d'); px.drawImage(ims[2], 0, 0, 4, 4);
+      var pd = px.getImageData(0, 0, 4, 4).data; var bgc = [0, 0, 0]; [0, 12, 48, 60].forEach(function (o) { bgc[0] += pd[o] / 1020; bgc[1] += pd[o + 1] / 1020; bgc[2] += pd[o + 2] / 1020; });
+      gl.uniform3f(U('bgc'), bgc[0], bgc[1], bgc[2]); box.style.background = 'rgb(' + bgc.map(function (v) { return Math.round(v * 255); }).join(',') + ')';
       box.classList.add('gl');
       var tx = 0, ty = 0, cx = 0, cy = 0, over = false, vis = false, raf = 0, manual = false, prog = 0, shown = 0;
       var size = function () {
@@ -201,7 +205,7 @@
         cv.width = r.width * dpr; cv.height = r.height * dpr; gl.viewport(0, 0, cv.width, cv.height);
         var ca = r.width / r.height, ia = ims[0].width / ims[0].height, da = ims[2].width / ims[2].height;
         gl.uniform2f(us, ca > ia ? 1 : ca / ia, ca > ia ? ia / ca : 1);
-        gl.uniform1f(U('asp'), ca); gl.uniform2f(ud, (ca > da ? ca / da : 1) * 1.08, (ca > da ? 1 : da / ca) * 1.08);
+        gl.uniform1f(U('asp'), ca); gl.uniform2f(ud, (ca > da ? ca / da : 1) * 0.96, (ca > da ? 1 : da / ca) * 0.96);
       };
       size(); addEventListener('resize', size);
       box.addEventListener('pointermove', function (e) {
@@ -217,7 +221,7 @@
       box.addEventListener('click', function () { prog = prog > 0.5 ? 0 : 1; input.value = prog * 100; });
       var frame = function (now) {
         if (!over) { tx = reduce ? 0 : Math.sin(now / 1700) * 0.7; ty = reduce ? 0 : Math.cos(now / 2300) * 0.5; }
-        cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06; var dt = Math.min(0.05, (now - (frame.last || now)) / 1000); frame.last = now; shown = reduce ? prog : (prog > shown ? Math.min(prog, shown + dt / 5.8) : Math.max(prog, shown - dt / 3.4));
+        cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06; var dt = Math.min(0.05, (now - (frame.last || now)) / 1000); frame.last = now; shown = reduce ? prog : (prog > shown ? Math.min(prog, shown + dt / 4.8) : Math.max(prog, shown - dt / 3.0));
         if (meter) meter.style.transform = 'scaleX(' + shown.toFixed(3) + ')';
         gl.uniform2f(um, 0, 0); gl.uniform1f(up, shown); gl.uniform1f(ut, now / 1000);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -241,7 +245,7 @@
         if (ext) ext.loseContext();
         watch(fresh);
       }
-    }, { rootMargin: '400px 0px' }).observe(cv);
+    }, { rootMargin: '150px 0px' }).observe(cv);
   };
   gx.querySelectorAll('[data-depth]').forEach(watch);
 })();
