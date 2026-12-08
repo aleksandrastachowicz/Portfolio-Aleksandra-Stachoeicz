@@ -16,7 +16,11 @@ const contentDir = process.env.CONTENT_DIR ? resolve(process.env.CONTENT_DIR) : 
 const outDir = process.env.OUT_DIR ? resolve(process.env.OUT_DIR) : join(root, 'site');
 const load = (name) => JSON.parse(readFileSync(join(contentDir, name), 'utf8'));
 
+// Polish typography: keep one-letter words (a, i, o, u, w, z) with the next word, so they never end a line
+const glue = (html) => html.replace(/>([^<]+)</g, (m, t) => '>' + t.replace(/(^|[\s(„])([aiouwzAIOUWZ]) /g, '$1$2\u00A0') + '<');
+
 function write(rel, html) {
+  html = glue(html);
   const file = join(outDir, rel);
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, html);

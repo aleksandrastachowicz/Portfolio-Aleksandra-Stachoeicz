@@ -250,3 +250,4 @@ section{scroll-margin-top:96px}
 .to-top:focus-visible{outline:3px solid #FFCADE;outline-offset:3px}
 /* intro drawings fit between the letters */
 .intro-slot{width:11vw;height:13vw;margin:0 1.5vw}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}

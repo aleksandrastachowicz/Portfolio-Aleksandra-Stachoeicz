@@ -426,3 +426,15 @@
 @media (max-width:1100px){.zach .zroad-l{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:640px){.zach .zroad-l{grid-template-columns:1fr 1fr}}
 .zfin-t{max-width:60ch;margin:clamp(32px,4vw,48px) auto 0;text-align:center;color:#E3E3F0;font-size:1rem;line-height:1.6}
+/* hero card: same inner spacing as the other cases */
+.zh.cs-hero{padding:0 0 clamp(150px,17vw,280px);display:block;min-height:0}
+.zh .zh-stage{padding:0 clamp(24px,4vw,48px)}
+.zh .zh-clouds{margin-top:clamp(8px,2vw,24px)}
+.zh .zh-hint{margin-top:8px}
+/* typography polish */
+.cs-title{text-wrap:balance;max-width:14ch}
+.cs-hero-text{max-width:min(560px,46%)}
+.cs-statement,.cs-h3,.zph{text-wrap:balance}
+.cs-text,.cs-lead,.zfin-t,.zh-hint{text-wrap:pretty}
+@media (max-width:820px){.cs-hero-text{max-width:none}}
+.cs-title{font-size:clamp(2rem,3.9vw,3.75rem)}
