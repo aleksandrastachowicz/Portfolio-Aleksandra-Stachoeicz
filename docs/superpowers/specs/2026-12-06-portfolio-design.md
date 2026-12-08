@@ -128,4 +128,4 @@ Kontekst → Problem → Moja rola i zespół → Kluczowe decyzje (2–4, z ekr
 - Kontakt: aleksandra.stachowicz.ux@gmail.com, LinkedIn: https://www.linkedin.com/in/aleksandra-stachowicz/. **Brak CV** — link „Pobierz CV” nie pojawia się, dopóki nie będzie pliku.
 - Lata: SAIP 2024, ilmi 2024, Zachmurzenie 2020/21, Get **IT Done 2021. Marka AS bez roku.
 - Fragmenty „[do potwierdzenia]” z dokumentu Siepomaga pomijamy (bez liczby osób w zespołach, bez flagi proxy_funds_recipient).
-- Domena: później. Na razie adres https://portfolio-aleksandra-stachoeicz.alesta0303.workers.dev (Cloudflare Workers, static assets, `wrangler.jsonc`).
+- Domena: później. Na razie adres https://aleksandra.stachowicz.workers.dev (Cloudflare Workers, static assets, `wrangler.jsonc`).
