@@ -1,7 +1,7 @@
 import { esc } from '../i18n.mjs';
 
 // Graphics gallery: three chapters (drawing, drawing → AI, collages), each with its own colour zone.
-const DRAW = ['rd29', 'd89', 'rd24', 'od48c', 'd98', 'o24c1', 'rd25', 'd104', 'od80cc', 'o41c2', 'rd26', 'd108', 'od38c1', 'rd30', 'd116', 'rd31', 'o51k4', 'd123', 'rd23', 'o41c4', 'd128', 'rd28', 'od75c', 'd130', 'rd22', 'd134', 'rd27', 'd135', 'd138'];
+const DRAW = ['d89', 'rd24', 'od48c', 'd98', 'o24c1', 'rd25', 'd104', 'o41c2', 'rd26', 'd108', 'od38c1', 'rd30', 'd116', 'rd31', 'o51k4', 'd123', 'rd23', 'o41c4', 'd128', 'rd28', 'od75c', 'd130', 'rd22', 'd134', 'rd27', 'd135', 'd138'];
 const PAIRS = [['rd25', 'nb25'], ['od106', 'na2'], ['od107a', 'na1'], ['rd23', 'nb23'], ['od137', 'na5'], ['rd21', 'nb21'], ['rd24', 'nb24'], ['od120', 'na4'], ['rd28', 'nb28'], ['rd26', 'nb26'], ['rd30', 'nb30'], ['rd31', 'nb31']];
 const AR = { na1: '528/1000', na2: '646/1000', na3: '674/1000', na4: '598/1000', na5: '778/1000', na6: '778/1000', na7: '778/1000', na8: '778/1000', pa3: '778/1000', pa10: '778/1000', nb21: '727/1300', nb23: '727/1300', nb24: '727/1300', nb25: '727/1300', nb26: '727/1300', nb28: '727/1300', nb29: '727/1300', nb30: '727/1300', nb31: '727/1300' };
 // her Instagram grid order, oldest first
