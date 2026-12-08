@@ -310,3 +310,52 @@
   addEventListener('load', function () { size(); move(); }); addEventListener('resize', size);
   addEventListener('scroll', function () { requestAnimationFrame(move); }, { passive: true }); size();
 })();
+
+// ---------- Zachmurzenie ----------
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // loader: sketches from the symbol process flip by in changing neon colours, then the three logo clouds
+  var zl = document.getElementById('zl');
+  if (zl) {
+    document.documentElement.classList.add('zl-on');
+    var sk = JSON.parse(zl.dataset.sketches), img = zl.querySelector('.zl-sketch'), cols = ['#FF1E3C', '#C2187A', '#9B3BFF', '#5B4BFF', '#2F6BFF'];
+    var order = sk.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 16);
+    order.forEach(function (s) { var p = new Image(); p.src = s; });
+    var close = function () { zl.classList.add('up'); document.documentElement.classList.remove('zl-on'); setTimeout(function () { zl.remove(); }, 1100); };
+    zl.querySelector('.zl-cta').addEventListener('click', close);
+    zl.querySelector('.zl-skip').addEventListener('click', close);
+    addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Enter') close(); }, { once: true });
+    var land = function () { zl.classList.add('final'); setTimeout(function () { zl.classList.add('ready'); zl.querySelector('.zl-cta').focus({ preventScroll: true }); }, 900); };
+    if (reduce) land();
+    else {
+      var i = 0, step = function () {
+        if (i >= order.length) { img.style.opacity = 0; return land(); }
+        img.src = order[i]; img.style.setProperty('--c', cols[Math.floor(i / order.length * cols.length)]);
+        i++; setTimeout(step, i < 5 ? 210 : 130);
+      };
+      setTimeout(step, 250);
+    }
+  }
+  // hero: click a cloud to see the words people tied to that mood
+  var hero = document.querySelector('.zh');
+  if (hero) {
+    hero.querySelectorAll('.zh-cloud').forEach(function (b) {
+      b.addEventListener('click', function () {
+        hero.querySelectorAll('.zh-cloud').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+        hero.querySelectorAll('.zh-set').forEach(function (s) {
+          var on = s.dataset.set === b.dataset.cloud; s.hidden = !on;
+          if (on) s.querySelectorAll('.zh-w').forEach(function (w) { w.style.translate = ''; w.style.rotate = ''; w.classList.remove('in'); void w.offsetWidth; w.classList.add('in'); });
+        });
+        b.classList.remove('flick'); void b.offsetWidth; b.classList.add('flick');
+      });
+    });
+  }
+  // radar: polygons grow in when seen; toggles show one or both
+  var rad = document.querySelector('[data-radar]');
+  if (rad) {
+    new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { rad.classList.add('on'); o.disconnect(); } }, { threshold: 0.4 }).observe(rad);
+    rad.querySelectorAll('.zr-b').forEach(function (b) {
+      b.addEventListener('click', function () { var on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); rad.querySelector('.zr-p.' + (b.classList.contains('asis') ? 'asis' : 'tobe')).classList.toggle('off', !on); });
+    });
+  }
+})();

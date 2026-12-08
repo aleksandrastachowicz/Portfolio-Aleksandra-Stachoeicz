@@ -8,6 +8,7 @@ import { home, brand, intro, about } from './templates/home.mjs';
 import { work, clients } from './templates/work.mjs';
 import { casePage } from './templates/case.mjs';
 import { graphicsPage } from './templates/graphics-page.mjs';
+import { zachPage } from './templates/zach-page.mjs';
 import { existsSync } from 'node:fs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -53,9 +54,9 @@ try {
     const list = v.projects;
     list.forEach((p, i) => {
       const file = join(contentDir, 'cases', p.slug + '.json');
-      const isGfx = p.slug === 'grafika';
-      if (!isGfx && !existsSync(file)) return;
-      const c = isGfx ? { pl: { lead: '' }, en: { lead: '' } } : JSON.parse(readFileSync(file, 'utf8'));
+      const isGfx = p.slug === 'grafika', isZach = p.slug === 'zachmurzenie';
+      if (!isGfx && !isZach && !existsSync(file)) return;
+      const c = isGfx || isZach ? { pl: { lead: '' }, en: { lead: '' } } : JSON.parse(readFileSync(file, 'utf8'));
       const next = list[(i + 1) % list.length];
       for (const lang of ['pl', 'en']) {
         const dict = { ...site[lang], home: homeCopy[lang] };
@@ -64,7 +65,7 @@ try {
         const html = layout({
           lang, dict, path: base + p.slug + '/', altPath: altBase + p.slug + '/', contact: site.contact, noindex: v.noindex, page: 'case',
           title: `${p.title[lang]} · Aleksandra Stachowicz`, description: c[lang].lead || p.title[lang],
-          body: isGfx ? graphicsPage({ lang, project: p, next, nextHref: base + next.slug + '/' }) : casePage({ lang, project: p, c, next, nextHref: base + next.slug + '/' }),
+          body: isZach ? zachPage({ lang, project: p, next, nextHref: base + next.slug + '/' }) : isGfx ? graphicsPage({ lang, project: p, next, nextHref: base + next.slug + '/' }) : casePage({ lang, project: p, c, next, nextHref: base + next.slug + '/' }),
         });
         write(base.slice(1) + p.slug + '/index.html', html);
       }
