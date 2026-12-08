@@ -33,7 +33,7 @@ export function layout({ lang, dict, title, description, path, altPath, body, co
   <nav class="site-nav" aria-label="${lang === 'pl' ? 'Główna' : 'Main'}">
     <a href="${home}#projects">${T('nav.projects')}</a>
     <a href="${lang === 'pl' ? '/projekty/grafika/' : '/en/projects/grafika/'}">${T('nav.graphics')}</a>
-    <a href="${home}#about">${T('nav.about')}</a>
+    <a href="${home}${lang === 'pl' ? 'o-mnie/' : 'about/'}"${page === 'about' ? ' aria-current="page"' : ''}>${T('nav.about')}</a>
     <a class="pill" href="#contact">${T('nav.contact')}</a>
     <a class="lang" href="${altPath}" hreflang="${otherLang}" lang="${otherLang}" aria-label="${T('nav.lang_label')}">${T('nav.lang_short')}</a>
     <button class="theme-toggle" type="button" data-label-light="${T('nav.theme_to_light')}" data-label-dark="${T('nav.theme_to_dark')}" aria-label="${T('nav.theme_to_light')}">

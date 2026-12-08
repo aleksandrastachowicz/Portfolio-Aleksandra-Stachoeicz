@@ -44,9 +44,16 @@ try {
       const html = layout({
         lang, dict, path, altPath, contact: site.contact, noindex: v.noindex,
         title: site[lang].meta.title, description: site[lang].meta.description,
-        body: intro({ frames }) + home({ lang, dict }) + work({ lang, dict, projects: v.projects, variant: v.id }) + clients({ lang, dict, variant: v.id }) + about({ lang, dict, variant: v.id }) + brand({ lang, dict }),
+        body: intro({ frames }) + home({ lang, dict }) + work({ lang, dict, projects: v.projects, variant: v.id }) + clients({ lang, dict, variant: v.id }) + brand({ lang, dict }),
       });
       write(path.slice(1) + 'index.html', html);
+      // About as its own page
+      const aboutSlug = lang === 'pl' ? 'o-mnie/' : 'about/', altAboutSlug = lang === 'pl' ? 'about/' : 'o-mnie/';
+      write(path.slice(1) + aboutSlug + 'index.html', layout({
+        lang, dict, path: path + aboutSlug, altPath: altPath + altAboutSlug, contact: site.contact, noindex: v.noindex, page: 'about',
+        title: `${dict.nav.about} · Aleksandra Stachowicz`, description: site[lang].meta.description,
+        body: '<div class="about-page">' + about({ lang, dict, variant: v.id }) + clients({ lang, dict, variant: v.id }) + '</div>' + brand({ lang, dict }),
+      }));
     }
   }
   // Case study pages: one per project that has content/cases/<slug>.json
