@@ -32,7 +32,7 @@ const T = {
   pl: {
     cta: 'Wznieś się ponad swoje chmury', click: 'klik', skip: 'Pomiń',
     kicker: 'Service design · 2020/21', title: 'Projekt Zachmurzenie', names: { agresja: 'Agresja', zmiennosc: 'Zmienność', apatia: 'Apatia' },
-    pick: 'Kliknij chmurę', pickHint: 'Każda chmura to inny nastrój. Słowa wokół niej to skojarzenia z ankiety. Możesz je złapać i rzucić.',
+    pick: 'Kliknij chmurę', pickHint: 'Każda chmura to inny nastrój. Słowa wokół niej to skojarzenia z ankiety.',
     about: 'O projekcie',
     lead: 'Projekt Zachmurzenie odpowiada na potrzeby osób zmagających się z zaburzeniami afektywnymi. Ma zmniejszać stygmatyzację, zachęcać do otwartej rozmowy i budować świadomość zdrowia psychicznego. Razem z kampanią ma zacząć rozmowę i stworzyć miejsce, w którym każdy może poczuć się akceptowany i wspierany.',
     meta: [['Metodologia', 'Design Thinking'], ['Rola', 'Service Designer, UX Researcher, Graphic Designer'], ['Zakres', 'Research, rozwiązanie, plan wdrożenia, grafika, druk, nagrania'], ['Rok', '2020/21']],
@@ -67,7 +67,7 @@ const T = {
     assocT: 'Wnioski z badania', assoc: 'Negatywne uczucia (smutek, lęk, obojętność) badani łączyli z zimnymi kolorami, a pozytywne i maniakalne z ciepłymi. Ponad połowa łączyła zmienność z pogodą: wiatrem, falami, porami roku. Prawie połowa wskazała kształty obłe, faliste i nieregularne. Chmura jest obła, kojarzy się z miękkością i z pogodą, czyli ze zmiennością i przemianą emocji.',
     eq: ['pogoda', 'obłe kształty', 'chmura'],
     designT: 'Projekt symbolu', design: 'Pierwsze wersje oparłam na symetrii i geometrii, a potem rysowałam na nich odręczne szkice. Wybrałam trzy chmury: dwa przeciwne bieguny, depresyjny i maniakalny, oraz środkową, czyli zmienność. Postawione obok siebie pokazują, że emocje przechodzą z jednego stanu w drugi.',
-    process: 'Szkice z procesu. Najedź, żeby je podświetlić.',
+    process: 'Wybrane szkice z procesu. Najedź, żeby je podświetlić.', result: 'Co wyszło: trzy chmury',
     impl: 'Wdrożenie',
     commsT: 'Plan komunikacji i materiały', comms: 'Wdrożyłam projekt dwutorowo. Analogowo: patterny i nadruki na koszulkach, które sama robiłam sitodrukiem, żeby każda była inna. Cyfrowo: kampania, która dociera szerzej i pozwala mierzyć efekty. Zaczęła się krótkim filmem i sesją zdjęciową z osobami doświadczającymi zaburzeń nastroju. Zaraz po nagraniu każda osoba szła na zdjęcia, żeby uchwycić zmienne stany.',
     promoT: 'Wdrożenie i promocja', promo: 'Kampania na Instagramie @projektzachmurzenie miała budować świadomość, zaczynać rozmowę i dawać wsparcie. Pokazywałam proces w relacjach i publikowałam regularnie, żeby budować społeczność, która zachęca innych do otwartości i szukania pomocy.',
@@ -80,7 +80,7 @@ const T = {
   en: {
     cta: 'Rise above your clouds', click: 'click', skip: 'Skip',
     kicker: 'Service design · 2020/21', title: 'Projekt Zachmurzenie', names: { agresja: 'Aggression', zmiennosc: 'Volatility', apatia: 'Apathy' },
-    pick: 'Click a cloud', pickHint: 'Each cloud is a different mood. The words around it are associations from the survey. You can grab and throw them.',
+    pick: 'Click a cloud', pickHint: 'Each cloud is a different mood. The words around it are associations from the survey.',
     about: 'About project',
     lead: 'Projekt Zachmurzenie responds to the growing needs of people struggling with affective disorders. It aims to reduce stigma, encourage open communication and build awareness of mental health. Together with the campaign it is meant to start a conversation and create an environment where everyone can feel accepted and supported.',
     meta: [['Methodology', 'Design Thinking'], ['Role', 'Service Designer, UX Researcher, Graphic Designer'], ['Scope', 'Research, solution, implementation plan, graphics, print, recording'], ['Year', '2020/21']],
@@ -115,7 +115,7 @@ const T = {
     assocT: 'Conclusions of the study', assoc: 'Respondents linked negative feelings (sadness, anxiety, indifference) with cold colours, and positive and manic ones with warm colours. More than half connected volatility with weather: wind, waves, seasons. Almost half chose rounded, wavy and irregular shapes. A cloud is rounded, feels soft and belongs to the weather, which stands for change and emotional transformation.',
     eq: ['weather', 'soft shapes', 'cloud'],
     designT: 'Symbol design', design: 'The first versions were based on symmetry and geometry, and I drew hand sketches on top of them. I chose three clouds: two opposite poles, depressive and manic, and a middle one for volatility. Side by side they show that emotions move from one state to another.',
-    process: 'Sketches from the process. Hover to light them up.',
+    process: 'Selected sketches from the process. Hover to light them up.', result: 'The result: three clouds',
     impl: 'Implement',
     commsT: 'Communication plan and materials', comms: 'I implemented the project in two ways. Analogue: patterns and prints on T-shirts that I screen printed by hand, so each one is unique. Digital: a campaign that reaches further and lets me measure the effect. It started with a short film and a photo shoot with people experiencing mood disorders. Right after recording, each person went to the shoot, to capture changing states.',
     promoT: 'Implementation and promotion', promo: 'The Instagram campaign @projektzachmurzenie was meant to build awareness, start the conversation and give support. I showed the process in stories and posted regularly to build a community that encourages others to open up and seek help.',
@@ -141,12 +141,12 @@ export function zachPage({ lang, project, next, nextHref }) {
   </div>`;
 
   const hero = `
-  <header class="zh" data-throw-area>
+  <header class="zh">
     <div class="zh-text"><p class="cs-kicker">${esc(L.kicker)}</p><h1 class="zh-title">${esc(L.title)}</h1></div>
     <div class="zh-clouds" role="group" aria-label="${esc(L.pick)}">
       ${CLOUDS.map((c, i) => `<button type="button" class="zh-cloud neon n-${c.n}" data-cloud="${c.n}" aria-pressed="${i === 1}">${cloudSvg(c)}<span class="zh-name">${esc(L.names[c.n])}</span></button>`).join('')}
     </div>
-    <div class="zh-words" aria-live="polite">${CLOUDS.map((c) => `<div class="zh-set" data-set="${c.n}"${c.n === 'zmiennosc' ? '' : ' hidden'}>${WORDS[lang][c.n].map((w, i) => `<span class="zh-w" data-throw style="--i:${i}">${esc(w)}</span>`).join('')}</div>`).join('')}</div>
+    <div class="zh-words" aria-live="polite">${CLOUDS.map((c) => `<div class="zh-set" data-set="${c.n}"${c.n === 'zmiennosc' ? '' : ' hidden'}>${WORDS[lang][c.n].map((w, i) => `<span class="zh-w" style="--i:${i}">${esc(w)}</span>`).join('')}</div>`).join('')}</div>
     <p class="zh-hint">${esc(L.pickHint)}</p>
   </header>`;
 
@@ -180,12 +180,12 @@ export function zachPage({ lang, project, next, nextHref }) {
     <figcaption class="zr-key"><button type="button" class="zr-b asis" aria-pressed="true">${esc(L.asis)}</button><button type="button" class="zr-b tobe" aria-pressed="true">${esc(L.tobe)}</button></figcaption>
   </figure>`;
 
-  const photos = ['photo-red1', 'photo-red2', 'photo-mix1', 'photo-mix2', 'photo-blue1', 'photo-blue2'];
+  const photos = ['photo-red1', 'photo-mix1', 'photo-blue1'];
   const phases = `
   <section class="zphase">${phase(0, L.empathy)}
     ${block(L.deskT, L.desk, map)}
     ${block(L.interviewT, L.interview)}
-    ${block(L.insightsT, L.insights, `<div class="zq" data-throw-area>${L.conclusions.map((w, i) => `<span class="zq-w" data-throw style="--i:${i}">${esc(w)}</span>`).join('')}</div><p class="cs-hint">${esc(L.throwHint)}</p>`)}
+    ${block(L.insightsT, L.insights, `<div class="zq">${L.conclusions.map((w, i) => `<span class="zq-w" style="--i:${i}">${esc(w)}</span>`).join('')}</div>`)}
   </section>
   <section class="zphase">${phase(1, L.define)}
     ${block(L.needsT, L.needs)}${block(L.vpcT, L.vpc)}${block(L.envT, L.env)}
@@ -197,10 +197,10 @@ export function zachPage({ lang, project, next, nextHref }) {
   <section class="zphase">${phase(3, L.proto)}
     ${block(L.surveyT, L.survey, `<div class="zst">${L.stats.map(([n, t]) => `<div class="zst-c" data-reveal><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join('')}</div>`)}
     ${block(L.assocT, L.assoc, `<p class="ze" data-reveal><span>${esc(L.eq[0])}</span><i>+</i><span>${esc(L.eq[1])}</span><i>=</i><b>${esc(L.eq[2])}</b></p>`)}
-    ${block(L.designT, L.design, `<div class="zs">${sketches.map((s, i) => `<img src="${s}" alt="" loading="lazy" decoding="async" style="--c:${['#FF1E3C', '#9B3BFF', '#2F6BFF'][i % 3]}">`).join('')}</div><p class="cs-hint">${esc(L.process)}</p>`)}
+    ${block(L.designT, L.design, `<div class="zs">${sketches.filter((_, i) => i % 3 === 0).map((s, i) => `<img src="${s}" alt="" loading="lazy" decoding="async" style="--c:${['#FF1E3C', '#9B3BFF', '#2F6BFF'][i % 3]}">`).join('')}</div><p class="cs-hint">${esc(L.process)}</p><div class="zfin" data-reveal><p class="zfin-k">${esc(L.result)}</p><div class="zfin-c">${CLOUDS.map((c) => `<figure class="neon n-${c.n}">${cloudSvg(c)}<figcaption>${esc(L.names[c.n])}</figcaption></figure>`).join('')}</div></div>`)}
   </section>
   <section class="zphase">${phase(4, L.impl)}
-    ${block(L.commsT, L.comms, `<div class="zp" data-throw-area>${photos.map((p, i) => `<span class="zp-ph p${i + 1}" data-throw><img src="${img(p)}" alt="" loading="lazy" decoding="async" draggable="false"></span>`).join('')}</div><div class="zt">${['screen', 'prints', 'poster-tee', 'two-shirts', 'tee-black', 'shirt'].map((f) => `<img src="${img(f)}" alt="" loading="lazy" decoding="async">`).join('')}</div>`)}
+    ${block(L.commsT, L.comms, `<div class="zgrid">${photos.map((p) => `<img src="${img(p)}" alt="" loading="lazy" decoding="async">`).join('')}</div><div class="zgrid">${['screen', 'poster-tee', 'two-shirts'].map((f) => `<img src="${img(f)}" alt="" loading="lazy" decoding="async">`).join('')}</div>`)}
     ${block(L.promoT, L.promo, `<div class="zg"><img src="${img('ig-grid')}" alt="Instagram @projektzachmurzenie" loading="lazy" decoding="async"></div>`)}
     ${block(L.filtersT, L.filters, `<div class="zf">${['filter-red', 'filter-violet', 'filter-blue'].map((f) => `<span class="zf-ph"><img src="${img(f)}" alt="" loading="lazy" decoding="async"></span>`).join('')}</div>`)}
     ${block(L.evalT, L.evalx)}

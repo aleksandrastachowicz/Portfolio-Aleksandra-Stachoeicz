@@ -331,7 +331,7 @@
       var i = 0, step = function () {
         if (i >= order.length) { img.style.opacity = 0; return land(); }
         img.src = order[i]; img.style.setProperty('--c', cols[Math.floor(i / order.length * cols.length)]);
-        i++; setTimeout(step, i < 5 ? 210 : 130);
+        i++; setTimeout(step, i < 4 ? 120 : 75);
       };
       setTimeout(step, 250);
     }
