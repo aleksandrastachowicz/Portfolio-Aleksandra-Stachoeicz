@@ -120,6 +120,14 @@ export function casePage({ lang, project, c, next, nextHref }) {
       </div>
     </div>`, 'cs-wide') : '';
 
+  const Mp = L.maps;
+  const maps = Mp ? sec(Mp.label, `<h3 class="cs-h3" data-reveal>${esc(Mp.title)}</h3>
+    <p class="cs-text" data-reveal>${esc(Mp.text)}</p>
+    <ul class="mp">${Mp.maps.map(([n, t]) => `<li data-reveal><span class="mp-img"><img src="${img(n)}" alt="" loading="lazy" decoding="async"></span><p>${esc(t)}</p></li>`).join('')}</ul>
+    <h3 class="cs-h3 vm-mlh" data-reveal>${esc(Mp.accTitle)}</h3>
+    <p class="cs-text" data-reveal>${esc(Mp.accText)}</p>
+    <ol class="vm-rules mp-acc">${Mp.acc.map(([h, p]) => `<li data-reveal><h4>${esc(h)}</h4><p>${esc(p)}</p></li>`).join('')}</ol>`, 'cs-wide') : '';
+
   const R = L.results;
   const results = R.timeline
     ? sec(R.label, `<ol class="cs-timeline" data-timeline>${R.timeline.map(([d, t]) => `<li><span class="cs-tl-date">${esc(d)}</span><span class="cs-tl-text">${esc(t)}</span></li>`).join('')}</ol>`, 'cs-wide')
@@ -129,7 +137,7 @@ export function casePage({ lang, project, c, next, nextHref }) {
 
   return `
 <article class="case" style="--tb:${project.tileBg};--tw:${project.tileWord}">
-  ${hero}${intro}${problem}${demo}${research}${D ? '' : flow}${beforeAfter}${decisions}${pcw}${messages}${results}${learn}
+  ${hero}${intro}${problem}${demo}${research}${D ? '' : flow}${beforeAfter}${decisions}${pcw}${messages}${maps}${results}${learn}
   <a class="case-next" href="${nextHref}" style="--ntb:${next.tileBg};--ntw:${next.tileWord}">
     <span class="case-next-label">${esc(L.next)}</span>
     <span class="case-next-word"${next.fit ? ' data-fit' : ''}>${esc(next.word[lang])}</span>

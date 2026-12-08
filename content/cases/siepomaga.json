@@ -484,6 +484,45 @@
         "Codzienne Wydatki: Nie mogliśmy rozliczyć wydatku",
         "Zobacz dlaczego."
       ]
+    },
+    "maps": {
+      "label": "Skala",
+      "title": "Za każdym ekranem jest mapa sytuacji",
+      "text": "Zanim powstał ekran, rozpisywałam, kto do niego trafia i w jakim stanie jest jego sprawa. Tu tylko z daleka, bo szczegóły należą do Fundacji.",
+      "maps": [
+        [
+          "map-pelnomocnictwo",
+          "Pełnomocnictwo: ścieżka papierowa i na odległość, po stronie pełnomocnika i Mocodawcy"
+        ],
+        [
+          "map-link",
+          "Pełnomocnictwo: ponowne wejście w link"
+        ],
+        [
+          "map-komunikaty",
+          "Komunikaty na pulpicie, w powiadomieniach i w żółtych banerach"
+        ],
+        [
+          "map-konto",
+          "Ekran weryfikacji numeru konta: wszystkie układy"
+        ]
+      ],
+      "accTitle": "Kto widzi jaki numer konta",
+      "accText": "Ekran weryfikacji numeru konta zmienia się w zależności od tego, kto jest Odbiorcą środków i czyje numery już mamy. Trzy przykłady z kilkunastu:",
+      "acc": [
+        [
+          "Odbiorca środków jeszcze niewskazany",
+          "Pełnomocnik może dodać tylko swój numer. Ekran mówi, że Odbiorcy środków jeszcze nie ma, dlatego innego numeru nie da się dodać."
+        ],
+        [
+          "Odbiorcą środków jest Mocodawca",
+          "Na górze jest numer Mocodawcy, który można dodać albo zmienić. Niżej pełnomocnik zarządza swoim numerem."
+        ],
+        [
+          "Odbiorcą środków jest pełnomocnik",
+          "Pełnomocnik widzi przede wszystkim swój numer. Numer Mocodawcy, jeśli go mamy, jest tylko do odczytu."
+        ]
+      ]
     }
   },
   "en": {
@@ -960,6 +999,45 @@
       "notif": [
         "Everyday Expenses: We couldn't settle the expense",
         "See why."
+      ]
+    },
+    "maps": {
+      "label": "Scale",
+      "title": "Behind every screen there is a map of situations",
+      "text": "Before a screen existed, I mapped who reaches it and what state their case is in. Shown only from a distance here, because the details belong to the Foundation.",
+      "maps": [
+        [
+          "map-pelnomocnictwo",
+          "Power of attorney: paper and remote paths, on the attorney's and the principal's side"
+        ],
+        [
+          "map-link",
+          "Power of attorney: opening the link again"
+        ],
+        [
+          "map-komunikaty",
+          "Messages on the dashboard, in notifications and in yellow banners"
+        ],
+        [
+          "map-konto",
+          "Bank account verification screen: every layout"
+        ]
+      ],
+      "accTitle": "Who sees which account number",
+      "accText": "The bank account verification screen changes depending on who the funds recipient is and whose numbers we already have. Three examples out of more than a dozen:",
+      "acc": [
+        [
+          "Funds recipient not chosen yet",
+          "The attorney can add only their own number. The screen says there is no funds recipient yet, so no other number can be added."
+        ],
+        [
+          "The principal is the funds recipient",
+          "The principal's number sits on top and can be added or changed. Below it, the attorney manages their own number."
+        ],
+        [
+          "The attorney is the funds recipient",
+          "The attorney sees mainly their own number. The principal's number, if we have it, is read-only."
+        ]
       ]
     }
   }
