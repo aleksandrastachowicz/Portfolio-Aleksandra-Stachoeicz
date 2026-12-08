@@ -75,6 +75,25 @@ export function casePage({ lang, project, c, next, nextHref }) {
     <li data-reveal><span class="cs-dec-n">${String(i + 1).padStart(2, '0')}</span><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div><span class="cs-dec-phone" data-tilt><img src="${img(n)}" alt="" loading="lazy" decoding="async"></span></li>`).join('')}
   </ol>`, 'cs-wide');
 
+  const Mg = L.messages;
+  const messages = Mg ? sec(Mg.label, `<h3 class="cs-h3" data-reveal>${esc(Mg.title)}</h3>
+    <p class="cs-text" data-reveal>${esc(Mg.text)}</p>
+    <div class="vm" data-vm='${JSON.stringify(Mg).replace(/'/g, '&#39;')}'>
+      <div class="vm-side">
+        <p class="vm-pick">${esc(Mg.pick)}</p>
+        <ol class="vm-list" role="tablist">${Mg.states.map((s, i) => `<li><button type="button" role="tab" aria-selected="${i === 0}" data-i="${i}"><span class="vm-dot ${s.chip}"></span><span><b>${esc(s.name)}</b><small>${esc(s.tag)}</small></span></button></li>`).join('')}</ol>
+        <div class="vm-ver" role="radiogroup" aria-label="${esc(Mg.toggle)}"><button type="button" role="radio" aria-checked="true" data-v="now">${esc(Mg.now)}</button><button type="button" role="radio" aria-checked="false" data-v="old">${esc(Mg.before)}</button></div>
+      </div>
+      <div class="vm-stage" aria-live="polite">
+        <figure class="vm-col"><figcaption>${esc(Mg.where[0])}</figcaption><div class="vm-card vm-dash"></div><figcaption>${esc(Mg.where[2])}</figcaption><div class="vm-card vm-notif"></div><p class="vm-tap"></p></figure>
+        <figure class="vm-col"><figcaption>${esc(Mg.where[1])}</figcaption><div class="vm-phone"><div class="vm-screen"></div></div></figure>
+      </div>
+    </div>
+    <ol class="vm-rules">${Mg.rules.map(([h, p]) => `<li data-reveal><h4>${esc(h)}</h4><p>${esc(p)}</p></li>`).join('')}</ol>
+    <h3 class="cs-h3 vm-mlh" data-reveal>${esc(Mg.ml.title)}</h3>
+    <p class="cs-text" data-reveal>${esc(Mg.ml.text)}</p>
+    <ol class="vm-ml">${Mg.ml.paths.map(([h, p], i) => `<li data-reveal><span>${String(i + 1).padStart(2, '0')}</span><h4>${esc(h)}</h4><p>${esc(p)}</p></li>`).join('')}</ol>`, 'cs-wide') : '';
+
   const R = L.results;
   const results = R.timeline
     ? sec(R.label, `<ol class="cs-timeline" data-timeline>${R.timeline.map(([d, t]) => `<li><span class="cs-tl-date">${esc(d)}</span><span class="cs-tl-text">${esc(t)}</span></li>`).join('')}</ol>`, 'cs-wide')
@@ -84,7 +103,7 @@ export function casePage({ lang, project, c, next, nextHref }) {
 
   return `
 <article class="case" style="--tb:${project.tileBg};--tw:${project.tileWord}">
-  ${hero}${intro}${problem}${demo}${research}${D ? '' : flow}${beforeAfter}${decisions}${results}${learn}
+  ${hero}${intro}${problem}${demo}${research}${D ? '' : flow}${beforeAfter}${decisions}${messages}${results}${learn}
   <a class="case-next" href="${nextHref}" style="--ntb:${next.tileBg};--ntw:${next.tileWord}">
     <span class="case-next-label">${esc(L.next)}</span>
     <span class="case-next-word"${next.fit ? ' data-fit' : ''}>${esc(next.word[lang])}</span>

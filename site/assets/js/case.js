@@ -372,3 +372,57 @@
   f.querySelectorAll('.tube').forEach(function (p) { try { var L = p.getTotalLength(); p.style.setProperty('--len', L); } catch (e) {} });
   new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { f.classList.add('on'); o.disconnect(); } }, { threshold: 0.45 }).observe(f);
 })();
+
+// Siepomaga: verification messages explorer
+(() => {
+  const root = document.querySelector('[data-vm]');
+  if (!root) return;
+  const D = JSON.parse(root.dataset.vm), S = D.screen;
+  const e = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const glue = (t) => e(t).replace(/(^|\s)([aiouwzAIOUWZ]) /g, '$1$2 ');
+  let cur = 0, ver = 'now', open = false;
+  const icon = (k) => k === 'ok'
+    ? '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.5 10.2l2.4 2.4 4.6-4.8"/></svg>'
+    : '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M7 7l6 6M13 7l-6 6"/></svg>';
+  const method = (k) => `<div class="vm-m"><b class="m-${k}">${e(S.methods[k][0])}</b><span>${glue(S.methods[k][1])}</span><i>›</i></div>`;
+  const render = () => {
+    const s = D.states[cur];
+    const old = ver === 'old';
+    const banner = old ? (s.old_banner === null && s.banner ? s.banner : s.old_banner) : s.banner;
+    const notif = old ? (s.old_notif === null && s.notif ? s.notif : s.old_notif) : s.notif;
+    const same = old && (s.old_banner === null && s.old_notif === null);
+    root.classList.toggle('is-old', old);
+    root.querySelector('.vm-dash').innerHTML = `<div class="vm-item"><b>${e(s.chip === 'wait' ? S.itemDone : S.item)}</b><span class="vm-chip ${s.chip}">${e(S.chips[s.chip])}</span><i>›</i></div>`;
+    const n = root.querySelector('.vm-notif');
+    n.innerHTML = notif ? `<div class="vm-n ${notif[0]}">${icon(notif[0])}<div><b>${glue(notif[1])}</b><small>${e(S.when)}</small><p>${glue(notif[2])}</p></div></div>` : '<p class="vm-none">—</p>';
+    root.querySelector('.vm-tap').textContent = s.tap + (same ? ' ' : '');
+    const list = s.staff
+      ? method('staff') + `<button type="button" class="vm-more" aria-expanded="${open}">${e(S.more)} <i>⌄</i></button>` + (open ? ['mob', 'doc', 'bank'].map(method).join('') : '')
+      : ['mob', 'doc', 'bank'].map(method).join('');
+    root.querySelector('.vm-screen').innerHTML = `
+      <p class="vm-back">‹ ${e(S.back)}</p>
+      <h5>${e(S.title)}</h5>
+      ${banner ? `<div class="vm-b"><b>${glue(banner[0])}</b><p>${glue(banner[1])}</p></div>` : ''}
+      <p class="vm-ch">${e(S.choose)}</p>${list}
+      ${s.chip === 'ok' ? '' : `<p class="vm-help">${e(S.help)}</p><span class="vm-write">${e(S.write)}</span>`}`;
+    const more = root.querySelector('.vm-more');
+    if (more) more.onclick = () => { open = !open; render(); };
+  };
+  root.querySelectorAll('[data-i]').forEach((b) => b.addEventListener('click', () => {
+    cur = +b.dataset.i; open = false;
+    root.querySelectorAll('[data-i]').forEach((x) => x.setAttribute('aria-selected', x === b));
+    render();
+  }));
+  root.querySelectorAll('[data-v]').forEach((b) => b.addEventListener('click', () => {
+    ver = b.dataset.v;
+    root.querySelectorAll('[data-v]').forEach((x) => x.setAttribute('aria-checked', x === b));
+    render();
+  }));
+  root.querySelector('.vm-list').addEventListener('keydown', (ev) => {
+    if (!['ArrowDown', 'ArrowUp'].includes(ev.key)) return;
+    ev.preventDefault();
+    const n = (cur + (ev.key === 'ArrowDown' ? 1 : -1) + D.states.length) % D.states.length;
+    const b = root.querySelector(`[data-i="${n}"]`); b.click(); b.focus();
+  });
+  render();
+})();
