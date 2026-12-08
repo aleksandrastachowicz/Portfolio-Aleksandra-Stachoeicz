@@ -2,7 +2,7 @@ import { esc } from '../i18n.mjs';
 
 // Graphics gallery: three chapters (drawing, drawing → AI, collages), each with its own colour zone.
 const DRAW = ['rd29', 'd89', 'rd24', 'od48c', 'd98', 'o24c1', 'rd25', 'd104', 'od80cc', 'o41c2', 'rd26', 'd108', 'od38c1', 'rd30', 'd116', 'rd31', 'o51k4', 'd123', 'rd23', 'o41c4', 'd128', 'rd28', 'od75c', 'd130', 'rd22', 'd134', 'rd27', 'd135', 'd138'];
-const PAIRS = [['rd25', 'nb25'], ['od106', 'na2'], ['rd29', 'nb29'], ['na1'], ['rd23', 'nb23'], ['od137', 'na5'], ['nb21'], ['od48c', 'na6'], ['rd24', 'nb24'], ['od120', 'na4'], ['rd28', 'nb28'], ['od75c', 'na7'], ['rd26', 'nb26'], ['od38c1', 'na8'], ['rd30', 'nb30'], ['od41c3', 'pa3'], ['rd31', 'nb31'], ['od80cc', 'pa10'], [null, 'na3']];
+const PAIRS = [['rd25', 'nb25'], ['od106', 'na2'], ['rd29', 'nb29'], ['na1'], ['rd23', 'nb23'], ['od137', 'na5'], ['nb21'], ['od48c', 'na6'], ['rd24', 'nb24'], ['od120', 'na4'], ['rd28', 'nb28'], ['od75c', 'na7'], ['rd26', 'nb26'], ['od38c1', 'na8'], ['rd30', 'nb30'], ['od41c3', 'pa3'], ['rd31', 'nb31'], ['od80cc', 'pa10']];
 const AR = { na1: '528/1000', na2: '646/1000', na3: '674/1000', na4: '598/1000', na5: '778/1000', na6: '778/1000', na7: '778/1000', na8: '778/1000', pa3: '778/1000', pa10: '778/1000', nb21: '727/1300', nb23: '727/1300', nb24: '727/1300', nb25: '727/1300', nb26: '727/1300', nb28: '727/1300', nb29: '727/1300', nb30: '727/1300', nb31: '727/1300' };
 // her Instagram grid order, oldest first
 const COLL = ['i94', 'c74', 'i89', 'k86', 'k81', 'k76', 'i73', 'i69', 'k63', 'i62', 'i60', 'c65', 'k54', 'c53', 'k49', 'i48', 'i47', 'i45', 'i43', 'k40', 'c57', 'i37', 'c86', 'c62', 'k18', 'k17', 'i16', 'k15'];
@@ -49,7 +49,7 @@ export function graphicsPage({ lang, project, next, nextHref }) {
       ${PAIRS.map(([d, a], i) => d === null ? `
       <div class="gx-pair" data-reveal><div class="gx-morph solo" style="aspect-ratio:${AR[a]}"><img class="gx-fallback" src="${g(a + '.webp')}" alt="" loading="lazy"></div></div>` : `
       <div class="gx-pair" data-reveal>
-        <div class="gx-morph" data-morph style="aspect-ratio:${AR[a]}">
+        <div class="gx-morph" data-morph>
           <canvas class="gx-depth" data-depth="${g(a + '.webp')}" data-map="${g(a + '.webp')}" data-draw="${g(d + '.webp')}" role="img" aria-label="${esc(t.ch[2])}"></canvas>
           <img class="gx-fallback" src="${g(d + '.webp')}" alt="" loading="lazy">
           <input type="range" min="0" max="100" value="0" aria-label="${esc(t.slider)}">

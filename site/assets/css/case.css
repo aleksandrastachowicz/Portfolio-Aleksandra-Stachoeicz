@@ -235,3 +235,11 @@
 .gx-desk{height:clamp(560px,56vw,820px)}
 .gx-paper{width:clamp(120px,12vw,190px)}
 .gx-desk{height:clamp(760px,82vw,1240px)}
+
+/* drawing → AI: a calm, even grid, three per row */
+.gx-pairs{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(20px,3vw,48px);row-gap:clamp(20px,3vw,48px);align-items:start;padding-bottom:clamp(96px,10vw,160px)}
+.gx-pair,.gx-pair:nth-child(even){margin-top:0;justify-content:stretch}
+.gx-pair:last-child:nth-child(odd){grid-column:auto}
+.gx-pairs .gx-morph{width:100%;aspect-ratio:3/5}
+@media (max-width:820px){.gx-pairs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.gx-pairs{grid-template-columns:1fr}}
