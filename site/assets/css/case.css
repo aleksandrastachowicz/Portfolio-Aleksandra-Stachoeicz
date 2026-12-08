@@ -387,3 +387,10 @@
 .zfin-c figcaption{font:600 1rem var(--font-body,Inter),sans-serif}
 @media (max-width:640px){.zgrid{grid-template-columns:1fr 1fr}.zs{grid-template-columns:repeat(4,1fr)}}
 .zl-sketch{width:22%}
+/* Zachmurzenie on the shared case grid */
+.zach .cs{padding-top:clamp(120px,13vw,200px)}
+.zach .zroad{padding-left:var(--gutter);padding-right:var(--gutter)}
+.zach .zroad-l{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:1100px){.zach .zroad-l{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.zach .zroad-l{grid-template-columns:1fr 1fr}}
+.zach .zroad-l{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}

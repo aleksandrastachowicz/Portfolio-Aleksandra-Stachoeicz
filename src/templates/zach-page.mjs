@@ -156,13 +156,14 @@ export function zachPage({ lang, project, next, nextHref }) {
     <p class="cs-lead" data-reveal>${esc(L.lead)}</p>
     <dl class="cs-meta" data-reveal>${L.meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
   </section>`;
-  const phase = (i, title) => `<h2 class="zph" id="faza-${i}"><span>${String(i + 1).padStart(2, '0')}</span>${esc(title)}</h2>`;
+  const open = (i, title) => `<section class="cs cs-wide" id="faza-${i}"><h2 class="cs-label">${esc(title)}</h2><div class="cs-body">`;
+  const close = '</div></section>';
   const block = (t, txt, extra = '') => `<div class="zb"><h3 class="cs-h3" data-reveal>${esc(t)}</h3><p class="cs-text" data-reveal>${esc(txt)}</p>${extra}</div>`;
 
   const road = `
-  <section class="zroad"><h2 class="cs-h3">${esc(L.road)}</h2>
+  <section class="cs cs-wide zroad"><h2 class="cs-label">${esc(L.road)}</h2><div class="cs-body">
     <ol class="zroad-l">${L.phases.map(([t, items], i) => `<li class="zroad-c${i % 2 ? ' b' : ''}" data-reveal><a href="#faza-${i}"><b>${esc(t)}</b><ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></a></li>`).join('')}</ol>
-  </section>`;
+  </div></section>`;
 
   const map = `<figure class="zmap" data-reveal><figcaption>${esc(L.mapTitle)}</figcaption><div class="zmap-g">${L.stake.map(([t, d], i) => `<div class="zmap-c${(i === 1 || i === 2 || i === 5) ? ' b' : ''} s${i}"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('')}<p class="zmap-m">${esc(L.mapCenter)}</p></div></figure>`;
 
@@ -182,32 +183,32 @@ export function zachPage({ lang, project, next, nextHref }) {
 
   const photos = ['photo-red1', 'photo-mix1', 'photo-blue1'];
   const phases = `
-  <section class="zphase">${phase(0, L.empathy)}
+  ${open(0, L.empathy)}
     ${block(L.deskT, L.desk, map)}
     ${block(L.interviewT, L.interview)}
     ${block(L.insightsT, L.insights, `<div class="zq">${L.conclusions.map((w, i) => `<span class="zq-w" style="--i:${i}">${esc(w)}</span>`).join('')}</div>`)}
-  </section>
-  <section class="zphase">${phase(1, L.define)}
+  ${close}
+  ${open(1, L.define)}
     ${block(L.needsT, L.needs)}${block(L.vpcT, L.vpc)}${block(L.envT, L.env)}
-  </section>
-  <section class="zphase">${phase(2, L.ideate)}
+  ${close}
+  ${open(2, L.ideate)}
     ${block(L.solT, L.sol)}${block(L.symT, L.sym)}
     ${block(L.ctxT, L.ctx, `<div class="zr-wrap">${radar}</div>`)}
-  </section>
-  <section class="zphase">${phase(3, L.proto)}
+  ${close}
+  ${open(3, L.proto)}
     ${block(L.surveyT, L.survey, `<div class="zst">${L.stats.map(([n, t]) => `<div class="zst-c" data-reveal><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join('')}</div>`)}
     ${block(L.assocT, L.assoc, `<p class="ze" data-reveal><span>${esc(L.eq[0])}</span><i>+</i><span>${esc(L.eq[1])}</span><i>=</i><b>${esc(L.eq[2])}</b></p>`)}
     ${block(L.designT, L.design, `<div class="zs">${sketches.filter((_, i) => i % 3 === 0).map((s, i) => `<img src="${s}" alt="" loading="lazy" decoding="async" style="--c:${['#FF1E3C', '#9B3BFF', '#2F6BFF'][i % 3]}">`).join('')}</div><p class="cs-hint">${esc(L.process)}</p><div class="zfin" data-reveal><p class="zfin-k">${esc(L.result)}</p><div class="zfin-c">${CLOUDS.map((c) => `<figure class="neon n-${c.n}">${cloudSvg(c)}<figcaption>${esc(L.names[c.n])}</figcaption></figure>`).join('')}</div></div>`)}
-  </section>
-  <section class="zphase">${phase(4, L.impl)}
+  ${close}
+  ${open(4, L.impl)}
     ${block(L.commsT, L.comms, `<div class="zgrid">${photos.map((p) => `<img src="${img(p)}" alt="" loading="lazy" decoding="async">`).join('')}</div><div class="zgrid">${['screen', 'poster-tee', 'two-shirts'].map((f) => `<img src="${img(f)}" alt="" loading="lazy" decoding="async">`).join('')}</div>`)}
     ${block(L.promoT, L.promo, `<div class="zg"><img src="${img('ig-grid')}" alt="Instagram @projektzachmurzenie" loading="lazy" decoding="async"></div>`)}
     ${block(L.filtersT, L.filters, `<div class="zf">${['filter-red', 'filter-violet', 'filter-blue'].map((f) => `<span class="zf-ph"><img src="${img(f)}" alt="" loading="lazy" decoding="async"></span>`).join('')}</div>`)}
     ${block(L.evalT, L.evalx)}
-  </section>
-  <section class="zphase zsum"><h2 class="zph"><span>✦</span>${esc(L.summary)}</h2>
+  ${close}
+  <section class="cs zsum"><h2 class="cs-label">${esc(L.summary)}</h2><div class="cs-body">
     <p class="cs-statement" data-reveal>${esc(L.sum)}</p><p class="zn-note">${esc(L.note)}</p>
-  </section>`;
+  </div></section>`;
 
   return `
 ${loader}
