@@ -426,3 +426,16 @@
   });
   render();
 })();
+
+// Siepomaga: Everyday Expenses box states + one-file rule
+(() => {
+  document.querySelectorAll('[data-pb]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-pb]').forEach((x) => { const on = x === b; x.setAttribute('aria-checked', on); x.setAttribute('aria-selected', on); });
+    document.querySelectorAll('[data-ps]').forEach((s) => { s.hidden = s.dataset.ps !== b.dataset.pb; });
+  }));
+  const pf = document.querySelector('[data-pf]');
+  if (!pf) return;
+  const rm = pf.querySelector('.pc-rm'), reset = pf.querySelector('.pc-reset'), f2 = pf.querySelector('[data-f="1"]');
+  rm.addEventListener('click', () => { f2.classList.add('gone'); pf.classList.add('unlocked'); reset.hidden = false; reset.focus(); });
+  reset.addEventListener('click', () => { f2.classList.remove('gone'); pf.classList.remove('unlocked'); reset.hidden = true; rm.focus(); });
+})();

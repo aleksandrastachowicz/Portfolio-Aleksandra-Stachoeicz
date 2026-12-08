@@ -93,14 +93,6 @@
             [
               "t05",
               "Pracownik na górze"
-            ],
-            [
-              "t07",
-              "Zdjęcie dokumentu"
-            ],
-            [
-              "t08",
-              "Zweryfikowana"
             ]
           ]
         },
@@ -112,16 +104,8 @@
               "Numer Mocodawcy"
             ],
             [
-              "m01",
-              "Prośba z linku"
-            ],
-            [
               "m05",
               "Oświadczenie"
-            ],
-            [
-              "m07",
-              "Odbiorca środków"
             ],
             [
               "m08",
@@ -235,7 +219,7 @@
     "messages": {
       "label": "Komunikaty",
       "title": "Każdy wynik weryfikacji ma swój komunikat",
-      "text": "Weryfikacja tożsamości kończy się na siedem sposobów: sukcesem, nieudaną próbą, zbyt długim czekaniem albo odmową po sprawdzeniu ręcznym. Dla każdej sytuacji rozpisałam, co osoba widzi na pulpicie, na ekranie weryfikacji i w powiadomieniu, i napisałam te komunikaty od nowa.",
+      "text": "Weryfikacja tożsamości może skończyć się sukcesem, nieudaną próbą albo zbyt długim czekaniem. Dla każdej sytuacji rozpisałam, co osoba widzi na pulpicie, na ekranie weryfikacji i w powiadomieniu, i napisałam te komunikaty od nowa. Poniżej wycinek.",
       "pick": "Wybierz sytuację",
       "now": "Teraz",
       "before": "Wcześniej",
@@ -373,66 +357,6 @@
             "Ponownie nie udało się zweryfikować Twojej tożsamości. Skontaktujemy się z Tobą, aby Ci pomóc. Możesz też skorzystać z innej metody weryfikacji."
           ],
           "tap": "Weryfikacja przez pracowników wychodzi na górę, pozostałe metody chowają się pod rozwinięciem."
-        },
-        {
-          "name": "15 minut bez wyniku, kolejna próba",
-          "tag": "po co najmniej dwóch",
-          "chip": "again",
-          "staff": true,
-          "banner": [
-            "Twoja weryfikacja trwa zbyt długo",
-            "Wciąż czekamy na wynik weryfikacji. Spróbuj ponownie zweryfikować swoją tożsamość."
-          ],
-          "old_banner": [
-            "Podczas weryfikacji tożsamości wystąpił błąd",
-            "Wciąż czekamy na wynik weryfikacji. Spróbuj ponownie zweryfikować swoją tożsamość."
-          ],
-          "notif": [
-            "x",
-            "Twoja weryfikacja trwa zbyt długo",
-            "Wciąż czekamy na wynik weryfikacji. Spróbuj ponownie zweryfikować tożsamość lub skorzystaj z innej metody."
-          ],
-          "old_notif": [
-            "x",
-            "Spróbuj jeszcze raz",
-            "Nadal nie zweryfikowaliśmy Twojej tożsamości. Spróbuj ponownie. Możesz skorzystać z dowolnej metody weryfikacji."
-          ],
-          "tap": "Weryfikacja przez pracowników zostaje na górze."
-        },
-        {
-          "name": "Weryfikacja trwa",
-          "tag": "przed upływem 15 minut",
-          "chip": "wait",
-          "staff": false,
-          "banner": [
-            "Trwa weryfikacja Twojej tożsamości",
-            "Zwykle zajmuje to do 15 minut. Powiadomimy Cię, gdy status weryfikacji się zmieni."
-          ],
-          "old_banner": [
-            "Trwa weryfikacja Twoich danych",
-            "Zwykle zajmuje to do 15 minut. Powiadomimy Cię, gdy status weryfikacji się zmieni."
-          ],
-          "notif": null,
-          "old_notif": null,
-          "tap": "Bez powiadomienia. Osoba wie, ile może potrwać czekanie."
-        },
-        {
-          "name": "Nieudana weryfikacja ręczna",
-          "tag": "decyzja w panelu admina",
-          "chip": "again",
-          "staff": true,
-          "banner": [
-            "Weryfikacja ponownie się nie powiodła",
-            "Spróbuj jeszcze raz. Możesz skorzystać także z innej metody weryfikacji."
-          ],
-          "old_banner": null,
-          "notif": [
-            "x",
-            "Ponownie nie udało się zweryfikować Twojej tożsamości",
-            "Spróbuj jeszcze raz. Możesz skorzystać także z innej metody weryfikacji."
-          ],
-          "old_notif": null,
-          "tap": "Kliknięcie otwiera ekran weryfikacji z komunikatem o nieudanej próbie."
         }
       ],
       "rules_label": "Zasady",
@@ -459,23 +383,107 @@
             "Loguje się automatycznie i trafia prosto na ekran z metodami weryfikacji."
           ],
           [
-            "Ma konto, ale niezalogowana",
-            "Najpierw ekran logowania, potem metody weryfikacji."
-          ],
-          [
             "Bez aplikacji, pierwszy raz",
             "Weryfikuje numer telefonu kodem z SMS-a i dopiero wtedy przechodzi dalej."
           ],
           [
             "Link sprzed ponad 24 godzin albo tożsamość już zweryfikowana",
             "Link traci ważność, a ekran mówi to wprost: „Ten link stracił ważność”."
-          ],
-          [
-            "Coś nie działa",
-            "„Napisz do nas” otwiera krótki formularz. Odpowiedź przychodzi na adres mailowy z konta."
           ]
         ]
       }
+    },
+    "pcw": {
+      "label": "Codzienne Wydatki",
+      "title": "Jeden box, każdy stan programu",
+      "text": "Codzienne Wydatki mają kilka stanów: od zaproszenia, przez rozpatrywany wniosek, po odrzucenie albo brak warunków do złożenia wniosku. Każdy z nich zaprojektowałam jako ten sam box na pulpicie, który zawsze mówi, co można zrobić dalej. Poniżej wycinek.",
+      "boxLabel": "Box na pulpicie",
+      "title2": "Program Codzienne Wydatki",
+      "box": [
+        {
+          "name": "Zaproszenie",
+          "chip": null,
+          "head": "Dołącz do Programu Codzienne Wydatki",
+          "text": "Nawet 5000 złotych miesięcznie na pokrycie podstawowych wydatków związanych z życiem codziennym, np. prąd, ogrzewanie, żywność, odzież.",
+          "btn": "Dołącz do programu",
+          "warn": null,
+          "off": false
+        },
+        {
+          "name": "Wniosek przesłany",
+          "chip": [
+            "wait",
+            "Wniosek przesłany"
+          ],
+          "head": null,
+          "text": "Czekamy na decyzję. Damy znać w powiadomieniu.",
+          "btn": null,
+          "warn": null,
+          "off": false
+        },
+        {
+          "name": "Wniosek odrzucony",
+          "chip": [
+            "no",
+            "Wniosek odrzucony"
+          ],
+          "head": null,
+          "text": "Zobacz powód odrzucenia",
+          "btn": "Wnioskuj ponownie",
+          "warn": null,
+          "off": false,
+          "note": "Osoba, której wniosek odrzucono, zawsze może złożyć go ponownie."
+        },
+        {
+          "name": "Brak zweryfikowanego konta",
+          "chip": null,
+          "head": "Dołącz do Programu Codzienne Wydatki",
+          "text": "Nawet 5000 złotych miesięcznie na pokrycie podstawowych wydatków związanych z życiem codziennym.",
+          "btn": "Dokończ weryfikację",
+          "warn": "Zweryfikuj numer konta bankowego, aby złożyć wniosek.",
+          "off": true,
+          "note": "Przycisk programu jest wyłączony, a obok od razu jest droga do odblokowania."
+        }
+      ],
+      "fileLabel": "Jeden dokument naraz",
+      "fileText": "W programie każdy wydatek rozlicza się osobno. Gdy załączone są dwa pliki, opcja Codziennych Wydatków się blokuje i mówi dlaczego. Usuń jeden plik, żeby ją odblokować.",
+      "files": [
+        "paragon-1.jpg",
+        "paragon-2.jpg"
+      ],
+      "remove": "Usuń",
+      "opt": [
+        "Program Codzienne Wydatki",
+        "Prześlij paragon, rachunek lub fakturę za wydatki niemedyczne. W tym miesiącu pozostało Ci do wykorzystania: 1800 zł."
+      ],
+      "lock": "W Programie możesz dodać tylko jeden plik.",
+      "reset": "Przywróć plik",
+      "histLabel": "Historia i powiadomienia",
+      "hist": [
+        [
+          "ok",
+          "Rozliczono",
+          "Saldo: Subkonto",
+          "−250 zł"
+        ],
+        [
+          "wait",
+          "Trwa weryfikacja",
+          "",
+          ""
+        ],
+        [
+          "no",
+          "Odrzucono",
+          "Komentarz: duplikat faktury",
+          ""
+        ]
+      ],
+      "doc": "Dokument w Programie Codzienne Wydatki",
+      "notif": [
+        "Codzienne Wydatki: Nie mogliśmy rozliczyć wydatku",
+        "Zobacz dlaczego."
+      ]
     }
   },
   "en": {
@@ -562,14 +570,6 @@
             [
               "t05",
               "Employee on top"
-            ],
-            [
-              "t07",
-              "Document photo"
-            ],
-            [
-              "t08",
-              "Verified"
             ]
           ]
         },
@@ -581,16 +581,8 @@
               "Grantor's number"
             ],
             [
-              "m01",
-              "Request from a link"
-            ],
-            [
               "m05",
               "Statement"
-            ],
-            [
-              "m07",
-              "Fund recipient"
             ],
             [
               "m08",
@@ -704,7 +696,7 @@
     "messages": {
       "label": "Messages",
       "title": "Every verification outcome has its own message",
-      "text": "Identity verification can end in seven ways: success, a failed attempt, waiting too long, or a rejection after a manual check. For each one I mapped what the person sees on the dashboard, on the verification screen and in the notification, and rewrote the messages.",
+      "text": "Identity verification can end in success, a failed attempt or a wait that runs too long. For each situation I mapped what the person sees on the dashboard, on the verification screen and in the notification, and rewrote the messages. Below is an excerpt.",
       "pick": "Pick a situation",
       "now": "Now",
       "before": "Before",
@@ -842,66 +834,6 @@
             "We couldn't verify your identity again. We'll contact you to help. You can also use another verification method."
           ],
           "tap": "Verification by staff moves to the top, the other methods fold under an expander."
-        },
-        {
-          "name": "15 minutes without a result, later attempt",
-          "tag": "after at least two",
-          "chip": "again",
-          "staff": true,
-          "banner": [
-            "Your verification is taking too long",
-            "We're still waiting for the result. Try verifying your identity again."
-          ],
-          "old_banner": [
-            "An error occurred during identity verification",
-            "We're still waiting for the result. Try verifying your identity again."
-          ],
-          "notif": [
-            "x",
-            "Your verification is taking too long",
-            "We're still waiting for the result. Try verifying again or use another method."
-          ],
-          "old_notif": [
-            "x",
-            "Try again",
-            "We still haven't verified your identity. Try again. You can use any verification method."
-          ],
-          "tap": "Verification by staff stays on top."
-        },
-        {
-          "name": "Verification in progress",
-          "tag": "under 15 minutes",
-          "chip": "wait",
-          "staff": false,
-          "banner": [
-            "Your identity is being verified",
-            "It usually takes up to 15 minutes. We'll let you know when the status changes."
-          ],
-          "old_banner": [
-            "Your details are being verified",
-            "It usually takes up to 15 minutes. We'll let you know when the status changes."
-          ],
-          "notif": null,
-          "old_notif": null,
-          "tap": "No notification. The person knows how long the wait can be."
-        },
-        {
-          "name": "Failed manual verification",
-          "tag": "decision in the admin panel",
-          "chip": "again",
-          "staff": true,
-          "banner": [
-            "Verification failed again",
-            "Try again. You can also use another verification method."
-          ],
-          "old_banner": null,
-          "notif": [
-            "x",
-            "We couldn't verify your identity again",
-            "Try again. You can also use another verification method."
-          ],
-          "old_notif": null,
-          "tap": "Tapping it opens the verification screen with the failed-attempt message."
         }
       ],
       "rules_label": "Rules",
@@ -928,23 +860,107 @@
             "Signs in automatically and lands straight on the verification methods."
           ],
           [
-            "Has an account but is logged out",
-            "Login screen first, then the verification methods."
-          ],
-          [
             "No app, first time",
             "Confirms the phone number with a text-message code, then moves on."
           ],
           [
             "Link older than 24 hours or identity already verified",
             "The link expires and the screen says so plainly: “This link has expired”."
-          ],
-          [
-            "Something doesn't work",
-            "“Write to us” opens a short form. The reply goes to the email address on the account."
           ]
         ]
       }
+    },
+    "pcw": {
+      "label": "Everyday Expenses",
+      "title": "One box for every programme state",
+      "text": "Everyday Expenses has several states: an invitation, an application under review, a rejection, or missing conditions to apply. I designed each one as the same dashboard box that always says what you can do next. Below is an excerpt.",
+      "boxLabel": "Dashboard box",
+      "title2": "Everyday Expenses Programme",
+      "box": [
+        {
+          "name": "Invitation",
+          "chip": null,
+          "head": "Join the Everyday Expenses Programme",
+          "text": "Up to 5,000 zł a month for basic everyday costs such as electricity, heating, food and clothing.",
+          "btn": "Join the programme",
+          "warn": null,
+          "off": false
+        },
+        {
+          "name": "Application sent",
+          "chip": [
+            "wait",
+            "Application sent"
+          ],
+          "head": null,
+          "text": "We're waiting for a decision. We'll let you know in a notification.",
+          "btn": null,
+          "warn": null,
+          "off": false
+        },
+        {
+          "name": "Application rejected",
+          "chip": [
+            "no",
+            "Application rejected"
+          ],
+          "head": null,
+          "text": "See why it was rejected",
+          "btn": "Apply again",
+          "warn": null,
+          "off": false,
+          "note": "Someone whose application was rejected can always apply again."
+        },
+        {
+          "name": "No verified account",
+          "chip": null,
+          "head": "Join the Everyday Expenses Programme",
+          "text": "Up to 5,000 zł a month for basic everyday costs.",
+          "btn": "Finish verification",
+          "warn": "Verify your bank account number to apply.",
+          "off": true,
+          "note": "The programme button is disabled, and the way to unlock it sits right next to it."
+        }
+      ],
+      "fileLabel": "One document at a time",
+      "fileText": "In the programme each expense is settled separately. With two files attached, the Everyday Expenses option locks and says why. Remove one file to unlock it.",
+      "files": [
+        "receipt-1.jpg",
+        "receipt-2.jpg"
+      ],
+      "remove": "Remove",
+      "opt": [
+        "Everyday Expenses Programme",
+        "Send a receipt, bill or invoice for non-medical costs. This month you have 1,800 zł left."
+      ],
+      "lock": "In the programme you can add only one file.",
+      "reset": "Bring the file back",
+      "histLabel": "History and notifications",
+      "hist": [
+        [
+          "ok",
+          "Settled",
+          "Balance: Sub-account",
+          "−250 zł"
+        ],
+        [
+          "wait",
+          "Being verified",
+          "",
+          ""
+        ],
+        [
+          "no",
+          "Rejected",
+          "Comment: duplicate invoice",
+          ""
+        ]
+      ],
+      "doc": "Document in the Everyday Expenses Programme",
+      "notif": [
+        "Everyday Expenses: We couldn't settle the expense",
+        "See why."
+      ]
     }
   }
 }

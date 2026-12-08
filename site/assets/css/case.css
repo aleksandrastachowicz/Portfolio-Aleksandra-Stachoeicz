@@ -508,3 +508,42 @@
 .vm-stage{grid-template-columns:minmax(240px,1fr) minmax(0,320px);gap:32px}
 .vm.is-old .vm-n{box-shadow:inset 3px 0 0 #E5484D;padding-left:8px}
 @media (max-width:1100px){.vm{grid-template-columns:1fr}.vm-list{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}}
+
+/* Siepomaga: Everyday Expenses */
+.pc{--sg:#3E8E2F;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px);margin-top:clamp(40px,5vw,64px);align-items:start}
+.pc-col{display:grid;gap:16px;align-content:start}
+.pc-cap{margin:0;font-size:.875rem;color:var(--muted)}
+.pc-tabs{flex-wrap:wrap;border-radius:20px;margin:0}
+.pc-tabs button{font-size:.8125rem;padding:6px 12px}
+.pc-box{font-family:Inter,sans-serif;color:#0F0F0F;background:#FFF;border-radius:16px;padding:16px;display:grid;gap:10px;box-shadow:0 1px 2px rgba(15,15,15,.08),0 16px 40px -24px rgba(15,15,15,.5);animation:vmIn .35s ease}
+.pc-box p{margin:0;font-size:.8125rem;line-height:1.5;color:#3A3F45}
+.pc-h{font-size:.9375rem}
+.pc-link{color:var(--sg)!important;font-weight:600}
+.pc-btn{display:block;text-align:center;background:var(--sg);color:#FFF;border-radius:8px;padding:10px;font-size:.8125rem;font-weight:600}
+.pc-btn.dis{background:#EEF0F2;color:#8A93A0}
+.pc-warn{background:#FFF4D9;border:1px solid #F3DDA3;border-radius:6px;padding:8px 10px}
+.pc-chip{justify-self:start;font-size:.625rem;font-weight:600;letter-spacing:.02em;text-transform:uppercase;padding:2px 8px;border-radius:999px}
+.pc-chip.ok{background:#DCEBF7;color:#2C5F8A}.pc-chip.wait{background:#5D6670;color:#FFF}.pc-chip.no{background:#FDE4E4;color:#D12C2C}
+.pc-slot{display:grid;gap:12px}
+.pc-file{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;border:1px solid #E6E8EB;border-radius:8px;padding:8px 10px;transition:opacity .25s,translate .25s}
+.pc-file b{font-size:.8125rem;font-weight:600}
+.pc-ic{width:28px;height:28px;border-radius:6px;background:#EEF0F2}
+.pc-file.gone{display:none}
+.pc-rm{all:unset;cursor:pointer;font-size:.75rem;font-weight:600;color:#D12C2C;padding:4px 6px;border-radius:4px}
+.pc-rm:focus-visible,.pc-reset:focus-visible{outline:2px solid #F60D78}
+.pc-opt{display:grid;grid-template-columns:20px 1fr;gap:10px;margin-top:6px;opacity:.5;transition:opacity .25s}
+.pc-opt b{font-size:.8125rem}
+.pc-radio{width:18px;height:18px;border-radius:50%;border:2px solid #C7CCD1;transition:border-color .25s}
+.pc-lock{margin-top:8px!important;background:#EEF0F2;border-radius:6px;padding:8px 10px}
+.unlocked .pc-opt{opacity:1}.unlocked .pc-radio{border-color:var(--sg)}.unlocked .pc-lock{display:none}
+.pc-reset{all:unset;cursor:pointer;justify-self:start;font-size:.875rem;color:#F60D78;font-weight:500}
+.pc-hist{gap:0;padding:4px 16px}
+.pc-row{display:grid;gap:6px;padding:12px 0;border-bottom:1px solid #EEF0F2}
+.pc-row:last-child{border:0}
+.pc-row b{font-size:.8125rem;color:var(--sg)}
+.pc-row small{display:flex;justify-content:space-between;font-size:.75rem;color:#5D6670}
+.pc-row em{font-style:normal;font-weight:700;color:#0F0F0F}
+.pc-n .vm-n p{margin-top:4px}
+@media (max-width:1100px){.pc{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.pc{grid-template-columns:1fr}}
+.pc-slot[hidden],.pc-reset[hidden]{display:none}

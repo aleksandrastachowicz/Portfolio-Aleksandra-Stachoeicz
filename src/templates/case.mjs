@@ -94,6 +94,32 @@ export function casePage({ lang, project, c, next, nextHref }) {
     <p class="cs-text" data-reveal>${esc(Mg.ml.text)}</p>
     <ol class="vm-ml">${Mg.ml.paths.map(([h, p], i) => `<li data-reveal><span>${String(i + 1).padStart(2, '0')}</span><h4>${esc(h)}</h4><p>${esc(p)}</p></li>`).join('')}</ol>`, 'cs-wide') : '';
 
+  const P = L.pcw;
+  const box = (b) => `<div class="pc-box${b.off ? ' off' : ''}"><b class="pc-h">${esc(b.head || P.title2)}</b>${b.chip ? `<span class="pc-chip ${b.chip[0]}">${esc(b.chip[1])}</span>` : ''}<p${b.chip && b.chip[0] === 'no' ? ' class="pc-link"' : ''}>${esc(b.text)}</p>${b.off ? `<span class="pc-btn dis">${esc(L.pcw.box[0].btn)}</span>` : ''}${b.warn ? `<p class="pc-warn">${esc(b.warn)}</p>` : ''}${b.btn ? `<span class="pc-btn">${esc(b.btn)}</span>` : ''}</div>`;
+  const pcw = P ? sec(P.label, `<h3 class="cs-h3" data-reveal>${esc(P.title)}</h3>
+    <p class="cs-text" data-reveal>${esc(P.text)}</p>
+    <div class="pc">
+      <div class="pc-col">
+        <p class="pc-cap">${esc(P.boxLabel)}</p>
+        <div class="vm-ver pc-tabs" role="tablist">${P.box.map((b, i) => `<button type="button" role="tab" aria-checked="${i === 0}" aria-selected="${i === 0}" data-pb="${i}">${esc(b.name)}</button>`).join('')}</div>
+        <div class="pc-boxes">${P.box.map((b, i) => `<div class="pc-slot"${i ? ' hidden' : ''} data-ps="${i}">${box(b)}${b.note ? `<p class="vm-tap">${esc(b.note)}</p>` : ''}</div>`).join('')}</div>
+      </div>
+      <div class="pc-col" data-pf>
+        <p class="pc-cap">${esc(P.fileLabel)}</p>
+        <div class="pc-box pc-files">
+          ${P.files.map((f, i) => `<div class="pc-file" data-f="${i}"><span class="pc-ic"></span><b>${esc(f)}</b>${i ? `<button type="button" class="pc-rm">${esc(P.remove)}</button>` : ''}</div>`).join('')}
+          <div class="pc-opt"><span class="pc-radio"></span><div><b>${esc(P.opt[0])}</b><p>${esc(P.opt[1])}</p><p class="pc-lock">${esc(P.lock)}</p></div></div>
+        </div>
+        <p class="vm-tap">${esc(P.fileText)}</p>
+        <button type="button" class="pc-reset" hidden>${esc(P.reset)}</button>
+      </div>
+      <div class="pc-col">
+        <p class="pc-cap">${esc(P.histLabel)}</p>
+        <div class="pc-box pc-hist">${P.hist.map(([k, t, a, v]) => `<div class="pc-row"><span class="pc-chip ${k}">${esc(t)}</span><b>${esc(P.doc)}</b>${a ? `<small>${esc(a)}${v ? `<em>${esc(v)}</em>` : ''}</small>` : ''}</div>`).join('')}</div>
+        <div class="vm-card pc-n"><div class="vm-n x"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M7 7l6 6M13 7l-6 6"/></svg><div><b>${esc(P.notif[0])}</b><p>${esc(P.notif[1])}</p></div></div></div>
+      </div>
+    </div>`, 'cs-wide') : '';
+
   const R = L.results;
   const results = R.timeline
     ? sec(R.label, `<ol class="cs-timeline" data-timeline>${R.timeline.map(([d, t]) => `<li><span class="cs-tl-date">${esc(d)}</span><span class="cs-tl-text">${esc(t)}</span></li>`).join('')}</ol>`, 'cs-wide')
@@ -103,7 +129,7 @@ export function casePage({ lang, project, c, next, nextHref }) {
 
   return `
 <article class="case" style="--tb:${project.tileBg};--tw:${project.tileWord}">
-  ${hero}${intro}${problem}${demo}${research}${D ? '' : flow}${beforeAfter}${decisions}${messages}${results}${learn}
+  ${hero}${intro}${problem}${demo}${research}${D ? '' : flow}${beforeAfter}${decisions}${pcw}${messages}${results}${learn}
   <a class="case-next" href="${nextHref}" style="--ntb:${next.tileBg};--ntw:${next.tileWord}">
     <span class="case-next-label">${esc(L.next)}</span>
     <span class="case-next-word"${next.fit ? ' data-fit' : ''}>${esc(next.word[lang])}</span>
