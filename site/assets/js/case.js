@@ -322,16 +322,21 @@
     var order = sk.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 16);
     order.forEach(function (s) { var p = new Image(); p.src = s; });
     var close = function () { zl.classList.add('up'); document.documentElement.classList.remove('zl-on'); setTimeout(function () { zl.remove(); }, 1100); };
-    zl.querySelector('.zl-cta').addEventListener('click', close);
-    zl.querySelector('.zl-skip').addEventListener('click', close);
-    addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Enter') close(); }, { once: true });
-    var land = function () { zl.classList.add('final'); setTimeout(function () { zl.classList.add('ready'); zl.querySelector('.zl-cta').focus({ preventScroll: true }); }, 900); };
+    var done = false, lift = function () { if (done) return; done = true; close(); };
+    zl.querySelector('.zl-skip').addEventListener('click', lift);
+    // scroll, swipe, click or a key lifts the screen; it also lifts by itself a moment after landing
+    addEventListener('wheel', function (e) { if (e.deltaY > 0) lift(); }, { passive: true });
+    var ty = 0; addEventListener('touchstart', function (e) { ty = e.touches[0].clientY; }, { passive: true });
+    addEventListener('touchmove', function (e) { if (ty - e.touches[0].clientY > 20) lift(); }, { passive: true });
+    zl.addEventListener('click', lift);
+    addEventListener('keydown', function (e) { if (['ArrowDown', 'PageDown', ' ', 'Enter', 'Escape'].indexOf(e.key) > -1) lift(); });
+    var land = function () { zl.classList.add('final'); setTimeout(function () { zl.classList.add('ready'); }, 900); setTimeout(lift, 4200); };
     if (reduce) land();
     else {
       var i = 0, step = function () {
         if (i >= order.length) { img.style.opacity = 0; return land(); }
         img.src = order[i]; img.style.setProperty('--c', cols[Math.floor(i / order.length * cols.length)]);
-        i++; setTimeout(step, i < 4 ? 120 : 75);
+        i++; setTimeout(step, i < 4 ? 110 : 70);
       };
       setTimeout(step, 250);
     }
@@ -358,4 +363,12 @@
       b.addEventListener('click', function () { var on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); rad.querySelector('.zr-p.' + (b.classList.contains('asis') ? 'asis' : 'tobe')).classList.toggle('off', !on); });
     });
   }
+})();
+
+// symbol result: clouds draw themselves, names rise line by line
+(function () {
+  var f = document.querySelector('[data-fin]');
+  if (!f) return;
+  f.querySelectorAll('.tube').forEach(function (p) { try { var L = p.getTotalLength(); p.style.setProperty('--len', L); } catch (e) {} });
+  new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { f.classList.add('on'); o.disconnect(); } }, { threshold: 0.45 }).observe(f);
 })();

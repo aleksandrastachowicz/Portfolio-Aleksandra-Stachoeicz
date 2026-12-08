@@ -237,3 +237,7 @@ section{scroll-margin-top:96px}
 .intro-slot{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;width:22vw;height:26vw;overflow:visible}
 .intro-slot img{object-fit:contain;object-position:50% 50%}
 [data-theme="light"] .intro-slot img{filter:invert(1)}
+/* Zachmurzenie tile: night background so the neon reads, clouds a touch smaller */
+.kind-clouds{background:linear-gradient(125deg,#4a0012 0%,#24093a 50%,#0a1650 100%)!important}
+.kind-clouds .cloud{width:26%}.kind-clouds .k2{width:24%}
+.kind-clouds .k1{left:6%}.kind-clouds .k3{left:68%}
