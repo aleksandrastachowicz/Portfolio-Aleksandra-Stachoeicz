@@ -60,6 +60,8 @@ ${page === 'case' ? '<script src="/assets/js/case.js" defer></script>' : `<scrip
 <script src="/assets/js/tiles.js" defer></script>
 <script src="/assets/js/intro.js" defer></script>
 <script src="/assets/js/swirls.js" defer></script>`}
+<button type="button" class="to-top" aria-label="${lang === 'pl' ? 'Wróć na górę' : 'Back to top'}"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>(function(){var b=document.querySelector('.to-top');if(!b)return;var f=function(){b.classList.toggle('show',scrollY>innerHeight*1.2)};addEventListener('scroll',f,{passive:true});f();b.addEventListener('click',function(){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});var t=document.querySelector('.skip');});})();</script>
 </body>
 </html>
 `;
