@@ -200,7 +200,7 @@ export function zachPage({ lang, project, next, nextHref }) {
   ${open(3, L.proto)}
     ${block(L.surveyT, L.survey, `<div class="zst">${L.stats.map(([n, t]) => `<div class="zst-c" data-reveal><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join('')}</div>`)}
     ${block(L.assocT, L.assoc, `<p class="ze" data-reveal><span>${esc(L.eq[0])}</span><i>+</i><span>${esc(L.eq[1])}</span><i>=</i><b>${esc(L.eq[2])}</b></p>`)}
-    ${block(L.designT, L.design, `<div class="zs">${sketches.map((s, i) => `<img src="${s}" alt="" loading="lazy" decoding="async" style="--c:${['#FF1E3C', '#9B3BFF', '#2F6BFF'][i % 3]}">`).join('')}</div><p class="cs-hint">${esc(L.process)}</p><div class="zfin" data-fin><p class="zfin-k"><span>${esc(L.result)}</span></p><div class="zfin-c">${CLOUDS.map((c) => `<figure class="neon n-${c.n}">${cloudSvg(c)}<figcaption><span>${esc(L.names[c.n])}</span></figcaption></figure>`).join('')}</div></div>`)}
+    ${block(L.designT, L.design, `<div class="zs">${sketches.map((s, i) => `<img src="${s}" alt="" loading="lazy" decoding="async" style="--c:${['#FF1E3C', '#9B3BFF', '#2F6BFF'][i % 3]}">`).join('')}</div><p class="cs-hint">${esc(L.process)}</p><div class="zfin" data-fin aria-label="${esc(L.result)}"><div class="zfin-c">${CLOUDS.map((c) => `<figure class="neon n-${c.n}">${cloudSvg(c)}<figcaption><span>${esc(L.names[c.n])}</span></figcaption></figure>`).join('')}</div></div>`)}
   ${close}
   ${open(4, L.impl)}
     ${block(L.commsT, L.comms, `<div class="zgrid">${photos.map((p) => `<img src="${img(p)}" alt="" loading="lazy" decoding="async">`).join('')}</div><div class="zgrid">${['screen', 'poster-tee', 'shirt'].map((f) => `<img src="${img(f)}" alt="" loading="lazy" decoding="async">`).join('')}</div>`)}
