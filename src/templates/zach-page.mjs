@@ -44,7 +44,7 @@ const T = {
     survey: 'Ankieta jakościowa', surveyText: 'Ponad połowa badanych sama doświadczyła zaburzeń nastroju albo ma kogoś takiego w bliskim otoczeniu. Chcą pomóc, ale nie wiedzą jak, a sama rozmowa budzi w nich stres i niepokój.',
     symbol: 'Symbol', eq: ['pogoda', 'obłe kształty', 'chmura'], symbolText: 'Symbol miał być niestygmatyzujący, nienarzucający się i użyteczny. Pogoda to coś, o czym każdy umie rozmawiać, a obłe kształty są łagodne. Tak powstała chmura.',
     process: 'Szkice z procesu. Najedź, żeby je podświetlić.',
-    name: 'Nazwa', nameOld: 'Rozchmurz się', nameNew: 'Zachmurzenie', nameText: 'Nazwa odwraca często powtarzane „rozchmurz się”, które nie pomaga i bagatelizuje zaburzenia nastroju.',
+    name: 'Nazwa', nameOld: 'Rozchmurz się', nameNew: 'Zachmurzenie', nameText: 'Każdy ma czasem swoje zachmurzenie. Nazwa mówi o nastroju tak, jak mówimy o pogodzie: zwyczajnie i bez oceniania.',
     slogan: 'Wznieś się ponad swoje chmury', sloganText: 'Hasło nie mówi, że trzeba pozbyć się chmur. Chodzi o to, żeby je zauważyć i zaakceptować, a rozmowa pomaga spojrzeć na nie z góry.',
     campaign: 'Kampania', campaignText: 'Na profilu @projektzachmurzenie pierwsze osoby opowiadały o swoich doświadczeniach, a posty z merytorycznym wsparciem tłumaczyły, czym są zaburzenia afektywne. Do tego film i sesja zdjęciowa w czerwieni i błękicie.',
     filters: 'Filtry na Instagramie', filtersText: 'Trzy filtry, po jednym na nastrój. Chmura świeci nad głową w kolorze emocji, więc o nastroju można powiedzieć bez słów.',
@@ -67,7 +67,7 @@ const T = {
     survey: 'Qualitative survey', surveyText: 'More than half of the respondents had experienced a mood disorder or had someone close who had. They want to help but do not know how, and the conversation itself makes them stressed and anxious.',
     symbol: 'Symbol', eq: ['weather', 'soft shapes', 'cloud'], symbolText: 'The symbol had to be non-stigmatising, unobtrusive and useful. Weather is something everyone can talk about, and soft rounded shapes feel gentle. That is how the cloud came about.',
     process: 'Sketches from the process. Hover to light them up.',
-    name: 'Name', nameOld: 'Rozchmurz się', nameNew: 'Zachmurzenie', nameText: 'The name turns around the common Polish “rozchmurz się” (cheer up, literally “uncloud yourself”), which does not help and belittles mood disorders.',
+    name: 'Name', nameOld: 'Rozchmurz się', nameNew: 'Zachmurzenie', nameText: 'Everyone has their own overcast days sometimes. The name talks about mood the way we talk about the weather: plainly and without judgement.',
     slogan: 'Rise above your clouds', sloganText: 'The slogan does not say you have to get rid of your clouds. It is about noticing and accepting them, and talking helps you see them from above.',
     campaign: 'Campaign', campaignText: 'On the @projektzachmurzenie profile the first people shared their experiences, and posts with expert support explained what affective disorders are. Plus a film and a photo shoot in red and blue.',
     filters: 'Instagram filters', filtersText: 'Three filters, one per mood. A cloud glows above your head in the colour of the emotion, so you can share your mood without words.',
@@ -139,7 +139,7 @@ export function zachPage({ lang, project, next, nextHref }) {
     <p class="cs-hint">${esc(L.process)}</p>`, 'cs-wide');
 
   const name = sec(L.name, `
-    <p class="zn" data-reveal><s>${esc(L.nameOld)}</s> <span>${esc(L.nameNew)}</span></p>
+    <p class="zn" data-reveal><span>${esc(L.nameNew)}</span></p>
     <p class="cs-text" data-reveal>${esc(L.nameText)}</p>
     <p class="zsl" data-reveal>„${esc(L.slogan)}”</p>
     <p class="cs-text" data-reveal>${esc(L.sloganText)}</p>`);
