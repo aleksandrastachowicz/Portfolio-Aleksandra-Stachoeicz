@@ -25,6 +25,7 @@ export function layout({ lang, dict, title, description, path, altPath, body, co
 <link rel="stylesheet" href="/assets/css/base.css">
 <link rel="stylesheet" href="/assets/css/work.css">${page === 'case' ? '\n<link rel="stylesheet" href="/assets/css/case.css">' : ''}
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script>try{history.scrollRestoration="manual"}catch(e){}if(!location.hash)scrollTo(0,0);addEventListener("pageshow",function(e){if(e.persisted&&!location.hash)scrollTo(0,0)});</script>
 </head>
 <body>
 <a class="skip" href="#main">${T('nav.skip')}</a>
