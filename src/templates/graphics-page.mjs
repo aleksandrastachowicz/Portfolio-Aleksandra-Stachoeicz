@@ -1,9 +1,9 @@
 import { esc } from '../i18n.mjs';
 
 // Graphics gallery: three chapters (drawing, drawing → AI, collages), each with its own colour zone.
-const DRAW = ['d89', 'd98', 'o24c1', 'd104', 'o41c2', 'd108', 'd116', 'o51k4', 'd123', 'd128', 'o41c4', 'd130', 'd134', 'd135', 'd138'];
-const PAIRS = [['pn106', 'na2'], ['pn107a', 'na1'], ['pd137', 'na5'], ['pn48c', 'na6'], ['pd120', 'na4'], ['pn75c', 'na7'], ['pn38c1', 'na8'], ['pn41c3', 'pa3'], ['pn80cc', 'pa10'], [null, 'na3']];
-const AR = { na1: '528/1000', na2: '646/1000', na3: '674/1000', na4: '598/1000', na5: '778/1000', na6: '778/1000', na7: '778/1000', na8: '778/1000', pa3: '778/1000', pa10: '778/1000' };
+const DRAW = ['rd29', 'd89', 'rd24', 'od48c', 'd98', 'o24c1', 'rd25', 'd104', 'od80cc', 'o41c2', 'rd26', 'd108', 'od38c1', 'rd30', 'd116', 'rd31', 'o51k4', 'd123', 'rd23', 'o41c4', 'd128', 'rd28', 'od75c', 'd130', 'rd22', 'd134', 'rd27', 'd135', 'd138'];
+const PAIRS = [['rd25', 'nb25'], ['od106', 'na2'], ['rd29', 'nb29'], ['na1'], ['rd23', 'nb23'], ['od137', 'na5'], ['nb21'], ['od48c', 'na6'], ['rd24', 'nb24'], ['od120', 'na4'], ['rd28', 'nb28'], ['od75c', 'na7'], ['rd26', 'nb26'], ['od38c1', 'na8'], ['rd30', 'nb30'], ['od41c3', 'pa3'], ['rd31', 'nb31'], ['od80cc', 'pa10'], [null, 'na3']];
+const AR = { na1: '528/1000', na2: '646/1000', na3: '674/1000', na4: '598/1000', na5: '778/1000', na6: '778/1000', na7: '778/1000', na8: '778/1000', pa3: '778/1000', pa10: '778/1000', nb21: '727/1300', nb23: '727/1300', nb24: '727/1300', nb25: '727/1300', nb26: '727/1300', nb28: '727/1300', nb29: '727/1300', nb30: '727/1300', nb31: '727/1300' };
 // in the order she posted them on @st.aleksandra.collage
 const COLL = ['k15', 'i16', 'k17', 'k18', 'c62', 'c86', 'i37', 'c57', 'k40', 'i43', 'i45', 'i47', 'i48', 'k49', 'c53', 'k54', 'c65', 'i60', 'i62', 'k63', 'i69', 'i73', 'k76', 'k81', 'k86', 'i89', 'c74', 'i94'];
 const T = {
@@ -15,7 +15,7 @@ export function graphicsPage({ lang, project, next, nextHref }) {
   const t = T[lang];
   const g = (n) => `/assets/img/grafika/${n}`;
   const pos = (i) => { const a = (i * 137.5) % 360; return { x: 4 + ((i * 37) % 80), y: 4 + ((i * 53) % 70), r: Math.round(Math.sin(a) * 12) }; };
-  const head = (i, id) => `<header class="gx-head"><span class="gx-n">0${i + 1}</span><h2 class="gx-word" id="${id}" data-slide>${esc(t.ch[i])}</h2></header>`;
+  const head = (i, id) => `<header class="gx-head"><h2 class="gx-word" id="${id}" data-slide>${esc(t.ch[i])}</h2></header>`;
   return `
 <article class="gx" style="--tb:${project.tileBg};--tw:${project.tileWord}">
   <header class="gx-hero">

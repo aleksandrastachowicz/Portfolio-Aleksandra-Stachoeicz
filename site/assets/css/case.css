@@ -234,3 +234,4 @@
 .gx-track .gx-cut:nth-child(odd){translate:0 -3vh}.gx-track .gx-cut:nth-child(even){translate:0 3vh}
 .gx-desk{height:clamp(560px,56vw,820px)}
 .gx-paper{width:clamp(120px,12vw,190px)}
+.gx-desk{height:clamp(760px,82vw,1240px)}

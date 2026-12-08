@@ -12,8 +12,8 @@
     'void main(){vec4 k=texture2D(m,uv);float a=k.g;if(a<0.01){gl_FragColor=vec4(0.0);return;}' +
     'float b=k.r;vec2 d=normalize(vec2(cos(1.2+l.x),sin(1.2+l.y)));' +
     'float x=(1.0-b)*2.4+dot(uv-0.5,d)*1.1-t*0.09+n(uv*vec2(5.0,3.0)+t*0.05)*0.18;' +
-    'vec3 back=vec3(0.67,0.67,0.68);vec3 c=vec3(st(x+0.03),st(x),st(x-0.035));' +
-    'vec3 col=mix(back*0.35,vec3(1.0),c);col=mix(col,col*vec3(1.0,0.86,0.93),0.35*smoothstep(0.3,0.9,b));' +
+    'vec3 back=vec3(0.55,0.45,0.62);vec3 c=vec3(st(x+0.1),st(x+0.02),st(x-0.09));' +
+    'vec3 col=mix(back*0.3,vec3(1.0),c);col=mix(col,col*vec3(1.0,0.62,0.84),0.45);col=mix(col,col*vec3(0.75,0.85,1.0),0.4*smoothstep(0.2,0.9,b));' +
     'col+=pow(max(0.0,1.0-abs(b-0.55)*3.0),6.0)*0.25;gl_FragColor=vec4(col*a,a);}';
   function build(el) {
     var vb = el.dataset.vb.split(' ').map(Number), path = new Path2D(el.dataset.d);
@@ -24,7 +24,7 @@
     // mask: G = shape, R = bevel (distance from edge)
     var S = 2, mc = document.createElement('canvas'); mc.width = W * S / 2; mc.height = H * S / 2;
     var c2 = mc.getContext('2d'); var sc = mc.width / W;
-    var shape = function (ctx, extra) { ctx.setTransform(sc, 0, 0, sc, pad * sc, pad * sc); ctx.fill(path, 'evenodd'); ctx.lineWidth = vb[3] * 0.035 + (extra || 0); ctx.lineJoin = 'round'; ctx.stroke(path); };
+    var shape = function (ctx, extra) { ctx.setTransform(sc, 0, 0, sc, pad * sc, pad * sc); ctx.fill(path, 'evenodd'); ctx.lineWidth = vb[3] * 0.06 + (extra || 0); ctx.lineJoin = 'round'; ctx.stroke(path); };
     var A = document.createElement('canvas'); A.width = mc.width; A.height = mc.height; var a = A.getContext('2d'); a.fillStyle = a.strokeStyle = '#fff'; shape(a);
     var B = document.createElement('canvas'); B.width = mc.width; B.height = mc.height; var bb = B.getContext('2d');
     bb.filter = 'blur(' + (mc.width * 0.012).toFixed(1) + 'px)'; bb.fillStyle = bb.strokeStyle = '#fff'; shape(bb, -vb[3] * 0.012);

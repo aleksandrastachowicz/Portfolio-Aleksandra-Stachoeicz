@@ -34,7 +34,7 @@ export function work({ lang, dict, projects, variant }) {
         <span class="tile-meta" aria-hidden="true"><span>${p.num}</span><span>${esc(p.year)}</span></span>
         <span class="tile-cta" aria-hidden="true">${T('home.work.cta')} →</span>
       </span>
-      <span class="tile-caption">
+      <span class="tile-caption${p.noCaption ? ' sr-only' : ''}">
         <span class="tile-title"><strong>${esc(p.client[lang])}</strong> · ${esc(p.title[lang])}</span>
         <span class="tile-tags">${p.tags[lang].map(esc).join(' · ')}</span>
       </span>

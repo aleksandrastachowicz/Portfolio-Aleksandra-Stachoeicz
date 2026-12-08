@@ -152,22 +152,27 @@
   // Melt: the drawing dissolves top-down into the AI version with a pink dripping edge, driven by scroll
   // (or the hidden slider / arrow keys). The AI layer is displaced by its depth map, following the pointer.
   var VS = 'attribute vec2 p;varying vec2 uv;void main(){uv=p*0.5+0.5;uv.y=1.0-uv.y;gl_Position=vec4(p,0.0,1.0);}';
-  var FS = 'precision mediump float;varying vec2 uv;uniform sampler2D img,dep,drw;uniform vec2 m,sc,sd;uniform float pr,t,asp;uniform vec3 tox;' +
-    'float h(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}' +
+  var FS = 'precision highp float;varying vec2 uv;uniform sampler2D img,dep,drw;uniform vec2 m,sc,sd;uniform float pr,t,asp;uniform vec3 tox;' +
+    'float h(float i,float k){return fract(sin(i*127.1+k*311.7)*43758.5453);}' +
     'float sm(float a,float b,float k){float r=clamp(0.5+0.5*(b-a)/k,0.0,1.0);return mix(b,a,r)-k*r*(1.0-r);}' +
-    'void main(){vec4 ai=texture2D(img,(uv-0.5)*sc+0.5);vec2 du=(uv-0.5)*sd+0.5;' +
-    'float inside=step(0.0,du.x)*step(du.x,1.0)*step(0.0,du.y)*step(du.y,1.0);vec3 dr=mix(vec3(1.0),texture2D(drw,clamp(du,0.0,1.0)).rgb,inside);' +
-    'float g=smoothstep(0.0,0.3,pr);float base=pr*1.45-0.3+0.008*sin(uv.x*23.0+t);' +
-    'float D=uv.y-(base+0.035*g);float gx=0.0;const float N=11.0;float i0=floor(uv.x*N);' +
-    'for(int k=-1;k<=1;k++){float i=i0+float(k);float r1=h(vec2(i,1.3)),r2=h(vec2(i,7.1)),r3=h(vec2(i,4.9));' +
-    'float cx=(i+0.5+(r1-0.5)*0.6)/N;float rad=(0.1+0.24*r2)/N*asp;float ln=pow(r3,2.0)*0.5*g*(1.0+0.04*sin(t*0.8+i));' +
-    'float y0=base;float qy=clamp(uv.y,y0,y0+ln);vec2 v=vec2((uv.x-cx)*asp,uv.y-qy);float bulb=rad*(1.0+0.35*smoothstep(y0,y0+ln,uv.y));' +
-    'float dc=length(v)-bulb;if(dc<D){gx=(uv.x-cx)*asp/bulb;}D=sm(D,dc,0.025);}' +
-    'float e=smoothstep(-0.0025,0.0025,D);float goo=(1.0-e)*smoothstep(-0.0025,0.0025,uv.y-base+0.03);' +
-    'float body=smoothstep(-0.1,0.0,D);float rim=exp(-pow((D+0.01)*80.0,2.0));float spec=exp(-pow((gx+0.45)*4.0,2.0))*step(base+0.035*g,uv.y);' +
-    'vec3 liquid=tox*(0.5+0.5*body)+vec3(1.0)*(rim*0.35+spec*0.45);' +
-    'float ai_on=1.0-smoothstep(-0.003,0.003,uv.y-base+0.03);' +
-    'vec3 c=mix(ai.rgb,dr,e);c=mix(c,liquid,(1.0-e)*(1.0-ai_on*0.0)*smoothstep(-0.003,0.003,uv.y-base)*step(0.002,pr)*step(pr,0.998));gl_FragColor=vec4(c,1.0);}';
+    'const float N=8.0;' +
+    'float L(float i){float s=0.45+1.1*h(i,4.9);return pr*(1.15+1.0*s)-0.2-0.06*h(i,2.2)+0.012*sin(t*0.9+i*2.0);}' +
+    'float field(vec2 q){float D=q.y-(pr*1.05-0.14+0.035*sin(q.x*9.0+t*0.5)+0.02*sin(q.x*23.0-t*0.8));float i0=floor(q.x*N);' +
+    'for(int k=-1;k<=1;k++){float i=i0+float(k);float cx=(i+0.5+(h(i,1.3)-0.5)*0.5)/N;float r=(0.26+0.22*h(i,7.1))/N*asp;' +
+    'float l=L(i);float qy=clamp(q.y,-0.3,l);float bulb=r*(1.0+0.45*smoothstep(l-0.08,l,q.y));' +
+    'float dc=length(vec2((q.x-cx)*asp,q.y-qy))-bulb;D=sm(D,dc,0.03);}return D;}' +
+    'float Ls(float x){float i0=floor(x*N),acc=0.0,w=0.0;for(int k=-1;k<=1;k++){float i=i0+float(k);float cx=(i+0.5)/N;float ww=exp(-pow((x-cx)*N*1.2,2.0));acc+=L(i)*ww;w+=ww;}return acc/w;}' +
+    'vec3 under(vec2 q,float rev){vec2 du=(q-0.5)*sd+0.5;float ins=step(0.0,du.x)*step(du.x,1.0)*step(0.0,du.y)*step(du.y,1.0);' +
+    'vec3 dr=mix(vec3(1.0),texture2D(drw,clamp(du,0.0,1.0)).rgb,ins);return mix(dr,texture2D(img,(q-0.5)*sc+0.5).rgb,rev);}' +
+    'void main(){if(pr<0.001){gl_FragColor=vec4(under(uv,0.0),1.0);return;}if(pr>0.999){gl_FragColor=vec4(under(uv,1.0),1.0);return;}' +
+    'float D=field(uv);float e=0.0025;vec2 g=vec2(field(uv+vec2(e,0.0))-D,field(uv+vec2(0.0,e))-D)/e;' +
+    'float inl=1.0-smoothstep(-0.0015,0.0015,D);float depth=clamp(-D*9.0,0.0,1.0);' +
+    'vec3 n=normalize(vec3(-g*(0.9-0.75*depth),1.0));' +
+    'vec2 off=n.xy*0.045*(1.0-depth*0.7);vec3 ai=under(uv+off,1.0);' +
+    'vec3 Lg=normalize(vec3(-0.45,-0.7,0.75));float spec=pow(max(dot(reflect(-Lg,n),vec3(0.0,0.0,1.0)),0.0),28.0);' +
+    'float edge=1.0-depth;vec3 liq=mix(ai,ai*tox*1.25+tox*0.18,0.55*edge*edge)*(0.82+0.18*n.z)+vec3(1.0)*(spec*0.85+pow(edge,6.0)*0.12);' +
+    'vec3 dr=under(uv,0.0);float sh=smoothstep(0.03,0.0,D)*(1.0-inl)*0.18;' +
+    'gl_FragColor=vec4(mix(dr*(1.0-sh),liq,inl),1.0);}';
   var load = function (src) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = src; }); };
   var setup = function (cv) {
     var gl = cv.getContext('webgl');
@@ -212,7 +217,7 @@
       box.addEventListener('click', function () { prog = prog > 0.5 ? 0 : 1; input.value = prog * 100; });
       var frame = function (now) {
         if (!over) { tx = reduce ? 0 : Math.sin(now / 1700) * 0.7; ty = reduce ? 0 : Math.cos(now / 2300) * 0.5; }
-        cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06; shown += (prog - shown) * (reduce ? 1 : 0.018);
+        cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06; var dt = Math.min(0.05, (now - (frame.last || now)) / 1000); frame.last = now; shown = reduce ? prog : (prog > shown ? Math.min(prog, shown + dt / 7.0) : Math.max(prog, shown - dt / 4.0));
         if (meter) meter.style.transform = 'scaleX(' + shown.toFixed(3) + ')';
         gl.uniform2f(um, 0, 0); gl.uniform1f(up, shown); gl.uniform1f(ut, now / 1000);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -223,7 +228,22 @@
       }).observe(cv);
     }).catch(function () {});
   };
-  gx.querySelectorAll('[data-depth]').forEach(setup);
+  // browsers cap live WebGL contexts (~16): only cards near the viewport get one
+  var watch = function (cv) {
+    var live = false;
+    new IntersectionObserver(function (es) {
+      var near = es[0].isIntersecting;
+      if (near && !live) { live = true; setup(cv); }
+      else if (!near && live) {
+        live = false;
+        var gl = cv.getContext('webgl'), ext = gl && gl.getExtension('WEBGL_lose_context');
+        var fresh = cv.cloneNode(false); cv.parentElement.classList.remove('gl'); cv.replaceWith(fresh);
+        if (ext) ext.loseContext();
+        watch(fresh);
+      }
+    }, { rootMargin: '400px 0px' }).observe(cv);
+  };
+  gx.querySelectorAll('[data-depth]').forEach(watch);
 })();
 
 // Get Sh*t Done: a working prototype of the idea
@@ -277,7 +297,7 @@
   var tr = document.querySelector('[data-track]');
   if (!tr || matchMedia('(prefers-reduced-motion: reduce), (max-width: 820px)').matches) return;
   var row = tr.querySelector('.gx-collages');
-  var size = function () { tr.style.setProperty('--th', (row.scrollWidth - innerWidth + innerHeight) + 'px'); };
+  var size = function () { tr.style.setProperty('--th', ((row.scrollWidth - innerWidth) * 2.4 + innerHeight) + 'px'); };
   var move = function () {
     var r = tr.getBoundingClientRect(), max = row.scrollWidth - innerWidth;
     var p = Math.max(0, Math.min(1, -r.top / (r.height - innerHeight)));

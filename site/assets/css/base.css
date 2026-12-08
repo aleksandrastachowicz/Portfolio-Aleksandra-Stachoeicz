@@ -76,3 +76,4 @@ a{color:inherit}
 .hero-line{animation:rise .9s var(--ease-out) both}
 .hero-line+.hero-line{animation-delay:.08s}
 @keyframes rise{from{transform:translateY(40%);opacity:0}to{transform:none;opacity:1}}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

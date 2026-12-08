@@ -116,9 +116,9 @@
   "media": {
    "kind": "art",
    "items": [
-    "gfx-ai",
-    "gfx-collage",
-    "gfx-drawing"
+    "gfx-ai2",
+    "gfx-collage2",
+    "gfx-drawing2"
    ]
   },
   "bg": "#C5ED5E",
@@ -128,7 +128,8 @@
   "siepomaga": false,
   "pastel": "#E8D4FE",
   "tileBg": "#FFCADE",
-  "tileWord": "#CA005C"
+  "tileWord": "#CA005C",
+  "noCaption": true
  },
  {
   "slug": "saip",
