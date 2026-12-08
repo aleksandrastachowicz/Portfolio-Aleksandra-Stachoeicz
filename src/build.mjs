@@ -4,7 +4,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assertSameKeys } from './i18n.mjs';
 import { layout } from './templates/layout.mjs';
-import { home, brand, graphics, intro, about } from './templates/home.mjs';
+import { home, brand, intro, about } from './templates/home.mjs';
 import { work, clients } from './templates/work.mjs';
 import { casePage } from './templates/case.mjs';
 import { graphicsPage } from './templates/graphics-page.mjs';
@@ -43,7 +43,7 @@ try {
       const html = layout({
         lang, dict, path, altPath, contact: site.contact, noindex: v.noindex,
         title: site[lang].meta.title, description: site[lang].meta.description,
-        body: intro({ frames }) + home({ lang, dict }) + work({ lang, dict, projects: v.projects, variant: v.id }) + clients({ lang, dict, variant: v.id }) + graphics({ lang, dict }) + about({ lang, dict, variant: v.id }) + brand({ lang, dict }),
+        body: intro({ frames }) + home({ lang, dict }) + work({ lang, dict, projects: v.projects, variant: v.id }) + clients({ lang, dict, variant: v.id }) + about({ lang, dict, variant: v.id }) + brand({ lang, dict }),
       });
       write(path.slice(1) + 'index.html', html);
     }

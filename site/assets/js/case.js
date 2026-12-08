@@ -217,7 +217,7 @@
       box.addEventListener('click', function () { prog = prog > 0.5 ? 0 : 1; input.value = prog * 100; });
       var frame = function (now) {
         if (!over) { tx = reduce ? 0 : Math.sin(now / 1700) * 0.7; ty = reduce ? 0 : Math.cos(now / 2300) * 0.5; }
-        cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06; var dt = Math.min(0.05, (now - (frame.last || now)) / 1000); frame.last = now; shown = reduce ? prog : (prog > shown ? Math.min(prog, shown + dt / 7.0) : Math.max(prog, shown - dt / 4.0));
+        cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06; var dt = Math.min(0.05, (now - (frame.last || now)) / 1000); frame.last = now; shown = reduce ? prog : (prog > shown ? Math.min(prog, shown + dt / 5.8) : Math.max(prog, shown - dt / 3.4));
         if (meter) meter.style.transform = 'scaleX(' + shown.toFixed(3) + ')';
         gl.uniform2f(um, 0, 0); gl.uniform1f(up, shown); gl.uniform1f(ut, now / 1000);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);

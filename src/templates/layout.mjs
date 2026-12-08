@@ -58,7 +58,6 @@ ${body}
 ${page === 'case' ? '<script src="/assets/js/case.js" defer></script>' : `<script type="module" src="/assets/js/logo3d.js"></script>
 <script type="module" src="/assets/js/hero3d.js"></script>
 <script src="/assets/js/tiles.js" defer></script>
-<script src="/assets/js/liquid-metal.js" defer></script>
 <script src="/assets/js/intro.js" defer></script>
 <script src="/assets/js/swirls.js" defer></script>`}
 </body>

@@ -218,3 +218,16 @@ section{scroll-margin-top:96px}
 @media (max-width:820px){.kind-clouds .cloud{width:44%}.kind-clouds .k2{width:42%}}
 .kind-clouds .k1{left:3%;top:50%;width:30%}.kind-clouds .k2{left:36%;top:32%;width:28%}.kind-clouds .k3{left:67%;top:52%;width:29%}
 @media (max-width:820px){.kind-clouds .k1{left:4%;top:34%;width:46%}.kind-clouds .k2{left:46%;top:50%;width:44%}.kind-clouds .k3{left:10%;top:68%;width:46%}}
+
+/* Zachmurzenie: the three logo clouds as neon tubes, in their own colours (like the Instagram filter) */
+.kind-clouds .cloud.neon{filter:none}
+.kind-clouds .neon svg{visibility:visible;filter:drop-shadow(0 0 1px var(--nc)) drop-shadow(0 0 6px var(--nc)) drop-shadow(0 0 18px var(--nc)) drop-shadow(0 0 42px var(--ng))}
+.kind-clouds .neon .tube{fill:var(--core);stroke:var(--core)}
+.kind-clouds .n-agresja{--nc:#FF1E3C;--ng:rgba(255,30,60,.55);--core:#FFE3E8}
+.kind-clouds .n-zmiennosc{--nc:#9B3BFF;--ng:rgba(155,59,255,.55);--core:#F1E4FF}
+.kind-clouds .n-apatia{--nc:#2F6BFF;--ng:rgba(47,107,255,.55);--core:#E2ECFF}
+.tile:hover .kind-clouds .neon svg{animation:neon-flick 1.4s steps(1) 1}
+.tile:hover .kind-clouds .k2 svg{animation-delay:.15s}.tile:hover .kind-clouds .k3 svg{animation-delay:.3s}
+@keyframes neon-flick{0%{opacity:1}8%{opacity:.35}12%{opacity:1}20%{opacity:.6}24%{opacity:1}100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.tile:hover .kind-clouds .neon svg{animation:none}}
+.kind-clouds .n-agresja{--core:#FFC2CC}.kind-clouds .n-zmiennosc{--core:#E3C9FF}.kind-clouds .n-apatia{--core:#C6D8FF}
