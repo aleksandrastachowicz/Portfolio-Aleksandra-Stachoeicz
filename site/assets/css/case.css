@@ -334,3 +334,39 @@
 .zpo-p{display:block;border-radius:16px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}.zpo-p img{width:100%;display:block}
 @media (max-width:820px){.zp .zp-ph{width:38%}.zf,.zpo{grid-template-columns:1fr 1fr}}
 .zh-set[hidden]{display:none}.zl-stage{width:min(760px,88vw)}
+/* Zachmurzenie: design-thinking phases, roadmap, stakeholder map, stats */
+.zroad{padding:clamp(64px,8vw,120px) var(--gutter) 0}
+.zroad-l{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,1.4vw,20px)}
+.zroad-c a{display:block;height:100%;padding:24px 20px;border-radius:28px;background:#FFCADE;color:#2B3FB8;text-decoration:none;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.zroad-c.b a{background:#3B52C4;color:#FFE3EC}
+.zroad-c a:hover{transform:translateY(-6px)}
+.zroad-c b{display:block;font:800 1.125rem/1.1 var(--font-display);letter-spacing:.04em;text-transform:uppercase;margin-bottom:14px}
+.zroad-c ul{margin:0;padding-left:1.1em;font-size:.875rem;line-height:1.45}
+@media (max-width:900px){.zroad-l{grid-template-columns:1fr 1fr}}
+.zphase{padding:clamp(80px,10vw,160px) var(--gutter) 0;max-width:1180px;margin:0 auto}
+.zph{display:flex;align-items:baseline;gap:18px;margin:0 0 clamp(24px,3vw,40px);padding-top:24px;border-top:1px solid var(--line,rgba(251,251,251,.15));font:900 clamp(2.5rem,7vw,6rem)/.9 var(--font-display);letter-spacing:-.04em;scroll-margin-top:96px}
+.zph span{font:600 1rem var(--font-body,Inter),sans-serif;color:var(--muted);letter-spacing:0}
+.zb{margin:0 0 clamp(40px,5vw,72px)}.zb .cs-text{max-width:68ch}
+.zmap{margin:28px 0 0;padding:clamp(20px,3vw,40px);border-radius:28px;background:#FBF5F1;color:#2B3FB8}
+.zmap figcaption{text-align:center;font:800 clamp(1rem,1.6vw,1.375rem)/1.2 var(--font-display);letter-spacing:.03em;text-transform:uppercase;margin-bottom:24px}
+.zmap-g{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:repeat(3,auto);gap:16px;align-items:center}
+.zmap-c{padding:20px;border-radius:24px;background:#FFCADE;text-align:center;display:flex;flex-direction:column;gap:6px}
+.zmap-c.b{background:#3B52C4;color:#FFE3EC}
+.zmap-c b{font:800 .9375rem/1.2 var(--font-display);letter-spacing:.04em;text-transform:uppercase}.zmap-c span{font-size:.875rem}
+.zmap .s0{grid-area:1/1}.zmap .s1{grid-area:1/3}.zmap .s2{grid-area:2/1}.zmap .s3{grid-area:2/3}.zmap .s4{grid-area:3/1}.zmap .s5{grid-area:3/3}
+.zmap-m{grid-area:1/2/4/3;margin:0;text-align:center;font:800 clamp(1rem,1.8vw,1.5rem)/1.15 var(--font-display);text-transform:uppercase;letter-spacing:.03em;padding:24px;background:radial-gradient(closest-side,#FFCADE,transparent);border-radius:50%}
+@media (max-width:720px){.zmap-g{grid-template-columns:1fr 1fr}.zmap .s0,.zmap .s1,.zmap .s2,.zmap .s3,.zmap .s4,.zmap .s5{grid-area:auto}.zmap-m{grid-area:auto;grid-column:1/-1;order:-1}}
+.zst{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.zst-c{padding:24px;border-radius:24px;background:#FFCADE;color:#0F0F0F;display:flex;flex-direction:column;gap:8px}
+.zst-c:nth-child(2){background:#E8D4FE}.zst-c:nth-child(3){background:#D6E9FF}
+.zst-c b{font:900 clamp(2.5rem,5vw,4rem)/.9 var(--font-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+@media (max-width:720px){.zst{grid-template-columns:1fr}}
+.zsum .cs-statement{max-width:30ch}
+.zn-note{color:var(--muted);font-size:.9375rem;max-width:68ch;margin-top:24px}
+/* brand palette for the rebuilt charts */
+.zroad-c a{background:#FFCADE;color:#0F0F0F}.zroad-c.b a{background:#A0CCFF;color:#0F0F0F}
+.zroad-c:nth-child(3) a{background:#E8D4FE}.zroad-c:nth-child(5) a{background:#E8FFAA}
+.zmap{background:#1a1a1a;color:#FBFBFB}
+.zmap-c{background:#FFCADE;color:#0F0F0F}.zmap-c.b{background:#A0CCFF;color:#0F0F0F}
+.zmap .s4{background:#E8FFAA}.zmap .s3{background:#E8D4FE}
+.zmap-m{background:radial-gradient(closest-side,rgba(246,13,120,.35),transparent);color:#FBFBFB}

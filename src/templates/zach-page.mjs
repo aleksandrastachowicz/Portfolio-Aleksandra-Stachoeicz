@@ -31,48 +31,98 @@ const WORDS = {
 const T = {
   pl: {
     cta: 'Wznieś się ponad swoje chmury', click: 'klik', skip: 'Pomiń',
-    kicker: 'Projekt Zachmurzenie · 2020/21', title: 'Zachmurzenie', names: { agresja: 'Agresja', zmiennosc: 'Zmienność', apatia: 'Apatia' },
+    kicker: 'Service design · 2020/21', title: 'Projekt Zachmurzenie', names: { agresja: 'Agresja', zmiennosc: 'Zmienność', apatia: 'Apatia' },
     pick: 'Kliknij chmurę', pickHint: 'Każda chmura to inny nastrój. Słowa wokół niej to skojarzenia z ankiety. Możesz je złapać i rzucić.',
-    lead: 'Projekt i kampania, które mają ułatwić pierwszą rozmowę o zaburzeniach nastroju. Zrobiłam badania, symbol, identyfikację, kampanię na Instagramie, sesję zdjęciową, filtry i sitodruk.',
-    meta: [['Rok', '2020/21'], ['Rola', 'Research, symbol, identyfikacja, kampania'], ['Obszar', 'Service design, zdrowie psychiczne'], ['Kanały', 'Instagram, film, druk']],
-    problem: ['Problem', 'Najtrudniej jest zacząć rozmowę.', 'Zaburzenia afektywne, czyli zaburzenia nastroju, dotyczą nie tylko osób chorujących, ale też ich bliskich. Obie strony często nie wiedzą, jak zacząć o tym mówić, więc nie mówią wcale.'],
-    research: 'Research', researchText: 'Zaczęłam od wywiadów pogłębionych i obserwacji. Pytałam o to, co pomaga zacząć rozmowę. Te słowa wracały najczęściej:',
+    about: 'O projekcie',
+    lead: 'Projekt Zachmurzenie odpowiada na potrzeby osób zmagających się z zaburzeniami afektywnymi. Ma zmniejszać stygmatyzację, zachęcać do otwartej rozmowy i budować świadomość zdrowia psychicznego. Razem z kampanią ma zacząć rozmowę i stworzyć miejsce, w którym każdy może poczuć się akceptowany i wspierany.',
+    meta: [['Metodologia', 'Design Thinking'], ['Rola', 'Service Designer, UX Researcher, Graphic Designer'], ['Zakres', 'Research, rozwiązanie, plan wdrożenia, grafika, druk, nagrania'], ['Rok', '2020/21']],
+    road: 'Roadmapa projektu',
+    phases: [
+      ['Empatia', ['Desk research i obserwacja', 'Obszar, problem, cele i grupa docelowa', 'Wywiady pogłębione', 'Ankieta', 'Insighty']],
+      ['Definiowanie', ['Wnioski i potrzeby', 'Value Proposition Canvas i priorytety', 'Definicja środowiska i kontekstu']],
+      ['Ideacja', ['Rozwiązanie', 'Desk research istniejących symboli', 'Mapy percepcji symboli', 'Kontekst działania symbolu']],
+      ['Prototyp', ['Ankieta mieszana', 'Wizualizacja i wnioski z badania', 'Projekt symbolu i prototypowanie']],
+      ['Wdrożenie', ['Plan komunikacji i materiały', 'Wdrożenie i promocja', 'Monitoring i ewaluacja']],
+    ],
+    empathy: 'Empatia',
+    deskT: 'Desk research i obserwacja', desk: 'Zanim zaczęłam badania, zmapowałam, gdzie pojawia się stygmatyzacja i kogo dotyczy.',
+    mapTitle: 'Obszar badań, grupa docelowa i interesariusze', mapCenter: 'Osoby z zaburzeniami afektywnymi i ich bliscy',
+    stake: [['Najbliżsi', 'Partner, rodzice i rodzeństwo, przyjaciele'], ['Wsparcie medyczne', 'Lekarze, terapeuci, psycholodzy'], ['Szkoła', 'Nauczyciele, koledzy, pedagog'], ['Instytucje publiczne', 'Urzędy, transport publiczny'], ['Praca', 'Pracodawcy, współpracownicy'], ['Społeczeństwo', 'Sąsiedzi, grupy społeczne, obcy']],
+    interviewT: 'Wywiady pogłębione', interview: 'Żeby to sprawdzić, przeprowadziłam wywiady pogłębione. Przy projekcie o rozpoczynaniu rozmowy to najlepsze narzędzie, żeby zrozumieć perspektywę i potrzeby ludzi. Jedna z trzech części wywiadu opierała się na inspiracjach wizualnych, które zebrałam wcześniej.',
+    insightsT: 'Insighty', insights: 'Wnioski z wywiadów pokazały, na czym skupić się przy tworzeniu bezpiecznego środowiska. Te słowa wracały najczęściej:',
     conclusions: ['zaufanie', 'bezpieczeństwo', 'wsparcie', 'zrozumienie', 'doświadczenie', 'brak oceniania', 'swoboda'],
-    throwHint: 'Wnioski też można rzucać.',
-    radarTitle: 'Jaki ma być symbol', radarText: 'Porównałam symbole, które już działają (AS IS), z tym, czego potrzebuje ta grupa (TO BE). Nowy znak ma być przede wszystkim autentyczny, niestygmatyzujący i dyskretny, a nie ogólnodostępny i rzucający się w oczy.',
+    throwHint: 'Wnioski można rzucać.',
+    define: 'Definiowanie',
+    needsT: 'Wnioski i potrzeby', needs: 'Na podstawie wywiadów określiłam główne potrzeby odbiorców. Odpowiedzią miało być bezpieczne środowisko, w którym nikt nie ocenia.',
+    vpcT: 'Value Proposition Canvas i priorytety', vpc: 'Najważniejsze okazały się zrozumienie i wsparcie, bo budują zaufanie i pomagają się otworzyć. Równie ważna jest rada kogoś bardziej doświadczonego, zwłaszcza na początku, kiedy dominują lęk i zagubienie. Największą barierą jest strach przed złym odbiorem: nie wiadomo, jak druga osoba zareaguje.',
+    envT: 'Definicja środowiska', env: 'Bezpieczne środowisko musi być rozpoznawalne i niestygmatyzujące. Dlatego poszerzyłam grupę o wszystkie osoby otwarte na rozmowę o zaburzeniach afektywnych. Dzięki temu znak nie oznacza, że ktoś choruje.',
+    ideate: 'Ideacja',
+    solT: 'Rozwiązanie: symbol', sol: 'Żeby łatwo rozpoznać bezpieczne osoby, zaproponowałam narzędzie, czyli symbol. Szeroka grupa odbiorców sprawia, że symbol nie stygmatyzuje, a jednocześnie pokazuje, kto jest gotowy rozmawiać.',
+    symT: 'Istniejące symbole i mapy percepcji', sym: 'Przejrzałam symbole związane z zaburzeniami afektywnymi oraz logotypy grup i inicjatyw społecznych. Na mapach percepcji sprawdziłam, jak są odbierane, żeby dobrze umieścić nowy znak wśród istniejących skojarzeń.',
+    ctxT: 'Kontekst działania symbolu: AS IS / TO BE', ctx: 'Matryca pokazała różnicę między tym, jak symbole działają dziś, a tym, jak ma działać mój. Nowy znak ma być przede wszystkim autentyczny, niestygmatyzujący i dyskretny.',
     asis: 'AS IS', tobe: 'TO BE',
-    survey: 'Ankieta jakościowa', surveyText: 'Ponad połowa badanych sama doświadczyła zaburzeń nastroju albo ma kogoś takiego w bliskim otoczeniu. Chcą pomóc, ale nie wiedzą jak, a sama rozmowa budzi w nich stres i niepokój.',
-    symbol: 'Symbol', eq: ['pogoda', 'obłe kształty', 'chmura'], symbolText: 'Symbol miał być niestygmatyzujący, nienarzucający się i użyteczny. Pogoda to coś, o czym każdy umie rozmawiać, a obłe kształty są łagodne. Tak powstała chmura.',
+    proto: 'Prototyp',
+    surveyT: 'Ankieta mieszana', survey: 'W fazie projektowania symbolu przeprowadziłam anonimową, mieszaną ankietę o skojarzeniach z symbolami i zaburzeniami afektywnymi.',
+    stats: [['46', 'osób wzięło udział w ankiecie'], ['>50%', 'badanych zmaga się z zaburzeniami nastroju'], ['78,3%', 'ma w bliskim otoczeniu osobę z takimi zaburzeniami']],
+    assocT: 'Wnioski z badania', assoc: 'Negatywne uczucia (smutek, lęk, obojętność) badani łączyli z zimnymi kolorami, a pozytywne i maniakalne z ciepłymi. Ponad połowa łączyła zmienność z pogodą: wiatrem, falami, porami roku. Prawie połowa wskazała kształty obłe, faliste i nieregularne. Chmura jest obła, kojarzy się z miękkością i z pogodą, czyli ze zmiennością i przemianą emocji.',
+    eq: ['pogoda', 'obłe kształty', 'chmura'],
+    designT: 'Projekt symbolu', design: 'Pierwsze wersje oparłam na symetrii i geometrii, a potem rysowałam na nich odręczne szkice. Wybrałam trzy chmury: dwa przeciwne bieguny, depresyjny i maniakalny, oraz środkową, czyli zmienność. Postawione obok siebie pokazują, że emocje przechodzą z jednego stanu w drugi.',
     process: 'Szkice z procesu. Najedź, żeby je podświetlić.',
-    name: 'Nazwa', nameOld: 'Rozchmurz się', nameNew: 'Zachmurzenie', nameText: 'Każdy ma czasem swoje zachmurzenie. Nazwa mówi o nastroju tak, jak mówimy o pogodzie: zwyczajnie i bez oceniania.',
-    slogan: 'Wznieś się ponad swoje chmury', sloganText: 'Hasło nie mówi, że trzeba pozbyć się chmur. Chodzi o to, żeby je zauważyć i zaakceptować, a rozmowa pomaga spojrzeć na nie z góry.',
-    campaign: 'Kampania', campaignText: 'Na profilu @projektzachmurzenie pierwsze osoby opowiadały o swoich doświadczeniach, a posty z merytorycznym wsparciem tłumaczyły, czym są zaburzenia afektywne. Do tego film i sesja zdjęciowa w czerwieni i błękicie.',
-    filters: 'Filtry na Instagramie', filtersText: 'Trzy filtry, po jednym na nastrój. Chmura świeci nad głową w kolorze emocji, więc o nastroju można powiedzieć bez słów.',
-    print: 'Patterny i sitodruk', printText: 'Z chmur powstały wzory, które sama drukowałam sitodrukiem na koszulkach i plakatach.',
-    poster: 'Plakat, nowa odsłona', posterText: 'Wizualizacja z 2026 roku: te same trzy chmury jako neon i szkło.',
+    impl: 'Wdrożenie',
+    commsT: 'Plan komunikacji i materiały', comms: 'Wdrożyłam projekt dwutorowo. Analogowo: patterny i nadruki na koszulkach, które sama robiłam sitodrukiem, żeby każda była inna. Cyfrowo: kampania, która dociera szerzej i pozwala mierzyć efekty. Zaczęła się krótkim filmem i sesją zdjęciową z osobami doświadczającymi zaburzeń nastroju. Zaraz po nagraniu każda osoba szła na zdjęcia, żeby uchwycić zmienne stany.',
+    promoT: 'Wdrożenie i promocja', promo: 'Kampania na Instagramie @projektzachmurzenie miała budować świadomość, zaczynać rozmowę i dawać wsparcie. Pokazywałam proces w relacjach i publikowałam regularnie, żeby budować społeczność, która zachęca innych do otwartości i szukania pomocy.',
+    filtersT: 'Filtry na Instagramie', filters: 'Trzy filtry, po jednym na nastrój. Chmura świeci nad głową w kolorze emocji.',
+    evalT: 'Monitoring i ewaluacja', evalx: 'Przed założeniem konta ustaliłam mierzalne cele i śledziłam je przez całą kampanię. Projekt je osiągnął, a nawet przekroczył moje oczekiwania. Odzew społeczności był bardzo pozytywny i pełen emocji.',
+    summary: 'Podsumowanie', sum: 'Dzięki badaniom, wywiadom, analizie i wdrożeniu powstało rozwiązanie, które spełniło założone cele i wywołało silne emocje oraz pozytywny odzew. Projekt pokazał, jak ważne jest otwarte i wspierające środowisko w rozmowie o zdrowiu psychicznym.',
+    note: 'Projekt Zachmurzenie to wyróżniony projekt dyplomowy, zrealizowany na studiach licencjackich w School of Form pod opieką Henryka Stawickiego i Jana Zamojskiego.',
     next: 'Następny projekt',
   },
   en: {
     cta: 'Rise above your clouds', click: 'click', skip: 'Skip',
-    kicker: 'Projekt Zachmurzenie · 2020/21', title: 'Zachmurzenie', names: { agresja: 'Aggression', zmiennosc: 'Changeability', apatia: 'Apathy' },
+    kicker: 'Service design · 2020/21', title: 'Projekt Zachmurzenie', names: { agresja: 'Aggression', zmiennosc: 'Volatility', apatia: 'Apathy' },
     pick: 'Click a cloud', pickHint: 'Each cloud is a different mood. The words around it are associations from the survey. You can grab and throw them.',
-    lead: 'A project and campaign that make the first conversation about mood disorders easier. I did the research, the symbol, the identity, the Instagram campaign, the photo shoot, the filters and the screen printing.',
-    meta: [['Year', '2020/21'], ['Role', 'Research, symbol, identity, campaign'], ['Field', 'Service design, mental health'], ['Channels', 'Instagram, film, print']],
-    problem: ['Problem', 'The hardest part is starting the conversation.', 'Affective disorders, or mood disorders, affect not only the people who have them but also those close to them. Both sides often do not know how to start talking about it, so they do not talk at all.'],
-    research: 'Research', researchText: 'I started with in-depth interviews and observation, asking what helps start a conversation. These words came back most often:',
+    about: 'About project',
+    lead: 'Projekt Zachmurzenie responds to the growing needs of people struggling with affective disorders. It aims to reduce stigma, encourage open communication and build awareness of mental health. Together with the campaign it is meant to start a conversation and create an environment where everyone can feel accepted and supported.',
+    meta: [['Methodology', 'Design Thinking'], ['Role', 'Service Designer, UX Researcher, Graphic Designer'], ['Scope', 'Research, solution, implementation plan, graphics, print, recording'], ['Year', '2020/21']],
+    road: 'Project roadmap',
+    phases: [
+      ['Empathy', ['Desk research and observation', 'Area, problem, goals and target group', 'In-depth interviews', 'Survey', 'Insights']],
+      ['Define', ['Conclusions and needs', 'Value Proposition Canvas and prioritisation', 'Defining the environment and context']],
+      ['Ideate', ['Design solution', 'Desk research on existing symbols', 'Perceptual maps of symbols', 'Context of the symbol']],
+      ['Prototype', ['Mixed survey', 'Visualisation and conclusions of the study', 'Symbol design and prototyping']],
+      ['Implement', ['Communication plan and materials', 'Implementation and promotion', 'Monitoring and evaluation']],
+    ],
+    empathy: 'Empathy',
+    deskT: 'Desk research and observation', desk: 'Before the research I mapped where the stigma exists and who it affects.',
+    mapTitle: 'Research area, target group and stakeholders', mapCenter: 'People with affective disorders and their loved ones',
+    stake: [['The closest people', 'Partner, parents and siblings, friends'], ['Medical support', 'Doctors, therapists, psychologists'], ['School', 'Teachers, classmates, pedagogue'], ['Public institutions', 'Government offices, public transport'], ['Work', 'Employers, co-workers'], ['Society', 'Neighbours, social groups, strangers']],
+    interviewT: 'In-depth interviews', interview: 'To verify this I ran in-depth interviews. For a project about starting a conversation they are the best way to understand people’s perspective and needs. One of the three parts of the interview was based on visual inspiration I had collected earlier.',
+    insightsT: 'Insights', insights: 'The interviews showed what to focus on when creating a safe environment. These words came back most often:',
     conclusions: ['trust', 'safety', 'support', 'understanding', 'experience', 'no judgement', 'ease'],
-    throwHint: 'You can throw the findings too.',
-    radarTitle: 'What the symbol needs to be', radarText: 'I compared symbols that already exist (AS IS) with what this group needs (TO BE). The new sign has to be authentic, non-stigmatising and discreet above all, not widely available and loud.',
+    throwHint: 'You can throw the findings.',
+    define: 'Define',
+    needsT: 'Conclusions and needs', needs: 'From the interviews I outlined the main needs of the audience. The answer was meant to be a safe environment where nobody judges.',
+    vpcT: 'Value Proposition Canvas and prioritisation', vpc: 'Understanding and support came out on top, because they build trust and help people open up. Advice from someone more experienced matters just as much, especially at the start, when anxiety and confusion dominate. The biggest barrier is the fear of being misread: you cannot predict how the other person will react.',
+    envT: 'Defining the environment', env: 'A safe environment has to be recognisable and non-stigmatising. So I widened the group to everyone open to talking about affective disorders. That way the sign does not mean that someone is ill.',
+    ideate: 'Ideate',
+    solT: 'Design solution: a symbol', sol: 'To make safe people easy to recognise, I proposed a tool: a symbol. A broad audience keeps the symbol from stigmatising anyone, while it still shows who is ready to talk.',
+    symT: 'Existing symbols and perceptual maps', sym: 'I reviewed symbols linked to affective disorders, plus logos of groups and community initiatives. Perceptual maps showed how they are perceived, so the new sign could find its place among existing associations.',
+    ctxT: 'Context of the symbol: AS IS / TO BE', ctx: 'The matrix showed the gap between how symbols work today and how mine should work. The new sign has to be authentic, non-stigmatising and discreet above all.',
     asis: 'AS IS', tobe: 'TO BE',
-    survey: 'Qualitative survey', surveyText: 'More than half of the respondents had experienced a mood disorder or had someone close who had. They want to help but do not know how, and the conversation itself makes them stressed and anxious.',
-    symbol: 'Symbol', eq: ['weather', 'soft shapes', 'cloud'], symbolText: 'The symbol had to be non-stigmatising, unobtrusive and useful. Weather is something everyone can talk about, and soft rounded shapes feel gentle. That is how the cloud came about.',
+    proto: 'Prototype',
+    surveyT: 'Mixed survey', survey: 'While designing the symbol I ran an anonymous mixed survey about associations with symbols and affective disorders.',
+    stats: [['46', 'people took part in the survey'], ['>50%', 'of respondents struggle with mood disorders'], ['78.3%', 'have someone close who experiences them']],
+    assocT: 'Conclusions of the study', assoc: 'Respondents linked negative feelings (sadness, anxiety, indifference) with cold colours, and positive and manic ones with warm colours. More than half connected volatility with weather: wind, waves, seasons. Almost half chose rounded, wavy and irregular shapes. A cloud is rounded, feels soft and belongs to the weather, which stands for change and emotional transformation.',
+    eq: ['weather', 'soft shapes', 'cloud'],
+    designT: 'Symbol design', design: 'The first versions were based on symmetry and geometry, and I drew hand sketches on top of them. I chose three clouds: two opposite poles, depressive and manic, and a middle one for volatility. Side by side they show that emotions move from one state to another.',
     process: 'Sketches from the process. Hover to light them up.',
-    name: 'Name', nameOld: 'Rozchmurz się', nameNew: 'Zachmurzenie', nameText: 'Everyone has their own overcast days sometimes. The name talks about mood the way we talk about the weather: plainly and without judgement.',
-    slogan: 'Rise above your clouds', sloganText: 'The slogan does not say you have to get rid of your clouds. It is about noticing and accepting them, and talking helps you see them from above.',
-    campaign: 'Campaign', campaignText: 'On the @projektzachmurzenie profile the first people shared their experiences, and posts with expert support explained what affective disorders are. Plus a film and a photo shoot in red and blue.',
-    filters: 'Instagram filters', filtersText: 'Three filters, one per mood. A cloud glows above your head in the colour of the emotion, so you can share your mood without words.',
-    print: 'Patterns and screen printing', printText: 'The clouds became patterns that I screen printed myself on T-shirts and posters.',
-    poster: 'Poster, a new take', posterText: 'A 2026 visualisation: the same three clouds as neon and glass.',
+    impl: 'Implement',
+    commsT: 'Communication plan and materials', comms: 'I implemented the project in two ways. Analogue: patterns and prints on T-shirts that I screen printed by hand, so each one is unique. Digital: a campaign that reaches further and lets me measure the effect. It started with a short film and a photo shoot with people experiencing mood disorders. Right after recording, each person went to the shoot, to capture changing states.',
+    promoT: 'Implementation and promotion', promo: 'The Instagram campaign @projektzachmurzenie was meant to build awareness, start the conversation and give support. I showed the process in stories and posted regularly to build a community that encourages others to open up and seek help.',
+    filtersT: 'Instagram filters', filters: 'Three filters, one per mood. A cloud glows above your head in the colour of the emotion.',
+    evalT: 'Monitoring and evaluation', evalx: 'Before creating the account I set measurable goals and tracked them through the whole campaign. The project met them and even exceeded my expectations. The community’s response was very positive and full of emotion.',
+    summary: 'Summary', sum: 'Research, interviews, analysis and implementation led to a solution that met its goals and drew strong emotions and positive feedback. The project showed how much an open, supportive environment matters in conversations about mental health.',
+    note: 'Projekt Zachmurzenie is a distinguished diploma project, completed as a bachelor’s degree at School of Form under the mentorship of Henryk Stawicki and Jan Zamojski.',
     next: 'Next project',
   },
 };
@@ -102,19 +152,26 @@ export function zachPage({ lang, project, next, nextHref }) {
 
   const intro = `
   <section class="cs-intro">
+    <p class="cs-kicker">${esc(L.about)}</p>
     <p class="cs-lead" data-reveal>${esc(L.lead)}</p>
     <dl class="cs-meta" data-reveal>${L.meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
   </section>`;
+  const phase = (i, title) => `<h2 class="zph" id="faza-${i}"><span>${String(i + 1).padStart(2, '0')}</span>${esc(title)}</h2>`;
+  const block = (t, txt, extra = '') => `<div class="zb"><h3 class="cs-h3" data-reveal>${esc(t)}</h3><p class="cs-text" data-reveal>${esc(txt)}</p>${extra}</div>`;
 
-  const problem = sec(L.problem[0], `<p class="cs-statement" data-reveal>${esc(L.problem[1])}</p><p class="cs-text" data-reveal>${esc(L.problem[2])}</p>`);
+  const road = `
+  <section class="zroad"><h2 class="cs-h3">${esc(L.road)}</h2>
+    <ol class="zroad-l">${L.phases.map(([t, items], i) => `<li class="zroad-c${i % 2 ? ' b' : ''}" data-reveal><a href="#faza-${i}"><b>${esc(t)}</b><ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></a></li>`).join('')}</ol>
+  </section>`;
 
-  // radar: 6 axes, 0–10, drawn as two polygons that grow in on scroll
+  const map = `<figure class="zmap" data-reveal><figcaption>${esc(L.mapTitle)}</figcaption><div class="zmap-g">${L.stake.map(([t, d], i) => `<div class="zmap-c${(i === 1 || i === 2 || i === 5) ? ' b' : ''} s${i}"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('')}<p class="zmap-m">${esc(L.mapCenter)}</p></div></figure>`;
+
   const R = 150, C = 190;
   const pt = (i, v) => { const a = -Math.PI / 2 + (i * 2 * Math.PI) / AXES.length; return [C + Math.cos(a) * R * v / 10, C + Math.sin(a) * R * v / 10]; };
   const poly = (k) => AXES.map((ax, i) => pt(i, ax[k]).map((n) => n.toFixed(1)).join(',')).join(' ');
   const radar = `
   <figure class="zr" data-radar>
-    <svg viewBox="0 0 380 380" role="img" aria-label="${esc(L.radarTitle)}">
+    <svg viewBox="0 0 380 380" role="img" aria-label="${esc(L.ctxT)}">
       ${[2, 4, 6, 8, 10].map((v) => `<polygon class="zr-grid" points="${AXES.map((_, i) => pt(i, v).join(',')).join(' ')}"/>`).join('')}
       ${AXES.map((_, i) => `<line class="zr-axis" x1="${C}" y1="${C}" x2="${pt(i, 10)[0]}" y2="${pt(i, 10)[1]}"/>`).join('')}
       <polygon class="zr-p asis" points="${poly(2)}"/><polygon class="zr-p tobe" points="${poly(3)}"/>
@@ -123,46 +180,39 @@ export function zachPage({ lang, project, next, nextHref }) {
     <figcaption class="zr-key"><button type="button" class="zr-b asis" aria-pressed="true">${esc(L.asis)}</button><button type="button" class="zr-b tobe" aria-pressed="true">${esc(L.tobe)}</button></figcaption>
   </figure>`;
 
-  const research = sec(L.research, `
-    <p class="cs-text" data-reveal>${esc(L.researchText)}</p>
-    <div class="zq" data-throw-area>${L.conclusions.map((w, i) => `<span class="zq-w" data-throw style="--i:${i}">${esc(w)}</span>`).join('')}</div>
-    <p class="cs-hint">${esc(L.throwHint)}</p>
-    <h3 class="cs-h3" data-reveal>${esc(L.radarTitle)}</h3>
-    <div class="zr-wrap">${radar}<p class="cs-text" data-reveal>${esc(L.radarText)}</p></div>
-    <h3 class="cs-h3" data-reveal>${esc(L.survey)}</h3>
-    <p class="cs-text" data-reveal>${esc(L.surveyText)}</p>`, 'cs-wide');
-
-  const symbol = sec(L.symbol, `
-    <p class="ze" data-reveal><span>${esc(L.eq[0])}</span><i>+</i><span>${esc(L.eq[1])}</span><i>=</i><b>${esc(L.eq[2])}</b></p>
-    <p class="cs-text" data-reveal>${esc(L.symbolText)}</p>
-    <div class="zs" aria-label="${esc(L.process)}">${sketches.map((s, i) => `<img src="${s}" alt="" loading="lazy" decoding="async" style="--c:${['#FF1E3C', '#9B3BFF', '#2F6BFF'][i % 3]}">`).join('')}</div>
-    <p class="cs-hint">${esc(L.process)}</p>`, 'cs-wide');
-
-  const name = sec(L.name, `
-    <p class="zn" data-reveal><span>${esc(L.nameNew)}</span></p>
-    <p class="cs-text" data-reveal>${esc(L.nameText)}</p>
-    <p class="zsl" data-reveal>„${esc(L.slogan)}”</p>
-    <p class="cs-text" data-reveal>${esc(L.sloganText)}</p>`);
-
   const photos = ['photo-red1', 'photo-red2', 'photo-mix1', 'photo-mix2', 'photo-blue1', 'photo-blue2'];
-  const campaign = sec(L.campaign, `
-    <p class="cs-text" data-reveal>${esc(L.campaignText)}</p>
-    <div class="zp" data-throw-area>${photos.map((p, i) => `<span class="zp-ph p${i + 1}" data-throw><img src="${img(p)}" alt="" loading="lazy" decoding="async" draggable="false"></span>`).join('')}</div>
-    <div class="zg"><img src="${img('ig-grid')}" alt="Instagram @projektzachmurzenie" loading="lazy" decoding="async"></div>
-    <h3 class="cs-h3" data-reveal>${esc(L.filters)}</h3>
-    <p class="cs-text" data-reveal>${esc(L.filtersText)}</p>
-    <div class="zf">${['filter-red', 'filter-violet', 'filter-blue'].map((f) => `<span class="zf-ph"><img src="${img(f)}" alt="" loading="lazy" decoding="async"></span>`).join('')}</div>
-    <h3 class="cs-h3" data-reveal>${esc(L.print)}</h3>
-    <p class="cs-text" data-reveal>${esc(L.printText)}</p>
-    <div class="zt">${['screen', 'prints', 'poster-tee', 'two-shirts', 'tee-black', 'shirt'].map((f) => `<img src="${img(f)}" alt="" loading="lazy" decoding="async">`).join('')}</div>
-    <h3 class="cs-h3" data-reveal>${esc(L.poster)}</h3>
-    <p class="cs-text" data-reveal>${esc(L.posterText)}</p>
-    <div class="zpo" data-tilt-group>${['h62', 'h41'].map((f) => `<span class="zpo-p" data-tilt><img src="/assets/img/gen/${f}.webp" alt="" loading="lazy" decoding="async"></span>`).join('')}</div>`, 'cs-wide');
+  const phases = `
+  <section class="zphase">${phase(0, L.empathy)}
+    ${block(L.deskT, L.desk, map)}
+    ${block(L.interviewT, L.interview)}
+    ${block(L.insightsT, L.insights, `<div class="zq" data-throw-area>${L.conclusions.map((w, i) => `<span class="zq-w" data-throw style="--i:${i}">${esc(w)}</span>`).join('')}</div><p class="cs-hint">${esc(L.throwHint)}</p>`)}
+  </section>
+  <section class="zphase">${phase(1, L.define)}
+    ${block(L.needsT, L.needs)}${block(L.vpcT, L.vpc)}${block(L.envT, L.env)}
+  </section>
+  <section class="zphase">${phase(2, L.ideate)}
+    ${block(L.solT, L.sol)}${block(L.symT, L.sym)}
+    ${block(L.ctxT, L.ctx, `<div class="zr-wrap">${radar}</div>`)}
+  </section>
+  <section class="zphase">${phase(3, L.proto)}
+    ${block(L.surveyT, L.survey, `<div class="zst">${L.stats.map(([n, t]) => `<div class="zst-c" data-reveal><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join('')}</div>`)}
+    ${block(L.assocT, L.assoc, `<p class="ze" data-reveal><span>${esc(L.eq[0])}</span><i>+</i><span>${esc(L.eq[1])}</span><i>=</i><b>${esc(L.eq[2])}</b></p>`)}
+    ${block(L.designT, L.design, `<div class="zs">${sketches.map((s, i) => `<img src="${s}" alt="" loading="lazy" decoding="async" style="--c:${['#FF1E3C', '#9B3BFF', '#2F6BFF'][i % 3]}">`).join('')}</div><p class="cs-hint">${esc(L.process)}</p>`)}
+  </section>
+  <section class="zphase">${phase(4, L.impl)}
+    ${block(L.commsT, L.comms, `<div class="zp" data-throw-area>${photos.map((p, i) => `<span class="zp-ph p${i + 1}" data-throw><img src="${img(p)}" alt="" loading="lazy" decoding="async" draggable="false"></span>`).join('')}</div><div class="zt">${['screen', 'prints', 'poster-tee', 'two-shirts', 'tee-black', 'shirt'].map((f) => `<img src="${img(f)}" alt="" loading="lazy" decoding="async">`).join('')}</div>`)}
+    ${block(L.promoT, L.promo, `<div class="zg"><img src="${img('ig-grid')}" alt="Instagram @projektzachmurzenie" loading="lazy" decoding="async"></div>`)}
+    ${block(L.filtersT, L.filters, `<div class="zf">${['filter-red', 'filter-violet', 'filter-blue'].map((f) => `<span class="zf-ph"><img src="${img(f)}" alt="" loading="lazy" decoding="async"></span>`).join('')}</div>`)}
+    ${block(L.evalT, L.evalx)}
+  </section>
+  <section class="zphase zsum"><h2 class="zph"><span>✦</span>${esc(L.summary)}</h2>
+    <p class="cs-statement" data-reveal>${esc(L.sum)}</p><p class="zn-note">${esc(L.note)}</p>
+  </section>`;
 
   return `
 ${loader}
 <article class="case zach" style="--tb:${project.tileBg};--tw:${project.tileWord}">
-  ${hero}${intro}${problem}${research}${symbol}${name}${campaign}
+  ${hero}${intro}${road}${phases}
   <a class="case-next" href="${nextHref}" style="--ntb:${next.tileBg};--ntw:${next.tileWord}">
     <span class="case-next-label">${esc(L.next)}</span>
     <span class="case-next-word"${next.fit ? ' data-fit' : ''}>${esc(next.word[lang])}</span>
