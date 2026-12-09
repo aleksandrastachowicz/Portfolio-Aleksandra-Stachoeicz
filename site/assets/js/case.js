@@ -439,3 +439,22 @@
   rm.addEventListener('click', () => { f2.classList.add('gone'); pf.classList.add('unlocked'); reset.hidden = false; reset.focus(); });
   reset.addEventListener('click', () => { f2.classList.remove('gone'); pf.classList.remove('unlocked'); reset.hidden = true; rm.focus(); });
 })();
+
+// Zachmurzenie: survey tabs, bars grow when shown
+(() => {
+  const r = document.querySelector('[data-zsv]');
+  if (!r) return;
+  const ps = r.querySelectorAll('[data-p]'), tabs = r.querySelectorAll('[data-q]');
+  ps.forEach((p) => p.classList.remove('on'));
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { r.querySelector('[data-p]:not([hidden])').classList.add('on'); o.disconnect(); } }, { threshold: .3 }).observe(r);
+  const show = (i) => {
+    tabs.forEach((t) => t.setAttribute('aria-selected', t.dataset.q === String(i)));
+    ps.forEach((p) => { const on = p.dataset.p === String(i); p.hidden = !on; p.classList.remove('on'); if (on) requestAnimationFrame(() => requestAnimationFrame(() => p.classList.add('on'))); });
+  };
+  tabs.forEach((t) => t.addEventListener('click', () => show(+t.dataset.q)));
+  r.querySelector('.zsv-tabs').addEventListener('keydown', (e) => {
+    if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+    const n = ([...tabs].findIndex((t) => t.getAttribute('aria-selected') === 'true') + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+    show(n); tabs[n].focus();
+  });
+})();

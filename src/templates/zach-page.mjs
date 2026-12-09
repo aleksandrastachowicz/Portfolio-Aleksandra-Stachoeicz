@@ -28,6 +28,34 @@ const WORDS = {
   },
 };
 
+
+const SURVEY = {
+  pl: {
+    label: 'Wyniki ankiety',
+    qs: [
+      ['Uczucia', '„Rozmowa z osobą z zaburzeniem afektywnym sprawia, że czuję…”', [['empatię, chęć wsparcia', 39.1], ['stres, niepokój', 19.6], ['ciekawość', 10.9], ['smutek, żal', 8.7], ['bezradność', 8.7], ['niechęć', 4.3], ['ostrożność', 4.3], ['zaskoczenie', 2.2], ['strach', 2.2]]],
+      ['Kolor manii', 'Jaki kolor mają uczucia: nadpobudliwość, aktywność, ekscytacja, impulsywność, irytacja?', [['czerwony', 50.1, '#E53935'], ['pomarańczowy', 17.4, '#FF9147'], ['żółty', 15.2, '#FFD84D'], ['zielony', 8.7, '#9BDB7A'], ['fioletowy', 4.3, '#B07BF2'], ['różowy', 4.3, '#F76DC4']]],
+      ['Kolor depresji', 'Jaki kolor mają uczucia: przygnębienie, zmęczenie, obojętność, lęk, rezygnacja, wina, smutek, apatia?', [['czarny', 39.1, '#000000'], ['ciemnoszary', 19.6, '#555555'], ['brązowy', 10.9, '#8B6A45'], ['czerwony', 8.7, '#E53935'], ['fioletowy', 8.7, '#B07BF2'], ['niebieski', 4.3, '#3A57D6'], ['grafitowy', 4.3, '#9A9A9A']]],
+      ['Zmienność', 'Z czym kojarzy Ci się zmienność?', [['pogoda', 55.5], ['emocje', 26.7], ['działania', 11.1], ['inne', 6.7]]],
+      ['Kształt', 'Jakie kształty kojarzą Ci się ze zmiennością?', [['nieregularne, obłe', 47.9], ['wielokąty, ostre', 39.6], ['koło', 12.5]]],
+    ],
+    vpc: [['Potrzeby', ['wsparcie emocjonalne i zrozumienie', 'rozmowa z kimś zaufanym', 'podzielenie się doświadczeniem', 'rozmowa z kimś w podobnej sytuacji']], ['Bóle', ['strach przed złą interpretacją', 'strach przed etykietą', 'obawa o pogorszenie relacji', 'brak wiedzy, jak zacząć rozmowę']], ['Zyski', ['poczucie zrozumienia i wsparcia', 'rada od kogoś doświadczonego', 'kontakt z osobami z podobnym problemem', 'oswojenie tematu zaburzeń']]],
+    evalN: [['1055', 'wyświetleń filmu przy celu 250 w miesiąc'], ['80', 'polubień i 7 komentarzy w dwa dni'], ['25+', 'osobistych opinii przy celu 20'], ['100%', 'pozytywnych reakcji przy celu 80%']],
+  },
+  en: {
+    label: 'Survey results',
+    qs: [
+      ['Feelings', '“Talking to a person with an affective disorder makes me feel…”', [['empathy, wish to support', 39.1], ['stress, anxiety', 19.6], ['curiosity', 10.9], ['sadness, grief', 8.7], ['helplessness', 8.7], ['aversion', 4.3], ['caution', 4.3], ['surprise', 2.2], ['fear', 2.2]]],
+      ['Colour of mania', 'What colour are the feelings: hyperactivity, activity, excitement, impulsiveness, irritation?', [['red', 50.1, '#E53935'], ['orange', 17.4, '#FF9147'], ['yellow', 15.2, '#FFD84D'], ['green', 8.7, '#9BDB7A'], ['purple', 4.3, '#B07BF2'], ['pink', 4.3, '#F76DC4']]],
+      ['Colour of depression', 'What colour are the feelings: depression, fatigue, indifference, anxiety, resignation, guilt, sadness, apathy?', [['black', 39.1, '#000000'], ['dark grey', 19.6, '#555555'], ['brown', 10.9, '#8B6A45'], ['red', 8.7, '#E53935'], ['purple', 8.7, '#B07BF2'], ['blue', 4.3, '#3A57D6'], ['graphite', 4.3, '#9A9A9A']]],
+      ['Variability', 'What do you associate with variability?', [['weather', 55.5], ['emotions', 26.7], ['actions', 11.1], ['other', 6.7]]],
+      ['Shape', 'What shapes do you associate with variation?', [['irregular, rounded', 47.9], ['polygons, sharp', 39.6], ['circle', 12.5]]],
+    ],
+    vpc: [['Needs', ['emotional support and understanding', 'talking to someone you trust', 'sharing your experience', 'talking to someone in a similar situation']], ['Pains', ['fear of being misread', 'fear of being labelled', 'fear of damaging relationships', 'not knowing how to start the conversation']], ['Gains', ['a sense of being understood and supported', 'advice from someone experienced', 'contact with people facing the same', 'getting used to talking about disorders']]],
+    evalN: [['1055', 'film views against a goal of 250 in a month'], ['80', 'likes and 7 comments in two days'], ['25+', 'personal responses against a goal of 20'], ['100%', 'positive reactions against a goal of 80%']],
+  },
+};
+
 const T = {
   pl: {
     cta: 'Wznieś się ponad swoje chmury', scroll: 'Przewiń w dół', skip: 'Pomiń',
@@ -162,6 +190,15 @@ export function zachPage({ lang, project, next, nextHref }) {
   const close = '</div></section>';
   const block = (t, txt, extra = '') => `<div class="zb"><h3 class="cs-h3" data-reveal>${esc(t)}</h3><p class="cs-text" data-reveal>${esc(txt)}</p>${extra}</div>`;
 
+  const SV = SURVEY[lang];
+  const pct = (n) => (lang === 'pl' ? String(n).replace('.', ',') : String(n)) + '%';
+  const survey = `<div class="zsv" data-zsv>
+    <div class="zsv-tabs" role="tablist" aria-label="${esc(SV.label)}">${SV.qs.map(([t], i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-q="${i}">${esc(t)}</button>`).join('')}</div>
+    ${SV.qs.map(([, q, rows], i) => { const max = Math.max(...rows.map((r) => r[1])); return `<figure class="zsv-p${i === 0 ? ' on' : ''}" data-p="${i}"${i ? ' hidden' : ''}><figcaption>${esc(q)}</figcaption><ol>${rows.map(([l, v, c], j) => `<li style="--w:${(v / max * 100).toFixed(1)}%;--d:${j * 60}ms${c ? `;--c:${c}` : ''}"${!c && j === 0 ? ' class="top"' : ''}><span>${esc(l)}</span><i></i><b>${pct(v)}</b></li>`).join('')}</ol></figure>`; }).join('')}
+  </div>`;
+  const vpcBoard = `<div class="zvpc">${SV.vpc.map(([t, items], i) => `<div class="zvpc-c c${i}" data-reveal><h4>${esc(t)}</h4><ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`;
+  const evalN = `<dl class="zst zev">${SV.evalN.map(([n, t]) => `<div class="zst-c" data-reveal><dt>${esc(n)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl>`;
+
   const road = `
   <section class="cs cs-wide zroad"><h2 class="cs-label">${esc(L.road)}</h2><div class="cs-body">
     <ol class="zroad-l">${L.phases.map(([t, items], i) => `<li class="zroad-c${i % 2 ? ' b' : ''}" data-reveal><a href="#faza-${i}"><b>${esc(t)}</b><ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></a></li>`).join('')}</ol>
@@ -191,14 +228,14 @@ export function zachPage({ lang, project, next, nextHref }) {
     ${block(L.insightsT, L.insights, `<div class="zq">${L.conclusions.map((w, i) => `<span class="zq-w" style="--i:${i}">${esc(w)}</span>`).join('')}</div>`)}
   ${close}
   ${open(1, L.define)}
-    ${block(L.needsT, L.needs)}${block(L.vpcT, L.vpc)}${block(L.envT, L.env)}
+    ${block(L.needsT, L.needs)}${block(L.vpcT, L.vpc, vpcBoard)}${block(L.envT, L.env)}
   ${close}
   ${open(2, L.ideate)}
     ${block(L.solT, L.sol)}${block(L.symT, L.sym)}
     ${block(L.ctxT, L.ctx, `<div class="zr-wrap">${radar}</div>`)}
   ${close}
   ${open(3, L.proto)}
-    ${block(L.surveyT, L.survey, `<div class="zst">${L.stats.map(([n, t]) => `<div class="zst-c" data-reveal><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join('')}</div>`)}
+    ${block(L.surveyT, L.survey, `<div class="zst">${L.stats.map(([n, t]) => `<div class="zst-c" data-reveal><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join('')}</div>${survey}`)}
     ${block(L.assocT, L.assoc, `<p class="ze" data-reveal><span>${esc(L.eq[0])}</span><i>+</i><span>${esc(L.eq[1])}</span><i>=</i><b>${esc(L.eq[2])}</b></p>`)}
     ${block(L.designT, L.design, `<div class="zs">${sketches.map((s, i) => `<img src="${s}" alt="" loading="lazy" decoding="async" style="--c:${['#FF1E3C', '#9B3BFF', '#2F6BFF'][i % 3]}">`).join('')}</div><p class="cs-hint">${esc(L.process)}</p><div class="zfin" data-fin aria-label="${esc(L.result)}"><div class="zfin-c">${CLOUDS.map((c) => `<figure class="neon n-${c.n}">${cloudSvg(c)}<figcaption><span>${esc(L.names[c.n])}</span></figcaption></figure>`).join('')}</div><p class="zfin-t" data-reveal>${esc(L.resultText)}</p></div>`)}
   ${close}
@@ -206,7 +243,7 @@ export function zachPage({ lang, project, next, nextHref }) {
     ${block(L.commsT, L.comms, `<div class="zgrid">${photos.map((p) => `<img src="${img(p)}" alt="" loading="lazy" decoding="async">`).join('')}</div><div class="zgrid">${['screen', 'poster-tee', 'shirt'].map((f) => `<img src="${img(f)}" alt="" loading="lazy" decoding="async">`).join('')}</div>`)}
     ${block(L.promoT, L.promo, `<div class="zg"><img src="${img('ig-grid')}" alt="Instagram @projektzachmurzenie" loading="lazy" decoding="async"></div>`)}
     ${block(L.filtersT, L.filters, `<div class="zf">${['filter-red', 'filter-violet', 'filter-blue'].map((f) => `<span class="zf-ph"><img src="${img(f)}" alt="" loading="lazy" decoding="async"></span>`).join('')}</div>`)}
-    ${block(L.evalT, L.evalx)}
+    ${block(L.evalT, L.evalx, evalN)}
   ${close}
   <section class="cs zsum"><h2 class="cs-label">${esc(L.summary)}</h2><div class="cs-body">
     <p class="cs-statement" data-reveal>${esc(L.sum)}</p><p class="zn-note">${esc(L.note)}</p>
