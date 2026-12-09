@@ -458,3 +458,33 @@
     show(n); tabs[n].focus();
   });
 })();
+
+// Marka AS
+(() => {
+  const mark = document.querySelector('[data-mark]');
+  if (!mark) return;
+  const cols = ['#F60D78', '#FFCADE', '#E8FFAA', '#A0CCFF', '#BFA9FB', '#FBFBFB', '#CA005C'];
+  let k = 0;
+  mark.addEventListener('click', () => { k = (k + 1) % cols.length; mark.style.color = cols[k]; });
+  const radio = (wrap, attr, fn) => wrap && wrap.querySelectorAll(`[${attr}]`).forEach((b) => b.addEventListener('click', () => {
+    wrap.querySelectorAll(`[${attr}]`).forEach((x) => x.setAttribute(x.getAttribute('role') === 'tab' ? 'aria-selected' : 'aria-checked', x === b));
+    fn(b);
+  }));
+  const vals = document.querySelector('[data-values]');
+  radio(vals, 'data-v', (b) => vals.querySelectorAll('[data-vp]').forEach((p) => { p.hidden = p.dataset.vp !== b.dataset.v; }));
+  const lg = document.querySelector('[data-logo]');
+  radio(lg, 'data-bg', (b) => { lg.style.setProperty('--bg', b.dataset.bg); lg.style.setProperty('--fg', b.dataset.fg); });
+  const toast = document.querySelector('.bc-toast'); let tt;
+  document.querySelectorAll('.bc-sw').forEach((b) => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.hex); } catch (e) { /* clipboard may be blocked */ }
+    toast.textContent = `${toast.dataset.copied}: ${b.dataset.hex}`; toast.classList.add('on');
+    clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 1600);
+  }));
+  const ty = document.querySelector('[data-type]');
+  if (ty) {
+    const out = ty.querySelector('[data-out]'), inp = ty.querySelector('.bt-in');
+    inp.addEventListener('input', () => { out.textContent = inp.value || inp.placeholder; });
+    radio(ty.querySelector('.bt-c'), 'data-c', (b) => out.style.setProperty('--tc', b.dataset.c));
+    radio(ty.querySelector('.bt-w'), 'data-w', (b) => { out.style.fontWeight = b.dataset.w; });
+  }
+})();
