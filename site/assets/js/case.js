@@ -488,3 +488,21 @@
     radio(ty.querySelector('.bt-w'), 'data-w', (b) => { out.style.fontWeight = b.dataset.w; });
   }
 })();
+
+// SAIP tour: tabs + hotspots
+(() => {
+  const r = document.querySelector('[data-sp]');
+  if (!r) return;
+  r.querySelectorAll('[data-s]').forEach((b) => b.addEventListener('click', () => {
+    r.querySelectorAll('[data-s]').forEach((x) => x.setAttribute('aria-selected', x === b));
+    r.querySelectorAll('[data-p]').forEach((p) => { p.hidden = p.dataset.p !== b.dataset.s; });
+  }));
+  r.querySelectorAll('.sp-panel').forEach((p) => {
+    const pick = (n) => {
+      p.querySelectorAll('.sp-dot').forEach((d) => d.setAttribute('aria-expanded', d.dataset.n === n));
+      p.querySelectorAll('.sp-notes li').forEach((l) => l.classList.toggle('on', l.dataset.n === n));
+    };
+    p.querySelectorAll('.sp-dot').forEach((d) => { d.addEventListener('click', () => pick(d.dataset.n)); d.addEventListener('mouseenter', () => pick(d.dataset.n)); });
+    p.querySelectorAll('.sp-notes li').forEach((l) => l.addEventListener('mouseenter', () => pick(l.dataset.n)));
+  });
+})();
