@@ -27,18 +27,18 @@ export function work({ lang, dict, projects, variant }) {
   const T = (k) => esc(t(dict, k, lang));
   const base = (variant === 'selected' ? (lang === 'pl' ? '/wybrane' : '/en/selected') : (lang === 'pl' ? '' : '/en')) + (lang === 'pl' ? '/projekty/' : '/projects/');
   const tiles = projects.map((p, i) => `
-    <a class="tile " href="${base}${p.slug}/" style="--bg:${p.bg};--ink:${p.ink};--pw:${p.pastel};--tb:${p.tileBg};--tw:${p.tileWord};--sf:${p.swirlFill}" data-tile>
+    <${p.hasCase ? 'a' : 'div'} class="tile${p.hasCase ? '' : ' soon'}"${p.hasCase ? ` href="${base}${p.slug}/"` : ''} style="--bg:${p.bg};--ink:${p.ink};--pw:${p.pastel};--tb:${p.tileBg};--tw:${p.tileWord};--sf:${p.swirlFill}" data-tile>
       <span class="tile-media kind-${p.media.kind}" data-throw-area>
         <span class="tile-word" aria-hidden="true"${p.fit ? ' data-fit' : ''}>${esc(p.word[lang])}</span>
         ${media(p.media)}
         <span class="tile-meta" aria-hidden="true"><span>${p.num}</span><span>${esc(p.year)}</span></span>
-        <span class="tile-cta" aria-hidden="true">${T('home.work.cta')} →</span>
+        <span class="tile-cta" aria-hidden="true">${p.hasCase ? T('home.work.cta') + ' →' : (lang === 'pl' ? 'Case study wkrótce' : 'Case study soon')}</span>
       </span>
       <span class="tile-caption${p.noCaption ? ' sr-only' : ''}">
         <span class="tile-title"><strong>${esc(p.client[lang])}</strong> · ${esc(p.title[lang])}</span>
         <span class="tile-tags">${p.tags[lang].map(esc).join(' · ')}</span>
       </span>
-    </a>`).join('');
+    </${p.hasCase ? 'a' : 'div'}>`).join('');
   return `<section class="work" id="projects" aria-labelledby="work-title">
   <div class="section-head">
     <h2 id="work-title">${T('home.work.title')}</h2>

@@ -41,6 +41,7 @@ try {
     { id: 'main', paths: { pl: '/', en: '/en/' }, projects },
     { id: 'selected', paths: { pl: '/wybrane/', en: '/en/selected/' }, projects: projects.filter((p) => !p.siepomaga), noindex: true },
   ];
+  for (const v of variants) for (const p of v.projects) p.hasCase = ['grafika', 'zachmurzenie', 'marka-as'].includes(p.slug) || existsSync(join(contentDir, 'cases', p.slug + '.json'));
   for (const v of variants) {
     for (const lang of ['pl', 'en']) {
       const dict = { ...site[lang], home: homeCopy[lang] };
@@ -63,7 +64,7 @@ try {
   }
   // Case study pages: one per project that has content/cases/<slug>.json
   for (const v of variants) {
-    const list = v.projects;
+    const list = v.projects.filter((p) => p.hasCase);
     list.forEach((p, i) => {
       const file = join(contentDir, 'cases', p.slug + '.json');
       const isGfx = p.slug === 'grafika', isZach = p.slug === 'zachmurzenie', isBrand = p.slug === 'marka-as';
