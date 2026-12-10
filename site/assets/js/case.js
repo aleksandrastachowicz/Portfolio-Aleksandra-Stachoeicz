@@ -506,3 +506,17 @@
     p.querySelectorAll('.sp-notes li').forEach((l) => l.addEventListener('mouseenter', () => pick(l.dataset.n)));
   });
 })();
+
+// SAIP roles
+(() => {
+  const r = document.querySelector('[data-sr]');
+  if (!r) return;
+  const flow = document.querySelector('.sf');
+  const set = (i) => { if (flow) flow.className = flow.className.replace(/\bhl-\d\b/g, '').trim() + ' hl-' + i; };
+  r.querySelectorAll('[data-r]').forEach((b) => b.addEventListener('click', () => {
+    r.querySelectorAll('[data-r]').forEach((x) => x.setAttribute('aria-selected', x === b));
+    r.querySelectorAll('[data-rp]').forEach((p) => { p.hidden = p.dataset.rp !== b.dataset.r; });
+    set(b.dataset.r);
+  }));
+  set(0);
+})();

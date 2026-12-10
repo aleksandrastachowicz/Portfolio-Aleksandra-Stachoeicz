@@ -9,6 +9,25 @@ const SPOTS = [
   [[50, 58], [50, 71]],
 ];
 
+const ROLES = {
+  pl: [
+    ['Wnioskodawca', 'Składa wniosek w sześciu krokach, po arabsku albo po angielsku, opłaca go, a potem odpowiada ekspertowi, jeśli ten poprosi o poprawki.', [['arabic', 'Dane znaku po arabsku'], ['classif', 'Wybór klas i towarów'], ['payment', 'Płatność kartą lub przez SADAD']]],
+    ['Pełnomocnik', 'Składa wniosek w czyimś imieniu. Najpierw zgłasza się jako pełnomocnik jednego z czterech typów, a potem wyszukuje klienta po numerze.', [['agent-represent', 'Zgłoszenie pełnomocnika'], ['agent-client', 'Kto wypełnia wniosek']]],
+    ['Admin', 'Widzi wnioski, które nie zostały opłacone albo dokończone, zanim trafią do ekspertów.', [['admin-pending', 'Wniosek czekający na płatność']]],
+    ['Ekspert formalny', 'Sprawdza wniosek, nadaje klasyfikację wiedeńską sam albo przez stronę WIPO i decyduje, dokąd wniosek idzie dalej.', [['fe-review', 'Przegląd wniosku'], ['fe-vienna', 'Klasyfikacja wiedeńska'], ['fe-return', 'Zwrot do wnioskodawcy'], ['fe-priority', 'Wysłane do eksperta ds. pierwszeństwa']]],
+  ],
+  en: [
+    ['Applicant', 'Files the application in six steps, in Arabic or English, pays for it and then responds to the examiner if they ask for changes.', [['arabic', 'Mark details in Arabic'], ['classif', 'Choosing classes and goods'], ['payment', 'Paying by card or via SADAD']]],
+    ['Agent', 'Files on someone else’s behalf. First applies as one of four agent types, then finds the client by their number.', [['agent-represent', 'Agent application'], ['agent-client', 'Who fills in the application']]],
+    ['Admin', 'Sees applications that weren’t paid for or finished before they reach the examiners.', [['admin-pending', 'Application awaiting payment']]],
+    ['Formal examiner', 'Reviews the application, assigns the Vienna classification directly or through the WIPO site, and decides where it goes next.', [['fe-review', 'Application review'], ['fe-vienna', 'Vienna classification'], ['fe-return', 'Returned to the applicant'], ['fe-priority', 'Sent to the priority examiner']]],
+  ],
+};
+const FLOW = {
+  pl: { nodes: ['Wnioskodawca lub pełnomocnik', 'Opłacony wniosek', 'Ekspert formalny', 'Ekspert ds. pierwszeństwa', 'Badanie merytoryczne', 'Do wnioskodawcy: edycja lub prośba o zmiany'], back: 'Wnioskodawca odpowiada i wniosek wraca do eksperta formalnego. Jeśli nie odpowie, proces ma osobną ścieżkę.', admin: 'Admin widzi wnioski nieopłacone i niedokończone' },
+  en: { nodes: ['Applicant or agent', 'Paid application', 'Formal examiner', 'Priority examiner', 'Substantive examination', 'Back to applicant: edit or request changes'], back: 'The applicant responds and the application returns to the formal examiner. If they don’t respond, the process has its own path.', admin: 'Admin sees unpaid and unfinished applications' },
+};
+
 const T = {
   pl: {
     lead: 'Rejestracja znaku towarowego w portalu Saudyjskiego Urzędu Własności Intelektualnej (SAIP). Projektowałam formularz wniosku dla Crafton: od regulaminu, przez dane znaku i prawo pierwszeństwa, po potwierdzenie płatności.',
@@ -28,6 +47,12 @@ const T = {
       ['Potwierdzenie zawiera numer wniosku, którego ktoś będzie potrzebował w kontakcie z urzędem.', 'Dwa następne kroki: powrót na stronę główną i faktura do pobrania.'],
     ],
     note: 'Uwaga',
+    rolesL: 'Role',
+    rolesT: 'Jeden wniosek, wiele ról',
+    rolesX: 'Wniosek nie kończy się na płatności. Zaprojektowałam też to, co dzieje się dalej: kto go przegląda, gdzie trafia i jak wraca do wnioskodawcy. Wybierz rolę.',
+    flowT2: 'Dokąd idzie wniosek',
+    mapL: 'Skala',
+    mapX: 'Cała mapa procesu rejestracji z ekranami wszystkich ról, pokazana z daleka.',
     next: 'Następny projekt',
   },
   en: {
@@ -48,6 +73,12 @@ const T = {
       ['The confirmation carries the application number people will need when contacting the authority.', 'Two next steps: back to the homepage, or download the invoice.'],
     ],
     note: 'Note',
+    rolesL: 'Roles',
+    rolesT: 'One application, many roles',
+    rolesX: 'The application doesn’t end at payment. I also designed what happens next: who reviews it, where it goes and how it comes back to the applicant. Pick a role.',
+    flowT2: 'Where the application goes',
+    mapL: 'Scale',
+    mapX: 'The whole registration map with every role’s screens, shown from a distance.',
     next: 'Next project',
   },
 };
@@ -56,7 +87,7 @@ export function saipPage({ lang, project, next, nextHref }) {
   const L = T[lang];
   const img = (n) => `/assets/img/work/${n}.webp`;
   const sec = (label, inner, cls = '') => `<section class="cs cs-wide ${cls}"><h2 class="cs-label">${esc(label)}</h2><div class="cs-body">${inner}</div></section>`;
-  const browser = (n, cls = '') => `<span class="sp-br ${cls}"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="${img(n)}" alt="" decoding="async"></span>`;
+  const browser = (n, cls = '', c = false) => `<span class="sp-br ${cls}"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="${c ? `/assets/img/cases/saip/${n}.webp` : img(n)}" alt="" loading="lazy" decoding="async"></span>`;
 
   const hero = `
   <header class="cs-hero sp-hero">
@@ -90,9 +121,29 @@ export function saipPage({ lang, project, next, nextHref }) {
       </div>`).join('')}
     </div>`);
 
+  const R = ROLES[lang], F = FLOW[lang];
+  const roles = sec(L.rolesL, `
+    <h3 class="cs-h3" data-reveal>${esc(L.rolesT)}</h3>
+    <p class="cs-text" data-reveal>${esc(L.rolesX)}</p>
+    <div class="sr" data-sr>
+      <div class="sp-tabs" role="tablist">${R.map(([n], i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-r="${i}">${esc(n)}</button>`).join('')}</div>
+      ${R.map(([n, d, shots], i) => `<div class="sr-p" data-rp="${i}"${i ? ' hidden' : ''}>
+        <p class="sr-d">${esc(d)}</p>
+        <div class="sr-shots">${shots.map(([f, c]) => `<figure>${browser(f, '', true)}<figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>
+      </div>`).join('')}
+    </div>
+    <h3 class="cs-h3 vm-mlh" data-reveal>${esc(L.flowT2)}</h3>
+    <div class="sf" data-reveal>
+      <div class="sf-row"><span class="sf-n r0">${esc(F.nodes[0])}</span><i></i><span class="sf-n">${esc(F.nodes[1])}</span><i></i><span class="sf-n r3 hub">${esc(F.nodes[2])}</span></div>
+      <p class="sf-admin r2">${esc(F.admin)}</p>
+      <div class="sf-out">${F.nodes.slice(3).map((n, i) => `<span class="sf-n o${i}">${esc(n)}</span>`).join('')}</div>
+      <p class="sf-back">↺ ${esc(F.back)}</p>
+    </div>`);
+  const map = sec(L.mapL, `<p class="cs-text" data-reveal>${esc(L.mapX)}</p><img class="sm" src="/assets/img/cases/saip/map.webp" alt="" loading="lazy" decoding="async" data-reveal>`);
+
   return `
 <article class="case saip" style="--tb:${project.tileBg};--tw:${project.tileWord}">
-  ${hero}${intro}${flow}${tour}
+  ${hero}${intro}${flow}${tour}${roles}${map}
   <a class="case-next" href="${nextHref}" style="--ntb:${next.tileBg};--ntw:${next.tileWord}">
     <span class="case-next-label">${esc(L.next)}</span>
     <span class="case-next-word"${next.fit ? ' data-fit' : ''}>${esc(next.word[lang])}</span>
