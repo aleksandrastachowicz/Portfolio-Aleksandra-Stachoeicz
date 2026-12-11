@@ -28,6 +28,27 @@ const FLOW = {
   en: { nodes: ['Applicant or agent', 'Paid application', 'Formal examiner', 'Priority examiner', 'Substantive examination', 'Back to applicant: edit or request changes'], back: 'The applicant responds and the application returns to the formal examiner. If they don’t respond, the process has its own path.', admin: 'Admin sees unpaid and unfinished applications' },
 };
 
+const STAGES = {
+  pl: [
+    ['Zgłoszenie', 'Opłata za zgłoszenie', [['pay', 'Oczekuje na płatność'], ['new', 'Nowy'], ['bad', 'Umorzony']], ['Pending payment for application submission. Complete the payment to begin the examination process.', 'Thank you for the payment. Application is awaiting examination.']],
+    ['Badanie', 'Formalne, pierwszeństwa, merytoryczne i audyt', [['study', 'W trakcie badania'], ['back', 'Zwrócony do poprawy'], ['bad', 'Niedokończony']], ['Application is under study.', 'Application has been returned to modify data.']],
+    ['Decyzja', 'Przyjęcie, warunki albo odmowa', [['ok', 'Przyjęty'], ['back', 'Warunki do akceptacji'], ['bad', 'Odrzucony']], ['Application has been accepted. Proceed to payment to start the process of publication.', 'Application has been rejected.']],
+    ['Publikacja', '60 dni w Dzienniku urzędowym', [['pay', 'Oczekuje na płatność'], ['ok', 'Opublikowany']], ['Thank you for the payment. Your trademark will be published in the Gazette for 60 days.']],
+    ['Rejestracja', 'Ostatnia opłata i znak w rejestrze', [['pay', 'Oczekuje na płatność'], ['ok', 'Zarejestrowany']], ['Publication ended. Complete the payment for registration to register your trademark.', 'Thank you for the payment. Your trademark has been officially registered.']],
+  ],
+  en: [
+    ['Submission', 'Application fee', [['pay', 'Pending payment'], ['new', 'New'], ['bad', 'Waived']], ['Pending payment for application submission. Complete the payment to begin the examination process.', 'Thank you for the payment. Application is awaiting examination.']],
+    ['Examination', 'Formal, priority, substantive and audit', [['study', 'Under study'], ['back', 'Returned'], ['bad', 'Not completed']], ['Application is under study.', 'Application has been returned to modify data.']],
+    ['Decision', 'Accepted, conditions or rejection', [['ok', 'Accepted'], ['back', 'Conditions to accept'], ['bad', 'Rejected']], ['Application has been accepted. Proceed to payment to start the process of publication.', 'Application has been rejected.']],
+    ['Publication', '60 days in the official Gazette', [['pay', 'Pending payment'], ['ok', 'Published']], ['Thank you for the payment. Your trademark will be published in the Gazette for 60 days.']],
+    ['Registration', 'Final fee and the mark in the register', [['pay', 'Pending payment'], ['ok', 'Registered']], ['Publication ended. Complete the payment for registration to register your trademark.', 'Thank you for the payment. Your trademark has been officially registered.']],
+  ],
+};
+const CC = {
+  pl: { title: 'Drugi proces: unieważnienie wyrokiem sądu', text: 'Osobna ścieżka dla znaków, które sąd nakazał unieważnić. Inne role, inne dokumenty, ten sam system statusów i ten sam układ ekranów.', nodes: ['Wnioskodawca', 'Ekspert prawny', 'Kierownik ds. sporów', 'Przyjęty'], back: 'Ekspert może odesłać wniosek do poprawy, a kierownik z powrotem do eksperta.', shots: [['cc-select', 'Wybór znaku do unieważnienia'], ['cc-legal', 'Dane wyroku: daty w kalendarzu hidżry i gregoriańskim'], ['cc-litig', 'Wiadomość od eksperta prawnego'], ['cc-voluntary', 'Decyzja z edytowalną wiadomością do wnioskodawcy']] },
+  en: { title: 'A second process: cancellation by court order', text: 'A separate path for marks a court ordered to cancel. Different roles and documents, the same status system and the same screen layout.', nodes: ['Applicant', 'Legal examiner', 'Litigation manager', 'Accepted'], back: 'The examiner can return the application for changes, and the manager can send it back to the examiner.', shots: [['cc-select', 'Choosing the mark to cancel'], ['cc-legal', 'Ruling details: dates in the Hijri and Gregorian calendars'], ['cc-litig', 'Message from the legal examiner'], ['cc-voluntary', 'Decision with an editable message to the applicant']] },
+};
+
 const T = {
   pl: {
     lead: 'Rejestracja znaku towarowego w portalu Saudyjskiego Urzędu Własności Intelektualnej (SAIP). Projektowałam formularz wniosku dla Crafton: od regulaminu, przez dane znaku i prawo pierwszeństwa, po potwierdzenie płatności.',
@@ -51,8 +72,12 @@ const T = {
     rolesT: 'Jeden wniosek, wiele ról',
     rolesX: 'Wniosek nie kończy się na płatności. Zaprojektowałam też to, co dzieje się dalej: kto go przegląda, gdzie trafia i jak wraca do wnioskodawcy. Wybierz rolę.',
     flowT2: 'Dokąd idzie wniosek',
-    mapL: 'Skala',
-    mapX: 'Cała mapa procesu rejestracji z ekranami wszystkich ról, pokazana z daleka.',
+    stL: 'Statusy',
+    stT: 'Statusy i powiadomienia na całej drodze znaku',
+    stX: 'Od zgłoszenia do rejestracji minie kilka miesięcy, więc wnioskodawca musi zawsze wiedzieć, na jakim etapie jest wniosek i co ma zrobić. Rozpisałam statusy i powiadomienia dla każdego etapu. Wybierz etap.',
+    stRules: [['30 dni', 'na każdą opłatę, z przypomnieniem 3 dni i 24 godziny przed terminem. Potem wniosek jest umarzany.'], ['90 dni', 'od opłaty do ostatecznej decyzji audytora merytorycznego.'], ['60 dni', 'publikacji w Dzienniku urzędowym przed rejestracją.']],
+    notif: 'Powiadomienie',
+    ccL: 'Unieważnienie',
     next: 'Następny projekt',
   },
   en: {
@@ -77,8 +102,12 @@ const T = {
     rolesT: 'One application, many roles',
     rolesX: 'The application doesn’t end at payment. I also designed what happens next: who reviews it, where it goes and how it comes back to the applicant. Pick a role.',
     flowT2: 'Where the application goes',
-    mapL: 'Scale',
-    mapX: 'The whole registration map with every role’s screens, shown from a distance.',
+    stL: 'Statuses',
+    stT: 'Statuses and notifications along the whole way',
+    stX: 'Registration takes months, so the applicant must always know which stage the application is at and what to do next. I mapped statuses and notifications for every stage. Pick a stage.',
+    stRules: [['30 days', 'for each payment, with a reminder 3 days and 24 hours before the deadline. After that the application is waived.'], ['90 days', 'from payment to the substantive auditor’s final decision.'], ['60 days', 'of publication in the official Gazette before registration.']],
+    notif: 'Notification',
+    ccL: 'Cancellation',
     next: 'Next project',
   },
 };
@@ -139,11 +168,27 @@ export function saipPage({ lang, project, next, nextHref }) {
       <div class="sf-out">${F.nodes.slice(3).map((n, i) => `<span class="sf-n o${i}">${esc(n)}</span>`).join('')}</div>
       <p class="sf-back">↺ ${esc(F.back)}</p>
     </div>`);
-  const map = sec(L.mapL, `<p class="cs-text" data-reveal>${esc(L.mapX)}</p><img class="sm" src="/assets/img/cases/saip/map.webp" alt="" loading="lazy" decoding="async" data-reveal>`);
+  const S = STAGES[lang], C = CC[lang];
+  const status = sec(L.stL, `
+    <h3 class="cs-h3" data-reveal>${esc(L.stT)}</h3>
+    <p class="cs-text" data-reveal>${esc(L.stX)}</p>
+    <div class="st" data-st>
+      <ol class="st-line" role="tablist">${S.map(([n, d], i) => `<li><button type="button" role="tab" aria-selected="${i === 0}" data-g="${i}"><span>${i + 1}</span><b>${esc(n)}</b><small>${esc(d)}</small></button></li>`).join('')}</ol>
+      ${S.map(([, , chips, notes], i) => `<div class="st-p" data-gp="${i}"${i ? ' hidden' : ''}>
+        <div class="st-chips">${chips.map(([k, t]) => `<span class="st-c ${k}">${esc(t)}</span>`).join('')}</div>
+        <div class="st-n">${notes.map((t) => `<div class="vm-card"><div class="vm-n"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M10 6v5M10 14h.01"/></svg><div><small>${esc(L.notif)}</small><p lang="en">${esc(t)}</p></div></div></div>`).join('')}</div>
+      </div>`).join('')}
+    </div>
+    <dl class="zst st-rules">${L.stRules.map(([n, t]) => `<div class="zst-c" data-reveal><dt>${esc(n)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl>`);
+  const cc = sec(L.ccL, `
+    <h3 class="cs-h3" data-reveal>${esc(C.title)}</h3>
+    <p class="cs-text" data-reveal>${esc(C.text)}</p>
+    <div class="sf" data-reveal><div class="sf-row">${C.nodes.map((n, i) => `${i ? '<i></i>' : ''}<span class="sf-n${i === 3 ? ' hub' : ''}">${esc(n)}</span>`).join('')}</div><p class="sf-back">↺ ${esc(C.back)}</p></div>
+    <div class="sr-shots cc-shots">${C.shots.map(([f, c]) => `<figure data-reveal>${browser(f, '', true)}<figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>`);
 
   return `
 <article class="case saip" style="--tb:${project.tileBg};--tw:${project.tileWord}">
-  ${hero}${intro}${flow}${tour}${roles}${map}
+  ${hero}${intro}${flow}${tour}${roles}${status}${cc}
   <a class="case-next" href="${nextHref}" style="--ntb:${next.tileBg};--ntw:${next.tileWord}">
     <span class="case-next-label">${esc(L.next)}</span>
     <span class="case-next-word"${next.fit ? ' data-fit' : ''}>${esc(next.word[lang])}</span>

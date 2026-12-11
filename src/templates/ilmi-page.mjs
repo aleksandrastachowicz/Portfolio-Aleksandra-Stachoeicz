@@ -12,6 +12,12 @@ const FLOWS = [
   ['reset', ['2_168219', '2_168800', '2_169118', '2_169176']],
 ];
 
+const WF = [
+  ['book', ['2_116819', '2_117047', '2_117435', '2_117660', '2_118046', '2_118495', '2_119133', '2_119485']],
+  ['ticket', ['2_113071', '2_113682', '2_116060', '2_116005']],
+  ['explore', ['11_92370', '11_95380', '11_94817', '11_103919', '11_102204']],
+];
+
 const T = {
   pl: {
     lead: 'Aplikacja centrum nauki ilmi. Projektowałam w niej część związaną z kontem: rejestrację, logowanie, onboarding, dostęp dla gości i szybkie logowanie, od makiet po gotowy interfejs. Projekt nie został ukończony.',
@@ -27,6 +33,10 @@ const T = {
     accL: 'Dostępność',
     accT: 'Ustawienia dostępności już przy zakładaniu konta',
     accX: 'Pytanie o potrzeby dostępności pada w trakcie rejestracji, a nie gdzieś w ustawieniach. Gość też może zmienić rozmiar tekstu, kontrast, czcionkę dla osób z dysleksją i język, arabski albo angielski.',
+    wf2L: 'Dalej w aplikacji',
+    wf2T: 'Bilety, kalendarz i odkrywanie',
+    wf2X: 'Makiety kolejnych części aplikacji. Zakup biletu ma trzy kroki, a już w pierwszym można zaznaczyć potrzebę wsparcia na miejscu i dodać rodzinę albo znajomych.',
+    wf2: { book: 'Zakup biletu', ticket: 'Moje bilety', explore: 'Odkrywanie i kalendarz' },
     mapL: 'Skala',
     mapX: 'Makiety reszty aplikacji: konto, rodzina i znajomi, powiadomienia, bilety, kalendarz, odkrywanie i płatności. Pokazane z daleka.',
     drag: 'Przesuń, żeby porównać makietę z UI',
@@ -46,6 +56,10 @@ const T = {
     accL: 'Accessibility',
     accT: 'Accessibility settings while creating the account',
     accX: 'The question about accessibility needs comes up during registration, not hidden in settings. Guests can also change text size, contrast, a dyslexia-friendly font and the language, Arabic or English.',
+    wf2L: 'Further in the app',
+    wf2T: 'Tickets, calendar and explore',
+    wf2X: 'Wireframes for the next parts of the app. Buying a ticket takes three steps, and already in the first one you can ask for on-site support and add family or friends.',
+    wf2: { book: 'Buying a ticket', ticket: 'My tickets', explore: 'Explore and calendar' },
     mapL: 'Scale',
     mapX: 'Wireframes for the rest of the app: account, family and friends, notifications, tickets, calendar, explore and payments. Shown from a distance.',
     drag: 'Drag to compare the wireframe with the UI',
@@ -94,6 +108,14 @@ export function ilmiPage({ lang, project, next, nextHref }) {
       ${FLOWS.map(([k, ids], i) => `<div class="il-strip" data-fp="${k}"${i ? ' hidden' : ''}>${ids.map((id, j) => `<figure style="--d:${j * 60}ms">${ph(`${k}-${id}`)}<figcaption>${String(j + 1).padStart(2, '0')}</figcaption></figure>`).join('')}</div>`).join('')}
     </div>`);
 
+  const wf2 = sec(L.wf2L, `
+    <h3 class="cs-h3" data-reveal>${esc(L.wf2T)}</h3>
+    <p class="cs-text" data-reveal>${esc(L.wf2X)}</p>
+    <div class="il-flows" data-il>
+      <div class="sp-tabs" role="tablist">${WF.map(([k], i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-f="${k}">${esc(L.wf2[k])}</button>`).join('')}</div>
+      ${WF.map(([k, ids], i) => `<div class="il-strip" data-fp="${k}"${i ? ' hidden' : ''}>${ids.map((id, j) => `<figure style="--d:${j * 60}ms">${ph(`${k}-${id}`, 'wf')}<figcaption>${String(j + 1).padStart(2, '0')}</figcaption></figure>`).join('')}</div>`).join('')}
+    </div>`);
+
   const acc = sec(L.accL, `
     <h3 class="cs-h3" data-reveal>${esc(L.accT)}</h3>
     <p class="cs-text" data-reveal>${esc(L.accX)}</p>
@@ -104,7 +126,7 @@ export function ilmiPage({ lang, project, next, nextHref }) {
 
   return `
 <article class="case ilmi" style="--tb:${project.tileBg};--tw:${project.tileWord}">
-  ${hero}${intro}${wf}${flows}${acc}${map}
+  ${hero}${intro}${wf}${flows}${acc}${wf2}${map}
   <a class="case-next" href="${nextHref}" style="--ntb:${next.tileBg};--ntw:${next.tileWord}">
     <span class="case-next-label">${esc(L.next)}</span>
     <span class="case-next-word"${next.fit ? ' data-fit' : ''}>${esc(next.word[lang])}</span>

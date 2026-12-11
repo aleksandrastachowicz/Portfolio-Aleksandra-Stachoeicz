@@ -524,10 +524,18 @@
 // ilmi: wireframe/UI sliders + flow tabs
 (() => {
   document.querySelectorAll('.il-cmp input').forEach((r) => r.addEventListener('input', () => r.parentElement.style.setProperty('--x', r.value + '%')));
-  const f = document.querySelector('[data-il]');
-  if (!f) return;
-  f.querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-il]').forEach((f) => f.querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click', () => {
     f.querySelectorAll('[data-f]').forEach((x) => x.setAttribute('aria-selected', x === b));
     f.querySelectorAll('[data-fp]').forEach((p) => { p.hidden = p.dataset.fp !== b.dataset.f; if (!p.hidden) p.scrollLeft = 0; });
+  })));
+})();
+
+// SAIP status stages
+(() => {
+  const r = document.querySelector('[data-st]');
+  if (!r) return;
+  r.querySelectorAll('[data-g]').forEach((b) => b.addEventListener('click', () => {
+    r.querySelectorAll('[data-g]').forEach((x) => x.setAttribute('aria-selected', x === b));
+    r.querySelectorAll('[data-gp]').forEach((p) => { p.hidden = p.dataset.gp !== b.dataset.g; });
   }));
 })();
