@@ -534,8 +534,10 @@
 (() => {
   const r = document.querySelector('[data-st]');
   if (!r) return;
-  r.querySelectorAll('[data-g]').forEach((b) => b.addEventListener('click', () => {
-    r.querySelectorAll('[data-g]').forEach((x) => x.setAttribute('aria-selected', x === b));
+  const bs = [...r.querySelectorAll('[data-g]')];
+  bs.forEach((b, i) => b.addEventListener('click', () => {
+    bs.forEach((x, j) => { x.setAttribute('aria-selected', x === b); x.classList.toggle('done', j < i); });
+    r.style.setProperty('--p', i);
     r.querySelectorAll('[data-gp]').forEach((p) => { p.hidden = p.dataset.gp !== b.dataset.g; });
   }));
 })();

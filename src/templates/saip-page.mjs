@@ -83,9 +83,9 @@ const T = {
     flowT2: 'Dokąd idzie wniosek',
     stL: 'Statusy',
     stT: 'Statusy i powiadomienia na całej drodze znaku',
-    stX: 'Od zgłoszenia do rejestracji minie kilka miesięcy, więc wnioskodawca musi zawsze wiedzieć, na jakim etapie jest wniosek i co ma zrobić. Rozpisałam statusy i powiadomienia dla każdego etapu. Wybierz etap.',
-    stRules: [['30 dni', 'na każdą opłatę, z przypomnieniem 3 dni i 24 godziny przed terminem. Potem wniosek jest umarzany.'], ['90 dni', 'od opłaty do ostatecznej decyzji audytora merytorycznego.'], ['60 dni', 'publikacji w Dzienniku urzędowym przed rejestracją.']],
-    notif: 'Powiadomienie',
+    stX: 'Od zgłoszenia do rejestracji minie kilka miesięcy, więc wnioskodawca musi zawsze wiedzieć, na jakim etapie jest wniosek i co ma zrobić. Rozpisałam statusy i powiadomienia dla każdego etapu. Na każdą opłatę jest 30 dni, z przypomnieniem 3 dni i 24 godziny przed terminem. Wybierz etap.',
+    stRules: [[20, '30 dni na opłatę'], [40, 'do 90 dni na decyzję'], [80, '60 dni publikacji']],
+    notifs: 'Powiadomienia', stNow: 'Możliwe statusy', ago: ['teraz', '2 dni temu', 'tydzień temu'],
     ccL: 'Unieważnienie',
     ipL: 'Wyszukiwarka',
     ipT: 'Wyszukiwarka własności intelektualnej',
@@ -122,9 +122,9 @@ const T = {
     flowT2: 'Where the application goes',
     stL: 'Statuses',
     stT: 'Statuses and notifications along the whole way',
-    stX: 'Registration takes months, so the applicant must always know which stage the application is at and what to do next. I mapped statuses and notifications for every stage. Pick a stage.',
-    stRules: [['30 days', 'for each payment, with a reminder 3 days and 24 hours before the deadline. After that the application is waived.'], ['90 days', 'from payment to the substantive auditor’s final decision.'], ['60 days', 'of publication in the official Gazette before registration.']],
-    notif: 'Notification',
+    stX: 'Registration takes months, so the applicant must always know which stage the application is at and what to do next. I mapped statuses and notifications for every stage. Each payment has 30 days, with reminders 3 days and 24 hours before the deadline. Pick a stage.',
+    stRules: [[20, '30 days to pay'], [40, 'up to 90 days to decide'], [80, '60 days of publication']],
+    notifs: 'Notifications', stNow: 'Possible statuses', ago: ['now', '2 days ago', 'a week ago'],
     ccL: 'Cancellation',
     ipL: 'Search',
     ipT: 'Intellectual property search',
@@ -199,14 +199,18 @@ export function saipPage({ lang, project, next, nextHref }) {
   const status = sec(L.stL, `
     <h3 class="cs-h3" data-reveal>${esc(L.stT)}</h3>
     <p class="cs-text" data-reveal>${esc(L.stX)}</p>
-    <div class="st" data-st>
-      <ol class="st-line" role="tablist">${S.map(([n, d], i) => `<li><button type="button" role="tab" aria-selected="${i === 0}" data-g="${i}"><span>${i + 1}</span><b>${esc(n)}</b><small>${esc(d)}</small></button></li>`).join('')}</ol>
-      ${S.map(([, , chips, notes], i) => `<div class="st-p" data-gp="${i}"${i ? ' hidden' : ''}>
-        <div class="st-chips">${chips.map(([k, t]) => `<span class="st-c ${k}">${esc(t)}</span>`).join('')}</div>
-        <div class="st-n">${notes.map((t) => `<div class="vm-card"><div class="vm-n"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M10 6v5M10 14h.01"/></svg><div><small>${esc(L.notif)}</small><p lang="en">${esc(t)}</p></div></div></div>`).join('')}</div>
-      </div>`).join('')}
-    </div>
-    <dl class="zst st-rules">${L.stRules.map(([n, t]) => `<div class="zst-c" data-reveal><dt>${esc(n)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl>`);
+    <div class="st2" data-st style="--p:0">
+      <div class="st2-line" aria-hidden="true"><i></i></div>
+      ${L.stRules.map(([pos, t]) => `<span class="st2-ann" style="left:${pos}%">${esc(t)}</span>`).join('')}
+      <ol class="st2-nodes" role="tablist">${S.map(([n, d], i) => `<li><button type="button" role="tab" aria-selected="${i === 0}" data-g="${i}"><span class="st2-dot">${i + 1}</span><b>${esc(n)}</b><small>${esc(d)}</small></button></li>`).join('')}</ol>
+      <div class="st2-card">
+        <div class="st2-bar"><span class="st2-logo" aria-hidden="true"></span><b>${esc(L.notifs)}</b><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3a4 4 0 0 0-4 4v3l-1.5 2.5h11L14 10V7a4 4 0 0 0-4-4zM8.5 15a1.5 1.5 0 0 0 3 0"/></svg></div>
+        ${S.map(([, , chips, notes], i) => `<div class="st2-p" data-gp="${i}"${i ? ' hidden' : ''}>
+          <div class="st2-st"><p>${esc(L.stNow)}</p>${chips.map(([k, t], j) => `<span class="st2-c ${k}" style="--d:${j * 70}ms"><i></i>${esc(t)}</span>`).join('')}</div>
+          <ul class="st2-n">${notes.map((t, j) => `<li style="--d:${120 + j * 90}ms"><span class="st2-ic ${chips[Math.min(j, chips.length - 1)][0]}" aria-hidden="true"></span><div><p lang="en">${esc(t)}</p><small>${esc(L.ago[j])}</small></div></li>`).join('')}</ul>
+        </div>`).join('')}
+      </div>
+    </div>`);
   const cc = sec(L.ccL, `
     <h3 class="cs-h3" data-reveal>${esc(C.title)}</h3>
     <p class="cs-text" data-reveal>${esc(C.text)}</p>
