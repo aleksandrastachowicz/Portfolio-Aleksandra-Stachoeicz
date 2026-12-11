@@ -551,3 +551,30 @@
     r.querySelectorAll('[data-kp]').forEach((p) => { p.hidden = p.dataset.kp !== b.dataset.k; });
   }));
 })();
+
+// Get Sh*t Done v2
+(() => {
+  const f = document.querySelector('[data-gf]');
+  if (!f) return;
+  f.querySelectorAll('[data-t]').forEach((b) => b.addEventListener('click', () => {
+    f.querySelectorAll('[data-t]').forEach((x) => x.setAttribute('aria-selected', x === b));
+    f.querySelectorAll('[data-tp]').forEach((p) => { const on = p.dataset.tp === b.dataset.t; p.hidden = !on; p.classList.toggle('on', on); });
+  }));
+  const d = document.querySelector('[data-dash]');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (d) new IntersectionObserver((es, o) => {
+    if (!es[0].isIntersecting) return;
+    o.disconnect(); d.classList.add('on');
+    d.querySelectorAll('[data-count]').forEach((el) => {
+      const to = +el.dataset.count;
+      if (reduce) { el.textContent = to; return; }
+      const t0 = performance.now();
+      const step = (t) => { const k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.35 }).observe(d);
+  document.querySelectorAll('[data-imp]').forEach((a) => a.querySelectorAll('[data-bv]').forEach((b) => b.addEventListener('click', () => {
+    a.querySelectorAll('[data-bv]').forEach((x) => x.setAttribute('aria-checked', x === b));
+    a.querySelector('.gd-imp-v').dataset.v = b.dataset.bv;
+  })));
+})();
