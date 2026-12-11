@@ -520,3 +520,14 @@
   }));
   set(0);
 })();
+
+// ilmi: wireframe/UI sliders + flow tabs
+(() => {
+  document.querySelectorAll('.il-cmp input').forEach((r) => r.addEventListener('input', () => r.parentElement.style.setProperty('--x', r.value + '%')));
+  const f = document.querySelector('[data-il]');
+  if (!f) return;
+  f.querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click', () => {
+    f.querySelectorAll('[data-f]').forEach((x) => x.setAttribute('aria-selected', x === b));
+    f.querySelectorAll('[data-fp]').forEach((p) => { p.hidden = p.dataset.fp !== b.dataset.f; if (!p.hidden) p.scrollLeft = 0; });
+  }));
+})();

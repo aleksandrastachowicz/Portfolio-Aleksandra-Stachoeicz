@@ -9,6 +9,7 @@ import { work, clients } from './templates/work.mjs';
 import { casePage } from './templates/case.mjs';
 import { brandPage } from './templates/brand-page.mjs';
 import { saipPage } from './templates/saip-page.mjs';
+import { ilmiPage } from './templates/ilmi-page.mjs';
 import { graphicsPage } from './templates/graphics-page.mjs';
 import { zachPage } from './templates/zach-page.mjs';
 import { existsSync } from 'node:fs';
@@ -42,7 +43,7 @@ try {
     { id: 'main', paths: { pl: '/', en: '/en/' }, projects },
     { id: 'selected', paths: { pl: '/wybrane/', en: '/en/selected/' }, projects: projects.filter((p) => !p.siepomaga), noindex: true },
   ];
-  for (const v of variants) for (const p of v.projects) p.hasCase = ['grafika', 'zachmurzenie', 'marka-as', 'saip'].includes(p.slug) || existsSync(join(contentDir, 'cases', p.slug + '.json'));
+  for (const v of variants) for (const p of v.projects) p.hasCase = ['grafika', 'zachmurzenie', 'marka-as', 'saip', 'ilmi'].includes(p.slug) || existsSync(join(contentDir, 'cases', p.slug + '.json'));
   for (const v of variants) {
     for (const lang of ['pl', 'en']) {
       const dict = { ...site[lang], home: homeCopy[lang] };
@@ -68,9 +69,9 @@ try {
     const list = v.projects.filter((p) => p.hasCase);
     list.forEach((p, i) => {
       const file = join(contentDir, 'cases', p.slug + '.json');
-      const isGfx = p.slug === 'grafika', isZach = p.slug === 'zachmurzenie', isBrand = p.slug === 'marka-as', isSaip = p.slug === 'saip';
+      const isGfx = p.slug === 'grafika', isZach = p.slug === 'zachmurzenie', isBrand = p.slug === 'marka-as', isSaip = p.slug === 'saip', isIlmi = p.slug === 'ilmi';
       if (!p.hasCase) return;
-      const c = isGfx || isZach || isBrand || isSaip ? { pl: { lead: '' }, en: { lead: '' } } : JSON.parse(readFileSync(file, 'utf8'));
+      const c = isGfx || isZach || isBrand || isSaip || isIlmi ? { pl: { lead: '' }, en: { lead: '' } } : JSON.parse(readFileSync(file, 'utf8'));
       const next = list[(i + 1) % list.length];
       for (const lang of ['pl', 'en']) {
         const dict = { ...site[lang], home: homeCopy[lang] };
@@ -79,7 +80,7 @@ try {
         const html = layout({
           lang, dict, path: base + p.slug + '/', altPath: altBase + p.slug + '/', contact: site.contact, noindex: v.noindex, page: 'case',
           title: `${p.title[lang]} · Aleksandra Stachowicz`, description: c[lang].lead || p.title[lang],
-          body: isSaip ? saipPage({ lang, project: p, next, nextHref: base + next.slug + '/' }) : isBrand ? brandPage({ lang, project: p, next, nextHref: base + next.slug + '/' }) : isZach ? zachPage({ lang, project: p, next, nextHref: base + next.slug + '/' }) : isGfx ? graphicsPage({ lang, project: p, next, nextHref: base + next.slug + '/' }) : casePage({ lang, project: p, c, next, nextHref: base + next.slug + '/' }),
+          body: isIlmi ? ilmiPage({ lang, project: p, next, nextHref: base + next.slug + '/' }) : isSaip ? saipPage({ lang, project: p, next, nextHref: base + next.slug + '/' }) : isBrand ? brandPage({ lang, project: p, next, nextHref: base + next.slug + '/' }) : isZach ? zachPage({ lang, project: p, next, nextHref: base + next.slug + '/' }) : isGfx ? graphicsPage({ lang, project: p, next, nextHref: base + next.slug + '/' }) : casePage({ lang, project: p, c, next, nextHref: base + next.slug + '/' }),
         });
         write(base.slice(1) + p.slug + '/index.html', html);
       }
