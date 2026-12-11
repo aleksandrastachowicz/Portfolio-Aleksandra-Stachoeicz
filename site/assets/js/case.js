@@ -539,3 +539,13 @@
     r.querySelectorAll('[data-gp]').forEach((p) => { p.hidden = p.dataset.gp !== b.dataset.g; });
   }));
 })();
+
+// SAIP scope tabs
+(() => {
+  const r = document.querySelector('[data-sc]');
+  if (!r) return;
+  r.querySelectorAll('[data-k]').forEach((b) => b.addEventListener('click', () => {
+    r.querySelectorAll('[data-k]').forEach((x) => x.setAttribute('aria-selected', x === b));
+    r.querySelectorAll('[data-kp]').forEach((p) => { p.hidden = p.dataset.kp !== b.dataset.k; });
+  }));
+})();

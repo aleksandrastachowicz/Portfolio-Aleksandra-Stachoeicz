@@ -1,0 +1,378 @@
+{
+ "platform": {
+  "Research": [
+   [
+    "UX & UI Audit",
+    "ux"
+   ],
+   [
+    "Benchmarks",
+    "ux"
+   ],
+   [
+    "Platform Information Architecture",
+    "ux"
+   ],
+   [
+    "Usability tests onsite",
+    "ux"
+   ]
+  ],
+  "General": [
+   [
+    "Gazette",
+    "uxui"
+   ],
+   [
+    "IP Academy",
+    "ux"
+   ],
+   [
+    "Support Center",
+    "uxui"
+   ],
+   [
+    "Statuses & Notifications",
+    "uxui"
+   ],
+   [
+    "Homepage for External",
+    "ux"
+   ],
+   [
+    "Settings",
+    "ux"
+   ],
+   [
+    "Login for External",
+    "uxui"
+   ]
+  ],
+  "Trademark Flows": [
+   [
+    "Registration: Applicant",
+    "uxui"
+   ],
+   [
+    "Registration: Formal Examiner",
+    "uxui"
+   ],
+   [
+    "Registration: Priority Examiner",
+    "uxui"
+   ],
+   [
+    "Registration: Substantive Examiner",
+    "uxui"
+   ],
+   [
+    "Registration: Substantive Auditor",
+    "uxui"
+   ],
+   [
+    "Search of Trademarks",
+    "uxui"
+   ],
+   [
+    "IP Search",
+    "uxui"
+   ],
+   [
+    "Transfer of Ownership",
+    "uxui"
+   ],
+   [
+    "Renewal",
+    "uxui"
+   ],
+   [
+    "Voluntary Cancellation",
+    "uxui"
+   ],
+   [
+    "Data modification",
+    "uxui"
+   ],
+   [
+    "Representation modification",
+    "uxui"
+   ],
+   [
+    "Limitation of products",
+    "uxui"
+   ],
+   [
+    "Objection",
+    "uxui"
+   ],
+   [
+    "Appeal",
+    "uxui"
+   ],
+   [
+    "License Registration",
+    "uxui"
+   ],
+   [
+    "License Cancellation",
+    "uxui"
+   ],
+   [
+    "Cancellation by Court Order",
+    "uxui"
+   ]
+  ],
+  "Agents": [
+   [
+    "Agent/Delegate Management",
+    "ux"
+   ],
+   [
+    "IP Agent Licensing",
+    "ux"
+   ],
+   [
+    "IP Agent License Modification",
+    "ux"
+   ],
+   [
+    "IP Agent License Renewal",
+    "ux"
+   ],
+   [
+    "IP Agent License Appeal",
+    "ux"
+   ],
+   [
+    "IP Agent → Organisation staff",
+    "ux"
+   ]
+  ],
+  "Patent flows": [
+   [
+    "Local Registration: Applicant",
+    "ux"
+   ]
+  ]
+ },
+ "web": {
+  "Homepage": [
+   [
+    "Home",
+    "uxui"
+   ]
+  ],
+  "SAIP": [
+   [
+    "About SAIP",
+    "uxui"
+   ],
+   [
+    "National Intellectual Property Strategy",
+    "uxui"
+   ],
+   [
+    "Organisational structure",
+    "uxui"
+   ],
+   [
+    "Projects",
+    "uxui"
+   ],
+   [
+    "Entities and Partners",
+    "uxui"
+   ]
+  ],
+  "Services": [
+   [
+    "Category page",
+    "uxui"
+   ],
+   [
+    "Patents",
+    "uxui"
+   ],
+   [
+    "Trademarks",
+    "uxui"
+   ],
+   [
+    "Copyrights",
+    "uxui"
+   ],
+   [
+    "Designs",
+    "uxui"
+   ],
+   [
+    "Integrated Circuits",
+    "uxui"
+   ],
+   [
+    "Plants",
+    "uxui"
+   ],
+   [
+    "IP Licensing",
+    "uxui"
+   ],
+   [
+    "IP Academy",
+    "uxui"
+   ],
+   [
+    "IP Clinics",
+    "uxui"
+   ],
+   [
+    "National Network of IP Support Centers",
+    "uxui"
+   ],
+   [
+    "Intellectual Property Infringement",
+    "uxui"
+   ],
+   [
+    "General Secretariat of Intellectual Property Dispute Resolution Committees",
+    "uxui"
+   ]
+  ],
+  "Resources": [
+   [
+    "Category page",
+    "uxui"
+   ],
+   [
+    "Digital Guide",
+    "uxui"
+   ],
+   [
+    "Guidelines",
+    "uxui"
+   ],
+   [
+    "FAQ",
+    "uxui"
+   ],
+   [
+    "IP Glossary",
+    "uxui"
+   ],
+   [
+    "Public Consultations",
+    "uxui"
+   ],
+   [
+    "Open data",
+    "uxui"
+   ],
+   [
+    "Reports",
+    "uxui"
+   ],
+   [
+    "IP Search Engine",
+    "uxui"
+   ],
+   [
+    "Gazette",
+    "uxui"
+   ],
+   [
+    "Publications",
+    "uxui"
+   ],
+   [
+    "IP Observatory",
+    "uxui"
+   ],
+   [
+    "IP Agents",
+    "uxui"
+   ],
+   [
+    "Supervisory Unit for Non-Profit Sector Organizations",
+    "uxui"
+   ],
+   [
+    "Systems and Regulations",
+    "uxui"
+   ],
+   [
+    "Litigation Paths",
+    "uxui"
+   ],
+   [
+    "International Treaties and Agreements",
+    "uxui"
+   ]
+  ],
+  "Media": [
+   [
+    "Category page",
+    "uxui"
+   ],
+   [
+    "News",
+    "uxui"
+   ],
+   [
+    "Articles",
+    "uxui"
+   ],
+   [
+    "Events",
+    "uxui"
+   ],
+   [
+    "Visual Reports",
+    "uxui"
+   ],
+   [
+    "Movables",
+    "uxui"
+   ],
+   [
+    "Brand Identity",
+    "uxui"
+   ]
+  ],
+  "Contact us": [
+   [
+    "Contact & support",
+    "uxui"
+   ],
+   [
+    "Employment",
+    "uxui"
+   ]
+  ],
+  "General": [
+   [
+    "Top bar",
+    "uxui"
+   ],
+   [
+    "Search",
+    "uxui"
+   ],
+   [
+    "Menu",
+    "uxui"
+   ],
+   [
+    "Feedback",
+    "uxui"
+   ],
+   [
+    "Footer",
+    "uxui"
+   ],
+   [
+    "Site map",
+    "uxui"
+   ]
+  ]
+ }
+}

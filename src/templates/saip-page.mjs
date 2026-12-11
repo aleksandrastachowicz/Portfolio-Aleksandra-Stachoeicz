@@ -1,4 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { esc } from '../i18n.mjs';
+
+const SCOPE = JSON.parse(readFileSync(new URL('../../content/saip-scope.json', import.meta.url), 'utf8'));
+const CAT = { pl: { Research: 'Badania', General: 'Ogólne', 'Trademark Flows': 'Znaki towarowe', Agents: 'Pełnomocnicy', 'Patent flows': 'Patenty', Homepage: 'Strona główna', SAIP: 'O SAIP', Services: 'Usługi', Resources: 'Zasoby', Media: 'Media', 'Contact us': 'Kontakt' } };
 
 // SAIP: trademark registration in the Saudi Authority for Intellectual Property portal. Four real screens with design notes as hotspots.
 const SCREENS = ['saip-terms', 'saip-mark-info', 'saip-priority', 'saip-confirmation'];
@@ -49,6 +53,11 @@ const CC = {
   en: { title: 'A second process: cancellation by court order', text: 'A separate path for marks a court ordered to cancel. Different roles and documents, the same status system and the same screen layout.', nodes: ['Applicant', 'Legal examiner', 'Litigation manager', 'Accepted'], back: 'The examiner can return the application for changes, and the manager can send it back to the examiner.', shots: [['cc-select', 'Choosing the mark to cancel'], ['cc-legal', 'Ruling details: dates in the Hijri and Gregorian calendars'], ['cc-litig', 'Message from the legal examiner'], ['cc-voluntary', 'Decision with an editable message to the applicant']] },
 };
 
+const IPS = {
+  pl: [['ip-empty', 'Wyszukiwarka z filtrami dla wszystkich rodzajów własności intelektualnej, także wyszukiwanie po zdjęciu'], ['ip-quick', 'Lista wyników obok szczegółów znaku, z eksportem do PDF i XLSX oraz wyszukiwaniem podobnych znaków przez AI'], ['ip-list', 'Wyniki pod filtrami, bez przechodzenia na nową stronę'], ['ip-cards', 'Katalog usług dla znaków towarowych z ceną i drogą do formularza']],
+  en: [['ip-empty', 'A search with filters for every type of intellectual property, including search by photo'], ['ip-quick', 'Results next to the mark details, with PDF and XLSX export and AI search for similar marks'], ['ip-list', 'Results right under the filters, without a new page'], ['ip-cards', 'A catalogue of trademark services with prices and a way into each form']],
+};
+
 const T = {
   pl: {
     lead: 'Rejestracja znaku towarowego w portalu Saudyjskiego Urzędu Własności Intelektualnej (SAIP). Projektowałam formularz wniosku dla Crafton: od regulaminu, przez dane znaku i prawo pierwszeństwa, po potwierdzenie płatności.',
@@ -78,6 +87,15 @@ const T = {
     stRules: [['30 dni', 'na każdą opłatę, z przypomnieniem 3 dni i 24 godziny przed terminem. Potem wniosek jest umarzany.'], ['90 dni', 'od opłaty do ostatecznej decyzji audytora merytorycznego.'], ['60 dni', 'publikacji w Dzienniku urzędowym przed rejestracją.']],
     notif: 'Powiadomienie',
     ccL: 'Unieważnienie',
+    ipL: 'Wyszukiwarka',
+    ipT: 'Wyszukiwarka własności intelektualnej',
+    ipX: 'Zanim ktoś zgłosi znak, sprawdza, czy podobny już nie istnieje. Wyszukiwarka obejmuje znaki, patenty, prawa autorskie, wzory, odmiany roślin, topografie układów scalonych i decyzje komisji.',
+    scL: 'Zakres',
+    scT: 'Cały projekt w liczbach',
+    scX: 'Rejestracja znaku to tylko część pracy Crafton dla SAIP. Lista z przekazania projektu: procesy platformy i strony urzędu, zaprojektowane w UX albo w UX i UI.',
+    scTabs: ['Platforma', 'Strona internetowa'],
+    scNote: 'Strona była projektowana w wersji desktop i mobile.',
+    ux: 'UX', uxui: 'UX i UI',
     next: 'Następny projekt',
   },
   en: {
@@ -108,6 +126,15 @@ const T = {
     stRules: [['30 days', 'for each payment, with a reminder 3 days and 24 hours before the deadline. After that the application is waived.'], ['90 days', 'from payment to the substantive auditor’s final decision.'], ['60 days', 'of publication in the official Gazette before registration.']],
     notif: 'Notification',
     ccL: 'Cancellation',
+    ipL: 'Search',
+    ipT: 'Intellectual property search',
+    ipX: 'Before filing a mark, people check whether a similar one already exists. The search covers trademarks, patents, copyrights, designs, plants, integrated circuits and committee decisions.',
+    scL: 'Scope',
+    scT: 'The whole project in numbers',
+    scX: 'Trademark registration is only part of Crafton’s work for SAIP. From the project handover list: platform flows and the authority’s website, designed in UX or in UX and UI.',
+    scTabs: ['Platform', 'Website'],
+    scNote: 'The website was designed for desktop and mobile.',
+    ux: 'UX', uxui: 'UX and UI',
     next: 'Next project',
   },
 };
@@ -186,9 +213,27 @@ export function saipPage({ lang, project, next, nextHref }) {
     <div class="sf" data-reveal><div class="sf-row">${C.nodes.map((n, i) => `${i ? '<i></i>' : ''}<span class="sf-n${i === 3 ? ' hub' : ''}">${esc(n)}</span>`).join('')}</div><p class="sf-back">↺ ${esc(C.back)}</p></div>
     <div class="sr-shots cc-shots">${C.shots.map(([f, c]) => `<figure data-reveal>${browser(f, '', true)}<figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>`);
 
+  const ips = sec(L.ipL, `
+    <h3 class="cs-h3" data-reveal>${esc(L.ipT)}</h3>
+    <p class="cs-text" data-reveal>${esc(L.ipX)}</p>
+    <div class="sr-shots ip-shots">${IPS[lang].map(([f, c]) => `<figure data-reveal>${browser(f, '', true)}<figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>`);
+  const cat = (c) => (lang === 'pl' && CAT.pl[c]) || c;
+  const count = (g) => Object.values(g).reduce((a, x) => a + x.length, 0);
+  const scope = sec(L.scL, `
+    <h3 class="cs-h3" data-reveal>${esc(L.scT)}</h3>
+    <p class="cs-text" data-reveal>${esc(L.scX)}</p>
+    <div class="sc" data-sc>
+      <div class="sc-tabs" role="tablist">${['platform', 'web'].map((k, i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-k="${k}"><b>${count(SCOPE[k])}</b><span>${esc(L.scTabs[i])}</span></button>`).join('')}</div>
+      ${['platform', 'web'].map((k, i) => `<div class="sc-p" data-kp="${k}"${i ? ' hidden' : ''}>
+        ${k === 'web' ? `<p class="sc-note">${esc(L.scNote)}</p>` : ''}
+        <div class="sc-grid">${Object.entries(SCOPE[k]).map(([c, items]) => `<div class="sc-g"><h4>${esc(cat(c))} <small>${items.length}</small></h4><ul>${items.map(([n, st]) => `<li class="${st}" title="${esc(st === 'ux' ? L.ux : L.uxui)}">${esc(n)}</li>`).join('')}</ul></div>`).join('')}</div>
+      </div>`).join('')}
+      <p class="sc-legend"><span class="uxui">${esc(L.uxui)}</span><span class="ux">${esc(L.ux)}</span></p>
+    </div>`);
+
   return `
 <article class="case saip" style="--tb:${project.tileBg};--tw:${project.tileWord}">
-  ${hero}${intro}${flow}${tour}${roles}${status}${cc}
+  ${hero}${intro}${flow}${tour}${roles}${status}${ips}${cc}${scope}
   <a class="case-next" href="${nextHref}" style="--ntb:${next.tileBg};--ntw:${next.tileWord}">
     <span class="case-next-label">${esc(L.next)}</span>
     <span class="case-next-word"${next.fit ? ' data-fit' : ''}>${esc(next.word[lang])}</span>
