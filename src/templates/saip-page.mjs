@@ -60,8 +60,8 @@ const IPS = {
 
 const T = {
   pl: {
-    lead: 'Rejestracja znaku towarowego w portalu Saudyjskiego Urzędu Własności Intelektualnej (SAIP). Projektowałam formularz wniosku dla Crafton: od regulaminu, przez dane znaku i prawo pierwszeństwa, po potwierdzenie płatności.',
-    meta: [['Klient', 'SAIP, przez Crafton'], ['Rok', '2024'], ['Rola', 'UX designerka'], ['Platforma', 'Portal w przeglądarce']],
+    lead: 'Rejestracja znaku towarowego w portalu Saudyjskiego Urzędu Własności Intelektualnej (SAIP). Projektowałam formularz wniosku: od regulaminu, przez dane znaku i prawo pierwszeństwa, po potwierdzenie płatności.',
+    meta: [['Klient', 'SAIP'], ['Współpraca', 'Crafton'], ['Rok', '2024'], ['Rola', 'UX designerka'], ['Platforma', 'Portal w przeglądarce']],
     flowL: 'Proces',
     flowT: 'Sześć kroków zamiast jednego długiego formularza',
     flowX: 'Wniosek jest podzielony na sześć kroków widocznych cały czas po lewej stronie. Ukończone kroki dostają znacznik, a bieżący pokazuje swoje podkroki, więc wiadomo, gdzie się jest i ile zostało.',
@@ -92,15 +92,15 @@ const T = {
     ipX: 'Zanim ktoś zgłosi znak, sprawdza, czy podobny już nie istnieje. Wyszukiwarka obejmuje znaki, patenty, prawa autorskie, wzory, odmiany roślin, topografie układów scalonych i decyzje komisji.',
     scL: 'Zakres',
     scT: 'Cały projekt w liczbach',
-    scX: 'Rejestracja znaku to tylko część pracy Crafton dla SAIP. Lista z przekazania projektu: procesy platformy i strony urzędu, zaprojektowane w UX albo w UX i UI.',
+    scX: 'Rejestracja znaku to tylko część projektu SAIP, przy którym współpracowałam z Crafton. Lista z przekazania projektu: procesy platformy i strony urzędu, zaprojektowane w UX albo w UX i UI.',
     scTabs: ['Platforma', 'Strona internetowa'],
     scNote: 'Strona była projektowana w wersji desktop i mobile.',
     ux: 'UX', uxui: 'UX i UI',
     next: 'Następny projekt',
   },
   en: {
-    lead: 'Trademark registration in the portal of the Saudi Authority for Intellectual Property (SAIP). I designed the application form for Crafton: from the terms, through the mark details and the priority claim, to the payment confirmation.',
-    meta: [['Client', 'SAIP, via Crafton'], ['Year', '2024'], ['Role', 'UX designer'], ['Platform', 'Web portal']],
+    lead: 'Trademark registration in the portal of the Saudi Authority for Intellectual Property (SAIP). I designed the application form: from the terms, through the mark details and the priority claim, to the payment confirmation.',
+    meta: [['Client', 'SAIP'], ['In collaboration with', 'Crafton'], ['Year', '2024'], ['Role', 'UX designer'], ['Platform', 'Web portal']],
     flowL: 'Process',
     flowT: 'Six steps instead of one long form',
     flowX: 'The application is split into six steps that stay visible on the left. Finished steps get a tick and the current one shows its sub-steps, so you always know where you are and how much is left.',
@@ -131,7 +131,7 @@ const T = {
     ipX: 'Before filing a mark, people check whether a similar one already exists. The search covers trademarks, patents, copyrights, designs, plants, integrated circuits and committee decisions.',
     scL: 'Scope',
     scT: 'The whole project in numbers',
-    scX: 'Trademark registration is only part of Crafton’s work for SAIP. From the project handover list: platform flows and the authority’s website, designed in UX or in UX and UI.',
+    scX: 'Trademark registration is only part of the SAIP project, which I worked on in collaboration with Crafton. From the project handover list: platform flows and the authority’s website, designed in UX or in UX and UI.',
     scTabs: ['Platform', 'Website'],
     scNote: 'The website was designed for desktop and mobile.',
     ux: 'UX', uxui: 'UX and UI',

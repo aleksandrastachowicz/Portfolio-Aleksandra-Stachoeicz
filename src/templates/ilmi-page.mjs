@@ -21,7 +21,7 @@ const WF = [
 const T = {
   pl: {
     lead: 'Aplikacja centrum nauki ilmi. Projektowałam w niej część związaną z kontem: rejestrację, logowanie, onboarding, dostęp dla gości i szybkie logowanie, od makiet po gotowy interfejs. Projekt nie został ukończony.',
-    meta: [['Klient', 'ilmi, przez Crafton'], ['Rola', 'UX/UI designerka, część projektu'], ['Zakres', 'Konto i pierwsze kroki w aplikacji'], ['Platforma', 'iOS i Android']],
+    meta: [['Klient', 'ilmi'], ['Współpraca', 'Crafton'], ['Rola', 'UX/UI designerka, część projektu'], ['Zakres', 'Konto i pierwsze kroki w aplikacji'], ['Platforma', 'iOS i Android']],
     wfL: 'Od makiety do UI',
     wfT: 'Najpierw szkielet, potem charakter',
     wfX: 'Każdy ekran powstawał najpierw jako szara makieta. Przesuń suwak, żeby porównać makietę z gotowym interfejsem.',
@@ -44,7 +44,7 @@ const T = {
   },
   en: {
     lead: 'An app for the ilmi science centre. I designed the account part: registration, login, onboarding, guest access and quick login, from wireframes to finished UI. The project was not completed.',
-    meta: [['Client', 'ilmi, via Crafton'], ['Role', 'UX/UI designer, part of the project'], ['Scope', 'Account and first steps in the app'], ['Platform', 'iOS and Android']],
+    meta: [['Client', 'ilmi'], ['In collaboration with', 'Crafton'], ['Role', 'UX/UI designer, part of the project'], ['Scope', 'Account and first steps in the app'], ['Platform', 'iOS and Android']],
     wfL: 'Wireframe to UI',
     wfT: 'Skeleton first, character second',
     wfX: 'Every screen started as a grey wireframe. Drag the slider to compare the wireframe with the finished UI.',
